@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero: the clay gift on a mint clay pedestal, a ringed pink planet, matte clay balls, studio light -->
+<div class="stage studio" data-out="clay/hero/42-annual-offer.jpg" style="height:320px">
+  <div style="left:120px;top:228px;width:360px;height:88px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,96,200,.28),rgba(120,96,200,0))"></div>
+  <!-- ringed pink planet, top right -->
+  <svg id="rb" width="600" height="320" style="left:0;top:0"></svg>
+  <div class="cball pink" style="left:432px;top:62px;width:58px;height:58px;font-size:58px"></div>
+  <svg id="rf" width="600" height="320" style="left:0;top:0"></svg>
+  <!-- pedestal + gift -->
+  <div class="cshadow" style="left:180px;top:270px;width:240px;height:36px"></div>
+  <svg id="ped" width="600" height="320" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/gift.svg" style="position:absolute;left:192px;top:66px;width:212px;filter:drop-shadow(0 10px 10px rgba(20,8,40,.35))">
+  <!-- small clay balls -->
+  <div class="cshadow" style="left:104px;top:276px;width:58px;height:12px"></div>
+  <div class="cball butter" style="left:112px;top:234px;width:42px;height:42px;font-size:42px"></div>
+  <div class="cball lilac" style="left:150px;top:98px;width:18px;height:18px;font-size:18px"></div>
+  <div class="cball blue" style="left:470px;top:250px;width:16px;height:16px;font-size:16px"></div>
+  <div class="cshadow" style="left:462px;top:266px;width:32px;height:8px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(4242);
+  K.torus(document.getElementById('rb'), { cx: 461, cy: 91, rx: 54, ry: 13, w: 7, rot: 16, part: 'back', c: ['#FFFFFF', '#F3D2EA', '#B97AA6'] });
+  K.torus(document.getElementById('rf'), { cx: 461, cy: 91, rx: 54, ry: 13, w: 7, rot: 16, part: 'front', c: ['#FFFFFF', '#F3D2EA', '#B97AA6'] });
+  K.pedestal(document.getElementById('ped'), { cx: 300, cy: 248, rx: 114, ry: 23, h: 30, top: ['#F2FFF9', '#C9F3DF', '#93DDBB'], side: ['#BFEFD8', '#6FC49D', '#3A8A66'] });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

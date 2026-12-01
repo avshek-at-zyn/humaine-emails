@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the clay keypad on a small blue pedestal, a pink ball on the floor, a butter one floating.
+     Transparent, sits on the canvas. -->
+<div class="mark" data-out="clay/marks/05-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,136,230,.32),rgba(120,136,230,0))"></div>
+  <div class="cshadow" style="left:62px;top:192px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/keypad.svg" style="position:absolute;left:68px;top:47px;width:144px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <div class="cshadow" style="left:18px;top:194px;width:36px;height:9px"></div>
+  <div class="cball pink" style="left:24px;top:170px;width:24px;height:24px;font-size:24px"></div>
+  <div class="cball butter" style="left:230px;top:58px;width:16px;height:16px;font-size:16px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(505);
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 176, rx: 72, ry: 15, h: 22,
+    top: ['#F3F4FF', '#D3D9FF', '#A9B4F7'], side: ['#BCC5FF', '#8592E8', '#4F5BB0'] });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the lilac clay envelope with its white @ badge on a small lilac pedestal, a ringed blue ball. -->
+<div class="mark" data-out="clay/marks/13-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(130,104,210,.35),rgba(130,104,210,0))"></div>
+  <div class="cshadow" style="left:62px;top:192px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/mail-at.svg" style="position:absolute;left:65px;top:56px;width:160px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <svg id="rb" width="280" height="230" style="left:0;top:0"></svg>
+  <div class="cball blue" style="left:24px;top:52px;width:26px;height:26px;font-size:26px"></div>
+  <svg id="rf" width="280" height="230" style="left:0;top:0"></svg>
+  <div class="cshadow" style="left:224px;top:198px;width:32px;height:8px"></div>
+  <div class="cball pink" style="left:228px;top:176px;width:22px;height:22px;font-size:22px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(1313);
+  K.torus(document.getElementById('rb'), { cx: 37, cy: 65, rx: 24, ry: 6, w: 4, rot: -14, part: 'back', c: ['#FFFFFF', '#F3D2EA', '#B97AA6'] });
+  K.torus(document.getElementById('rf'), { cx: 37, cy: 65, rx: 24, ry: 6, w: 4, rot: -14, part: 'front', c: ['#FFFFFF', '#F3D2EA', '#B97AA6'] });
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 176, rx: 72, ry: 15, h: 22 });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

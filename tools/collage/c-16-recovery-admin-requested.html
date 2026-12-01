@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the clay administrator with the paper-plane badge on a small lilac pedestal, two clay balls. Transparent. -->
+<div class="mark" data-out="clay/marks/16-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(130,104,210,.35),rgba(130,104,210,0))"></div>
+  <div class="cshadow" style="left:62px;top:192px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/admin-request.svg" style="position:absolute;left:64px;top:40px;width:150px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <div class="cball blue" style="left:26px;top:58px;width:18px;height:18px;font-size:18px"></div>
+  <div class="cshadow" style="left:228px;top:198px;width:34px;height:8px"></div>
+  <div class="cball butter" style="left:234px;top:176px;width:24px;height:24px;font-size:24px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(1616);
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 176, rx: 72, ry: 15, h: 22 });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

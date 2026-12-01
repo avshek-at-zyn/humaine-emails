@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css">
+<style>
+  /* the humAIne head mark pressed into a thick ink-clay coin, standing on its edge */
+  .coin { border-radius: 50%; }
+  .coin.edge { background: linear-gradient(100deg, #362E60 0%, #211B40 55%, #120F24 100%); }
+  .coin.face { background: radial-gradient(circle at 34% 28%, #7D73AA 0%, #4D4577 26%, #2F2854 62%, #1B1634 100%);
+    box-shadow: inset -12px -16px 26px rgba(8,4,20,.55), inset 7px 8px 14px rgba(255,255,255,.20); }
+  .coin.well { background: radial-gradient(circle at 60% 66%, #2A2350 0%, #1D1838 60%, #141029 100%);
+    box-shadow: inset 5px 7px 10px rgba(0,0,0,.55), inset -3px -4px 7px rgba(255,255,255,.10), 0 0 0 1px rgba(255,255,255,.04); }
+</style></head>
+<body>
+<!-- Clay hero: the humAIne head mark on a clay coin, standing on a two-tier pedestal, matte clay planets around it, studio light -->
+<div class="stage studio" data-out="clay/hero/07-welcome.jpg" style="height:330px">
+  <div style="left:110px;top:240px;width:380px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,96,200,.30),rgba(120,96,200,0))"></div>
+  <!-- back planet with ring -->
+  <svg id="rb" width="600" height="330" style="left:0;top:0"></svg>
+  <div class="cball mint" style="left:96px;top:78px;width:54px;height:54px;font-size:54px"></div>
+  <svg id="rf" width="600" height="330" style="left:0;top:0"></svg>
+  <!-- pedestal tiers -->
+  <div class="cshadow" style="left:150px;top:278px;width:300px;height:40px"></div>
+  <svg id="ped" width="600" height="330" style="left:0;top:0"></svg>
+  <svg id="ped2" width="600" height="330" style="left:0;top:0"></svg>
+  <!-- coin contact shadow on the top tier, then the coin -->
+  <div class="cshadow" style="left:228px;top:240px;width:150px;height:18px;opacity:.8"></div>
+  <div class="coin edge" style="left:221px;top:70px;width:176px;height:176px"></div>
+  <div class="coin face" style="left:212px;top:68px;width:176px;height:176px"></div>
+  <div class="coin well" style="left:226px;top:82px;width:148px;height:148px"></div>
+  <img src="../../img/brand/identifier-mark.png" style="left:238px;top:92px;width:126px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45)) drop-shadow(0 0 6px rgba(120,200,255,.18))">
+  <!-- small clay balls resting / floating -->
+  <div class="cshadow" style="left:456px;top:286px;width:56px;height:12px"></div>
+  <div class="cball pink" style="left:464px;top:248px;width:40px;height:40px;font-size:40px"></div>
+  <div class="cball butter" style="left:466px;top:96px;width:20px;height:20px;font-size:20px"></div>
+  <div class="cball blue" style="left:150px;top:254px;width:16px;height:16px;font-size:16px"></div>
+  <div class="cshadow" style="left:144px;top:268px;width:28px;height:7px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(707);
+  K.torus(document.getElementById('rb'), { cx: 123, cy: 105, rx: 50, ry: 12, w: 7, rot: -12, part: 'back', c: ['#FFFFFF', '#E6D3F6', '#9A74C6'] });
+  K.torus(document.getElementById('rf'), { cx: 123, cy: 105, rx: 50, ry: 12, w: 7, rot: -12, part: 'front', c: ['#FFFFFF', '#E6D3F6', '#9A74C6'] });
+  K.pedestal(document.getElementById('ped'), { cx: 300, cy: 262, rx: 132, ry: 25, h: 24,
+    top: ['#FFF4FB', '#F7D5EC', '#E7A9D2'], side: ['#F3C4E3', '#D48ABC', '#94487C'] });
+  K.pedestal(document.getElementById('ped2'), { cx: 300, cy: 246, rx: 102, ry: 20, h: 16 });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

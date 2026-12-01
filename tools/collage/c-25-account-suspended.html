@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero (serious, calm): the clay figure with its coral pause badge on a lilac pedestal, one ink ball on the floor, one small lilac ball -->
+<div class="stage studio" data-out="clay/hero/25-account-suspended.jpg" style="height:300px">
+  <div style="left:124px;top:214px;width:352px;height:86px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,96,200,.26),rgba(120,96,200,0))"></div>
+  <div class="cshadow" style="left:178px;top:258px;width:244px;height:36px"></div>
+  <svg id="ped" width="600" height="300" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/account-paused.svg" style="position:absolute;left:212px;top:76px;width:176px;filter:drop-shadow(0 10px 10px rgba(20,8,40,.35))">
+  <div class="cshadow" style="left:100px;top:266px;width:56px;height:12px"></div>
+  <div class="cball ink" style="left:108px;top:230px;width:40px;height:40px;font-size:40px"></div>
+  <div class="cball lilac" style="left:444px;top:96px;width:18px;height:18px;font-size:18px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(2525);
+  // clayIcons() strips 2D decoration only when another comment follows it; strip anything left at the end of the file first
+  document.querySelectorAll('img[data-src]').forEach(i => { const x = new XMLHttpRequest(); x.open('GET', i.dataset.src, false); x.send();
+    i.dataset.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(x.responseText.replace(/<!--[^>]*(fleck|confetti|glint|streak|sparkle)[^>]*-->[\s\S]*?(?=<!--|<\/svg>)/gi, '')); });
+  K.pedestal(document.getElementById('ped'), { cx: 300, cy: 236, rx: 112, ry: 22, h: 30 });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

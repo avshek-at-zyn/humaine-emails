@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the clay invitation (envelope, card, green check) on a lilac pedestal over a mint base.
+     The icon's motion streaks have no comment to strip them by, so it is clipped to the envelope and its badge. -->
+<div class="mark" data-out="clay/marks/10-vignette.png" style="width:280px;height:230px">
+  <div style="left:36px;top:150px;width:208px;height:72px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,200,160,.26),rgba(110,200,160,0))"></div>
+  <div class="cshadow" style="left:54px;top:196px;width:172px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <svg id="ped2" width="280" height="230" style="left:0;top:0"></svg>
+  <div style="left:66px;top:31px;width:160px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+    <img data-src="../../img/src/app/invitation-mail-sent.svg" style="display:block;width:160px;clip-path:polygon(12% 6.8%,80% 6.8%,80% 67.1%,92% 67.1%,92% 97.6%,12% 97.6%)">
+  </div>
+  <div class="cball blue" style="left:28px;top:64px;width:22px;height:22px;font-size:22px"></div>
+  <div class="cshadow" style="left:230px;top:198px;width:30px;height:8px"></div>
+  <div class="cball butter" style="left:234px;top:178px;width:20px;height:20px;font-size:20px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(1010);
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 184, rx: 80, ry: 16, h: 16,
+    top: ['#F2FFF9', '#C9F1DF', '#93D9BA'], side: ['#BDEED7', '#6FC39E', '#357F61'] });
+  K.pedestal(document.getElementById('ped2'), { cx: 140, cy: 172, rx: 62, ry: 13, h: 12 });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

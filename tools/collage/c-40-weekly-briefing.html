@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero: the clay newspaper leaning on a stack of clay blocks, a pink planet with a ring, studio light -->
+<div class="stage studio" data-out="clay/hero/40-weekly-briefing.jpg" style="height:320px">
+  <div style="left:110px;top:230px;width:380px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,96,200,.28),rgba(120,96,200,0))"></div>
+  <div class="cshadow" style="left:150px;top:268px;width:300px;height:40px"></div>
+  <svg id="ped" width="600" height="320" style="left:0;top:0"></svg>
+  <svg id="ped2" width="600" height="320" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/news.svg" style="position:absolute;left:206px;top:58px;width:200px;filter:drop-shadow(0 10px 10px rgba(20,8,40,.35))">
+  <svg id="rb" width="600" height="320" style="left:0;top:0"></svg>
+  <div class="cball pink" style="left:96px;top:74px;width:58px;height:58px;font-size:58px"></div>
+  <svg id="rf" width="600" height="320" style="left:0;top:0"></svg>
+  <div class="cshadow" style="left:452px;top:282px;width:56px;height:12px"></div>
+  <div class="cball butter" style="left:460px;top:244px;width:40px;height:40px;font-size:40px"></div>
+  <div class="cball blue" style="left:470px;top:96px;width:20px;height:20px;font-size:20px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(4040);
+  K.pedestal(document.getElementById('ped'), { cx: 300, cy: 250, rx: 124, ry: 24, h: 28, top: ['#F3F4FF', '#D3D9FF', '#A9B4F7'], side: ['#BCC5FF', '#8592E8', '#4F5BB0'] });
+  K.pedestal(document.getElementById('ped2'), { cx: 300, cy: 236, rx: 96, ry: 19, h: 16 });
+  K.torus(document.getElementById('rb'), { cx: 125, cy: 103, rx: 52, ry: 12, w: 7, rot: 14, part: 'back', c: ['#FFFFFF', '#F3D2EA', '#B97AA6'] });
+  K.torus(document.getElementById('rf'), { cx: 125, cy: 103, rx: 52, ry: 12, w: 7, rot: 14, part: 'front', c: ['#FFFFFF', '#F3D2EA', '#B97AA6'] });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

@@ -70,6 +70,13 @@
   .stage { flex: 1; min-height: 0; display: flex; justify-content: center; overflow: auto; }
   .stage iframe { width: 100%; height: 100%; border: 0; background: #090B14; transition: width .25s ease; }
   .stage.mobile iframe { width: 390px; border-left: 1px solid #1C1E27; border-right: 1px solid #1C1E27; }
+  .btn.primary { background: linear-gradient(90deg, #768AFF, #FA81D6); border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .code { display: none; flex: 1; min-width: 0; margin: 0; padding: 22px 26px 40px; overflow: auto; background: #0C0E17;
+    font: 12.5px/1.65 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: #A3A5B5; white-space: pre-wrap; word-break: break-all; tab-size: 2; }
+  .code .t { color: #C4B5FD; } .code .a { color: #7D7F8F; } .code .v { color: #B4E4CC; } .code .m { color: #F9A8D4; font-weight: 600; } .code .c { color: #4F5263; }
+  .stage.codeview iframe { display: none; }
+  .stage.codeview .code { display: block; }
   .toast { position: absolute; left: 50%; bottom: 22px; transform: translate(-50%, 8px); max-width: calc(100% - 48px); background: #15171F; border: 1px solid #383159; border-radius: 12px;
     padding: 10px 14px; font-size: 12.5px; color: #B4B5C4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -88,7 +95,7 @@
   <img src="img/brand/lockup@2x.png" alt="humAIne">
   <div class="stylepick" role="group" aria-label="Design version">
     <button type="button" id="st-creative" title="Hand-made: handwriting, marker marks, torn paper and stamps">Creative <small>hand-made</small></button>
-    <button type="button" id="st-modern" title="The Zyn Global website language: light serif, hairline cards, the dawn">Modern <small>zynglobal.ai</small></button>
+    <button type="button" id="st-clay" title="3D clay: puffy clay cards and buttons, studio-lit clay scenes">Clay <small>3D</small></button>
   </div>
   <div class="label"><b id="count">43</b> email templates &middot; every flow in the app</div>
 </div>
@@ -113,11 +120,13 @@
         <div class="group">
           <button class="btn seg on" id="btn-desktop" type="button">Desktop</button>
           <button class="btn seg" id="btn-mobile" type="button">Mobile</button>
+          <button class="btn seg" id="btn-code" type="button" title="Show this email's HTML source">Code</button>
         </div>
+        <button class="btn primary" id="btn-copy" type="button" title="Copy this email's HTML (with its {{merge tags}}) to paste into your email platform">Copy HTML</button>
         <a class="btn" id="viewer-file" href="#" target="_blank" rel="noopener" title="Open the raw template">Open &nearr;</a>
       </div>
     </div>
-    <div class="stage" id="stage"><iframe id="viewer-frame" title="Email preview"></iframe></div>
+    <div class="stage" id="stage"><iframe id="viewer-frame" title="Email preview"></iframe><pre class="code" id="code" aria-label="HTML source"></pre></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
 </div>
@@ -209,11 +218,11 @@
   try { if (localStorage.getItem('humaine-preview-data') === 'tags') mode = 'tags'; } catch (e) {}
   const fill = s => mode === 'sample' ? String(s || '').replace(TAG, (m, k) => k in samples ? samples[k] : m) : String(s || '');
 
-  // Two designs of every email: Creative (repo root) and Modern (modern/, the Zyn Global website language).
+  // Two designs of every email: Creative (repo root, hand-made) and Clay (clay/, 3D clay). Old ?style=modern links open Clay.
   let style = new URLSearchParams(location.search).get('style');
-  if (style !== 'modern' && style !== 'creative') { try { style = localStorage.getItem('humaine-preview-style'); } catch (e) {} }
-  if (style !== 'modern') style = 'creative';
-  const fileOf = stem => (style === 'modern' ? 'modern/' : '') + stem + '.html';
+  if (style !== 'clay' && style !== 'modern' && style !== 'creative') { try { style = localStorage.getItem('humaine-preview-style'); } catch (e) {} }
+  style = style === 'clay' || style === 'modern' ? 'clay' : 'creative';
+  const fileOf = stem => (style === 'clay' ? 'clay/' : '') + stem + '.html';
 
   const pages = new Map();
   const load = file => {
@@ -283,10 +292,10 @@
         el.dataset.subject = (doc.querySelector('title')?.textContent || '').trim();
         el.dataset.pre = (doc.body.querySelector('div')?.textContent || '').replace(/[‌ \s]+/g, ' ').trim();
         // Thumbnail: the email's own artwork (a hero scene, or the sticker / bento icon when there isn't one).
-        const art = [...doc.images].map(n => n.getAttribute('src') || '').find(u => /\/img\/(modern\/)?hero\/|\/img\/marks\/[^/]*sticker|\/img\/modern\/marks\/\d\d-icon/.test(u));
+        const art = [...doc.images].map(n => n.getAttribute('src') || '').find(u => /\/img\/(clay\/)?hero\/|\/img\/marks\/[^/]*sticker|\/img\/clay\/marks\/\d\d-vignette/.test(u));
         if (art) {
           thumb.style.backgroundImage = `url('${art.replace(PROD, HERE)}')`;
-          if (/sticker|-icon/.test(art)) thumb.style.backgroundSize = 'contain';
+          if (/sticker|vignette/.test(art)) thumb.style.backgroundSize = 'contain';
         }
         paint(el);
     });
@@ -315,10 +324,39 @@
     const file = fileOf(el.dataset.stem);
     const [html] = await Promise.all([load(file), samplesReady]);
     if (current !== el || file !== fileOf(el.dataset.stem)) return;
-    if (!html) { frame.onload = null; frame.srcdoc = '<body style="margin:0;background:#06080F;color:#87858E;font:14px Helvetica,Arial,sans-serif;display:grid;place-items:center;height:100vh">This design isn\u2019t ready for this email yet.</body>'; return; }
+    if (!html) { frame.onload = null; frame.srcdoc = '<body style="margin:0;background:#06080F;color:#87858E;font:14px Helvetica,Arial,sans-serif;display:grid;place-items:center;height:100vh">This design isn\u2019t ready for this email yet.</body>'; showCode(''); return; }
     frame.onload = () => { if (y) frame.contentWindow.scrollTo(0, y); };
     frame.srcdoc = render(html);
+    showCode(html);
   }
+
+  // Code view: the template exactly as it ships (merge tags intact), lightly highlighted.
+  const codeEl = document.getElementById('code');
+  function showCode(html) {
+    const e = esc(html);
+    codeEl.innerHTML = e
+      .replace(/&lt;!--[\s\S]*?--&gt;/g, m => `<span class="c">${m}</span>`)
+      .replace(/(&lt;\/?)([a-zA-Z][\w:-]*)/g, '$1<span class="t">$2</span>')
+      .replace(/ ([\w:-]+)=(&quot;)/g, ' <span class="a">$1</span>=$2')
+      .replace(/\{\{[#/]?\s*\w+\s*\}\}/g, m => `<span class="m">${m}</span>`);
+    codeEl.scrollTop = 0;
+  }
+
+  // Copy HTML: the raw template for the current design, ready to paste into an email platform.
+  async function copyHTML() {
+    if (!current) return;
+    const file = fileOf(current.dataset.stem);
+    const html = await load(file);
+    if (!html) { toast('Nothing to copy for this design yet'); return; }
+    let ok = false;
+    try { await navigator.clipboard.writeText(html); ok = true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = html; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px';
+      document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
+    }
+    const kb = (new Blob([html]).size / 1024).toFixed(0);
+    toast(ok ? `Copied <code>${esc(file)}</code> &middot; ${kb} KB &middot; merge tags intact` : 'Couldn\u2019t copy. Use Code view and select all.');
+  }
+  document.getElementById('btn-copy').addEventListener('click', copyHTML);
 
   window.addEventListener('message', e => {
     if (e.source !== frame.contentWindow || !e.data || typeof e.data.href !== 'string') return;
@@ -349,13 +387,14 @@
   };
   q.addEventListener('input', runSearch);
 
-  const setView = mobile => {
-    stage.classList.toggle('mobile', mobile);
-    document.getElementById('btn-mobile').classList.toggle('on', mobile);
-    document.getElementById('btn-desktop').classList.toggle('on', !mobile);
+  const setView = v => {
+    stage.classList.toggle('mobile', v === 'mobile');
+    stage.classList.toggle('codeview', v === 'code');
+    ['desktop', 'mobile', 'code'].forEach(k => document.getElementById('btn-' + k).classList.toggle('on', v === k));
   };
-  document.getElementById('btn-desktop').addEventListener('click', () => setView(false));
-  document.getElementById('btn-mobile').addEventListener('click', () => setView(true));
+  document.getElementById('btn-desktop').addEventListener('click', () => setView('desktop'));
+  document.getElementById('btn-mobile').addEventListener('click', () => setView('mobile'));
+  document.getElementById('btn-code').addEventListener('click', () => setView('code'));
 
   const setData = next => {
     mode = next;
@@ -375,16 +414,16 @@
     style = next;
     try { localStorage.setItem('humaine-preview-style', style); } catch (e) {}
     document.getElementById('st-creative').classList.toggle('on', style === 'creative');
-    document.getElementById('st-modern').classList.toggle('on', style === 'modern');
+    document.getElementById('st-clay').classList.toggle('on', style === 'clay');
     const url = new URL(location.href);
-    if (style === 'modern') url.searchParams.set('style', 'modern'); else url.searchParams.delete('style');
+    if (style === 'clay') url.searchParams.set('style', 'clay'); else url.searchParams.delete('style');
     history.replaceState(null, '', url.pathname + url.search + location.hash);
     if (first) return;
     items.forEach(meta);
     if (current) select(current);
   };
   document.getElementById('st-creative').addEventListener('click', () => style !== 'creative' && setStyle('creative'));
-  document.getElementById('st-modern').addEventListener('click', () => style !== 'modern' && setStyle('modern'));
+  document.getElementById('st-clay').addEventListener('click', () => style !== 'clay' && setStyle('clay'));
   setStyle(style, true);
 
   const hash = location.hash.slice(1);

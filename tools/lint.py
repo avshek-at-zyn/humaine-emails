@@ -2,7 +2,7 @@
 
     python3 tools/lint.py                 # every template
     python3 tools/lint.py 04 15 27        # just these (by number or file stem)
-    python3 tools/lint.py --modern [nums] # the modern/ set (website language: periods and left-aligned heads allowed)
+    python3 tools/lint.py --clay [nums]   # the clay/ set (same rules, plus same merge tags as the Creative twin)
 
 Flags AI-generated tells and build mistakes. Errors break the build rules; warnings are things a
 human should look at. Exit code 1 if any errors.
@@ -34,7 +34,7 @@ def visible_text(src):
     return re.sub(r'\s+', ' ', html.unescape(body)).strip()
 
 
-def lint(path, modern=False):
+def lint(path, modern=False, twin_check=False):
     src = path.read_text()
     errors, warns = [], []
     text = visible_text(src)
@@ -98,7 +98,7 @@ def lint(path, modern=False):
         prompt = visible_text(m.group(1)).replace('→', '').strip().strip('“”" ')
         if len(prompt) > 22:
             warns.append(f'Ask prompt is {len(prompt)} chars (wraps at 390px; aim <= 22): "{prompt}"')
-    if modern:  # same data contract as the creative twin
+    if modern or twin_check:  # same data contract as the creative twin
         twin = REPO / path.name
         tags = lambda t: set(re.findall(r'\{\{\s*([#/]?\w+)\s*\}\}', t))
         if not twin.exists():
@@ -112,13 +112,14 @@ def lint(path, modern=False):
 
 def main():
     modern = '--modern' in sys.argv
-    picks = [a for a in sys.argv[1:] if a != '--modern']
-    files = sorted((REPO / 'modern' if modern else REPO).glob('[0-9][0-9]-*.html'))
+    clay = '--clay' in sys.argv
+    picks = [a for a in sys.argv[1:] if not a.startswith('--')]
+    files = sorted((REPO / 'modern' if modern else REPO / 'clay' if clay else REPO).glob('[0-9][0-9]-*.html'))
     if picks:
         files = [f for f in files if any(f.stem == p or f.stem.startswith(p + '-') or f.stem.startswith(p) for p in picks)]
     headlines, total_err, total_warn = {}, 0, 0
     for f in files:
-        headline, errors, warns = lint(f, modern)
+        headline, errors, warns = lint(f, modern, clay)
         headlines.setdefault(headline.lower(), []).append(f.stem)
         status = 'ERROR' if errors else ('warn' if warns else 'ok')
         print(f'{status:5}  {f.stem}  — {headline}')

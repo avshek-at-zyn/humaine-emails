@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the clay newspaper with its bell badge on a small pink pedestal, two clay balls. Transparent, sits on the canvas. -->
+<div class="mark" data-out="clay/marks/41-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(130,104,210,.35),rgba(130,104,210,0))"></div>
+  <div class="cshadow" style="left:62px;top:192px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/news-alert.svg" style="position:absolute;left:68px;top:49px;width:148px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <div class="cshadow" style="left:12px;top:196px;width:38px;height:9px"></div>
+  <div class="cball blue" style="left:18px;top:170px;width:26px;height:26px;font-size:26px"></div>
+  <div class="cball butter" style="left:236px;top:70px;width:15px;height:15px;font-size:15px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(4141);
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 176, rx: 72, ry: 15, h: 22, top: ['#FFF3FB', '#F8CDE9', '#E7A0CF'], side: ['#F4BEE0', '#D27FB4', '#93457A'] });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

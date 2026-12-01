@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero: the app's solar-system progress (two planets done, the pink one active, the glass one next) resting on a wide,
+     low blue pedestal. The icon's 2D flecks have no comment to strip them by, so it is clipped to the planets. -->
+<div class="stage studio" data-out="clay/hero/09-onboarding-abandoned.jpg" style="height:308px">
+  <div style="left:110px;top:220px;width:380px;height:88px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,136,230,.28),rgba(120,136,230,0))"></div>
+  <div class="cshadow" style="left:140px;top:260px;width:320px;height:40px"></div>
+  <svg id="ped" width="600" height="308" style="left:0;top:0"></svg>
+  <!-- contact shadows where the two lowest planets rest on the pedestal's top face (the icon's own floor shadow is clipped off) -->
+  <div class="cshadow" style="left:212px;top:236px;width:58px;height:14px"></div>
+  <div class="cshadow" style="left:286px;top:236px;width:88px;height:16px"></div>
+  <div style="left:151px;top:31px;width:300px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.30))">
+    <img data-src="../../img/src/icons/solar-progress.svg" style="display:block;width:300px;clip-path:polygon(4.2% 26.7%,95.8% 26.7%,95.8% 58.3%,88.75% 58.3%,88.75% 73.3%,11.67% 73.3%,11.67% 58.3%,4.2% 58.3%)">
+  </div>
+  <!-- small clay balls resting / floating -->
+  <div class="cball butter" style="left:104px;top:62px;width:26px;height:26px;font-size:26px"></div>
+  <div class="cshadow" style="left:474px;top:270px;width:44px;height:10px"></div>
+  <div class="cball coral" style="left:482px;top:240px;width:30px;height:30px;font-size:30px"></div>
+  <div class="cball lilac" style="left:500px;top:76px;width:14px;height:14px;font-size:14px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(909);
+  K.pedestal(document.getElementById('ped'), { cx: 300, cy: 246, rx: 150, ry: 26, h: 24,
+    top: ['#F3F4FF', '#D3D9FF', '#A9B4F7'], side: ['#BCC5FF', '#8592E8', '#4F5BB0'] });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

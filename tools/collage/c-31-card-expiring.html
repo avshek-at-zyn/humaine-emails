@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero: the clay card with its clock badge on a tall pink pedestal, a clay ring lying on the floor, studio light -->
+<div class="stage studio" data-out="clay/hero/31-card-expiring.jpg" style="height:330px">
+  <div style="left:120px;top:240px;width:360px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,110,170,.22),rgba(200,110,170,0))"></div>
+  <!-- pedestal + card -->
+  <div class="cshadow" style="left:186px;top:286px;width:228px;height:36px"></div>
+  <svg id="ped" width="600" height="330" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/card-clock.svg" style="position:absolute;left:209px;top:62px;width:200px;filter:drop-shadow(0 10px 10px rgba(20,8,40,.35))">
+  <!-- a big blue ball resting on the floor, left -->
+  <div class="cshadow" style="left:82px;top:282px;width:76px;height:18px"></div>
+  <div class="cball blue" style="left:90px;top:232px;width:58px;height:58px;font-size:58px"></div>
+  <!-- a clay ring lying flat on the floor, right -->
+  <div class="cshadow" style="left:438px;top:282px;width:84px;height:20px"></div>
+  <svg id="ring" width="600" height="330" style="left:0;top:0"></svg>
+  <!-- floating -->
+  <div class="cball butter" style="left:460px;top:80px;width:24px;height:24px;font-size:24px"></div>
+  <div class="cball lilac" style="left:150px;top:96px;width:16px;height:16px;font-size:16px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(31 * 101);
+  K.pedestal(document.getElementById('ped'), { cx: 300, cy: 230, rx: 104, ry: 21, h: 54,
+    top: ['#FFF2FB', '#F6C9E7', '#E596CB'], side: ['#F3BCDD', '#D27FB6', '#94477C'] });
+  K.torus(document.getElementById('ring'), { cx: 480, cy: 284, rx: 32, ry: 9, w: 10, rot: 0, part: 'all', c: ['#FFFBF0', '#F7C982', '#B98536'] });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the clay calendar with its cross badge on a small blue pedestal, a ringed lilac ball, a pink ball on the floor. Transparent. -->
+<div class="mark" data-out="clay/marks/34-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,130,220,.32),rgba(120,130,220,0))"></div>
+  <div class="cshadow" style="left:62px;top:192px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/calendar-cancel.svg" style="position:absolute;left:66px;top:45px;width:148px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <svg id="rb" width="280" height="230" style="left:0;top:0"></svg>
+  <div class="cball lilac" style="left:226px;top:40px;width:22px;height:22px;font-size:22px"></div>
+  <svg id="rf" width="280" height="230" style="left:0;top:0"></svg>
+  <div class="cshadow" style="left:12px;top:198px;width:40px;height:9px"></div>
+  <div class="cball pink" style="left:18px;top:170px;width:28px;height:28px;font-size:28px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(34 * 101);
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 176, rx: 72, ry: 15, h: 22, top: ['#F3F4FF', '#D3D9FF', '#A9B4F7'], side: ['#BCC5FF', '#8592E8', '#4F5BB0'] });
+  K.torus(document.getElementById('rb'), { cx: 237, cy: 51, rx: 22, ry: 6, w: 4, rot: -18, part: 'back' });
+  K.torus(document.getElementById('rf'), { cx: 237, cy: 51, rx: 22, ry: 6, w: 4, rot: -18, part: 'front' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

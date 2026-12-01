@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the two clay envelopes swapping places on a small pink pedestal, two clay balls. Transparent. -->
+<div class="mark" data-out="clay/marks/22-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,110,170,.30),rgba(200,110,170,0))"></div>
+  <div class="cshadow" style="left:62px;top:194px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/mail-swap.svg" style="position:absolute;left:66px;top:49px;width:156px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <div class="cshadow" style="left:228px;top:198px;width:36px;height:8px"></div>
+  <div class="cball butter" style="left:234px;top:176px;width:24px;height:24px;font-size:24px"></div>
+  <div class="cball blue" style="left:34px;top:62px;width:14px;height:14px;font-size:14px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(2222);
+  // clayIcons() strips 2D decoration only when another comment follows it; strip anything left at the end of the file first
+  document.querySelectorAll('img[data-src]').forEach(i => { const x = new XMLHttpRequest(); x.open('GET', i.dataset.src, false); x.send();
+    i.dataset.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(x.responseText.replace(/<!--[^>]*(fleck|confetti|glint|streak|sparkle)[^>]*-->[\s\S]*?(?=<!--|<\/svg>)/gi, '')); });
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 178, rx: 74, ry: 15, h: 22, top: ['#FFF1FA', '#F8CBE8', '#E79BCB'], side: ['#F4B9DE', '#D77DB6', '#94487C'] });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

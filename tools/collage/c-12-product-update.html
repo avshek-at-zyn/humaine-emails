@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero: the clay rocket standing upright on a blue clay launch pad, a ringed lilac planet, matte clay balls, studio light -->
+<div class="stage studio" data-out="clay/hero/12-product-update.jpg" style="height:340px">
+  <div style="left:120px;top:244px;width:360px;height:92px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,96,200,.30),rgba(120,96,200,0))"></div>
+  <!-- ringed planet, top left -->
+  <svg id="rb" width="600" height="340" style="left:0;top:0"></svg>
+  <div class="cball lilac" style="left:106px;top:66px;width:54px;height:54px;font-size:54px"></div>
+  <svg id="rf" width="600" height="340" style="left:0;top:0"></svg>
+  <!-- launch pad + rocket -->
+  <div class="cshadow" style="left:174px;top:288px;width:252px;height:38px"></div>
+  <svg id="ped" width="600" height="340" style="left:0;top:0"></svg>
+  <div class="cshadow" style="left:254px;top:250px;width:96px;height:16px;opacity:.55"></div>
+  <img id="rocket" data-src="../../img/src/icons/rocket.svg" style="position:absolute;left:180px;top:86px;width:232px;filter:drop-shadow(0 10px 10px rgba(20,8,40,.35))">
+  <!-- balls on the floor / floating -->
+  <div class="cshadow" style="left:456px;top:290px;width:56px;height:12px"></div>
+  <div class="cball butter" style="left:464px;top:252px;width:40px;height:40px;font-size:40px"></div>
+  <div class="cball mint" style="left:462px;top:92px;width:20px;height:20px;font-size:20px"></div>
+  <div class="cball coral" style="left:150px;top:214px;width:14px;height:14px;font-size:14px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(1212);
+  // Stand the rocket up for the launch pad: drop the icon's 35° tilt, its exhaust and its floor shadow (K.clayIcons() then strips the streaks).
+  const prep = (img, fix) => new Promise(res => { const x = new XMLHttpRequest(); x.open('GET', img.dataset.src); x.onload = () => { img.dataset.src = URL.createObjectURL(new Blob([fix(x.responseText)], { type: 'image/svg+xml' })); res(); }; x.send(); });
+  const upright = t => t.replace(/rotate\(35\)/g, 'rotate(0)').replace(/<!-- floor shadow -->[\s\S]*?(?=<!-- exhaust)/, '').replace(/<!-- exhaust[\s\S]*?(?=<!-- rocket -->)/, '');
+  K.torus(document.getElementById('rb'), { cx: 133, cy: 93, rx: 50, ry: 12, w: 7, rot: -12, part: 'back', c: ['#FFFFFF', '#D3D9FF', '#7F8BD8'] });
+  K.torus(document.getElementById('rf'), { cx: 133, cy: 93, rx: 50, ry: 12, w: 7, rot: -12, part: 'front', c: ['#FFFFFF', '#D3D9FF', '#7F8BD8'] });
+  K.pedestal(document.getElementById('ped'), { cx: 300, cy: 262, rx: 118, ry: 24, h: 32, top: ['#F3F4FF', '#D3D9FF', '#A9B4F7'], side: ['#BCC5FF', '#8592E8', '#4F5BB0'] });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  prep(document.getElementById('rocket'), upright).then(K.clayIcons).then(K.done);
+</script>
+</body></html>

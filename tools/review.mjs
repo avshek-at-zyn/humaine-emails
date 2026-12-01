@@ -1,9 +1,9 @@
 // QA renders with sample data: fills every {{merge_tag}} from samples.json, then screenshots
 // desktop (640) and mobile (390) full pages and builds contact sheets of the mobile renders.
-// Flags horizontal overflow, missing images, unfilled tags, an Ask prompt that wraps and a one-word last headline line.
+// Flags horizontal overflow (also at 360px, no screenshot), missing images, unfilled tags, an Ask prompt that wraps and a one-word last headline line.
 //
 //   node review.mjs [outDir] [stem-prefixes...]     e.g. node review.mjs /tmp/qa 27 28 29
-//   node review.mjs --modern [outDir] [stems...]    the modern/ set
+//   node review.mjs --clay [outDir] [stems...]      the clay/ set (--modern for modern/)
 //   -> <outDir>/<stem>.desktop.png, <stem>.mobile.png, sheet-<n>.png (4 mobile renders per sheet, top 1800px)
 
 import puppeteer from 'puppeteer-core';
@@ -16,9 +16,9 @@ const PROD = 'https://humaine-email.vercel.app/';
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.html': 'text/html' };
 
-const MODERN = process.argv.includes('--modern');            // review modern/ instead of the creative set
-const args = process.argv.slice(2).filter(a => a !== '--modern');
-const SRC = MODERN ? path.join(ROOT, 'modern') : ROOT;
+const SET = process.argv.includes('--clay') ? 'clay' : process.argv.includes('--modern') ? 'modern' : '';  // which design to review
+const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
+const SRC = SET ? path.join(ROOT, SET) : ROOT;
 const outDir = path.resolve(args[0] || path.join(ROOT, 'tools/.shots/review'));
 const picks = args.slice(1);
 fs.mkdirSync(outDir, { recursive: true });
@@ -34,7 +34,7 @@ try {
     const stem = path.basename(file, '.html');
     const html = fs.readFileSync(path.join(SRC, file), 'utf8').replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => k in samples ? esc(samples[k]) : m);
     const left = [...new Set(html.match(/\{\{\s*\w+\s*\}\}/g) || [])];
-    for (const [label, width] of [['desktop', 640], ['mobile', 390]]) {
+    for (const [label, width] of [['desktop', 640], ['mobile', 390], ['narrow', 360]]) {
       const page = await browser.newPage();
       await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
       await page.setRequestInterception(true);
@@ -76,10 +76,10 @@ try {
         return { askWraps, orphan };
       });
       const out = path.join(outDir, `${stem}.${label}.png`);
-      await page.screenshot({ path: out, fullPage: true });
+      if (label !== 'narrow') await page.screenshot({ path: out, fullPage: true });
       if (label === 'mobile') mobiles.push(out);
       const notes = [missing.length && `MISSING ${missing.join(', ')}`, overflow > 0 && `OVERFLOW +${overflow}px`, left.length && label === 'desktop' && `UNFILLED ${left.join(' ')}`,
-        fit.askWraps && 'ASK PROMPT WRAPS', fit.orphan && 'HEADLINE ORPHAN'].filter(Boolean);
+        label !== 'narrow' && fit.askWraps && 'ASK PROMPT WRAPS', label !== 'narrow' && fit.orphan && 'HEADLINE ORPHAN'].filter(Boolean);
       console.log(`${stem} ${label}${notes.length ? '  ' + notes.join('  ') : ''}`);
       await page.close();
     }

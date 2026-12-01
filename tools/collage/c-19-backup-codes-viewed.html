@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero: the clay code card with an eye badge on a blue pedestal, a pink ball on a small lilac pedestal beside it,
+     a ringed lilac planet, studio light -->
+<div class="stage studio" data-out="clay/hero/19-backup-codes-viewed.jpg" style="height:320px">
+  <div style="left:100px;top:228px;width:400px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,124,230,.26),rgba(110,124,230,0))"></div>
+  <!-- ringed planet, upper left -->
+  <svg id="rb" width="600" height="320" style="left:0;top:0"></svg>
+  <div class="cball lilac" style="left:112px;top:70px;width:46px;height:46px;font-size:46px"></div>
+  <svg id="rf" width="600" height="320" style="left:0;top:0"></svg>
+  <!-- main pedestal + card -->
+  <div class="cshadow" style="left:150px;top:270px;width:248px;height:38px"></div>
+  <svg id="ped" width="600" height="320" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/codes-viewed.svg" style="position:absolute;left:186px;top:83px;width:196px;filter:drop-shadow(0 10px 10px rgba(20,8,40,.35))">
+  <!-- small side pedestal with a pink ball resting on it -->
+  <div class="cshadow" style="left:404px;top:278px;width:92px;height:16px"></div>
+  <svg id="ped2" width="600" height="320" style="left:0;top:0"></svg>
+  <div class="cball pink" style="left:428px;top:222px;width:40px;height:40px;font-size:40px"></div>
+  <!-- small balls -->
+  <div class="cball butter" style="left:478px;top:104px;width:18px;height:18px;font-size:18px"></div>
+  <div class="cshadow" style="left:110px;top:280px;width:30px;height:7px"></div>
+  <div class="cball coral" style="left:116px;top:262px;width:18px;height:18px;font-size:18px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(1919);
+  K.torus(document.getElementById('rb'), { cx: 135, cy: 93, rx: 46, ry: 11, w: 6, rot: 16, part: 'back' });
+  K.torus(document.getElementById('rf'), { cx: 135, cy: 93, rx: 46, ry: 11, w: 6, rot: 16, part: 'front' });
+  K.pedestal(document.getElementById('ped'), { cx: 274, cy: 254, rx: 112, ry: 22, h: 30, top: ['#F3F4FF', '#D3D9FF', '#A9B4F7'], side: ['#BCC5FF', '#8592E8', '#4F5BB0'] });
+  K.pedestal(document.getElementById('ped2'), { cx: 448, cy: 262, rx: 40, ry: 9, h: 18 });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

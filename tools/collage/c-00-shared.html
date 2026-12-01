@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css">
+<style>.cut { overflow: hidden; }</style></head>
+<body>
+<!-- Puffy clay slab, sliced: top cap, a 10px middle strip (repeat-y behind content), bottom cap with the drop shadow. 520 wide. -->
+<div class="mark cut" data-out="clay/marks/slab-lilac-top.png" data-exact style="width:520px;height:30px"><div class="slab lilac" style="top:0"></div></div>
+<div class="mark cut" data-out="clay/marks/slab-lilac-mid.png" data-exact style="width:520px;height:10px"><div class="slab lilac" style="top:-115px"></div></div>
+<div class="mark cut" data-out="clay/marks/slab-lilac-bottom.png" data-exact style="width:520px;height:48px"><div class="slab lilac" style="top:-210px"></div></div>
+<div class="mark cut" data-out="clay/marks/slab-dark-top.png" data-exact style="width:520px;height:30px"><div class="slab dark" style="top:0"></div></div>
+<div class="mark cut" data-out="clay/marks/slab-dark-mid.png" data-exact style="width:520px;height:10px"><div class="slab dark" style="top:-115px"></div></div>
+<div class="mark cut" data-out="clay/marks/slab-dark-bottom.png" data-exact style="width:520px;height:48px"><div class="slab dark" style="top:-210px"></div></div>
+<!-- tiny clay spheres for chips and lists -->
+<div class="mark" data-out="clay/marks/dot-lilac.png" style="width:22px;height:22px"><div class="cball lilac" style="left:3px;top:3px;width:16px;height:16px;font-size:16px"></div></div>
+<div class="mark" data-out="clay/marks/dot-pink.png" style="width:22px;height:22px"><div class="cball pink" style="left:3px;top:3px;width:16px;height:16px;font-size:16px"></div></div>
+<div class="mark" data-out="clay/marks/dot-mint.png" style="width:22px;height:22px"><div class="cball mint" style="left:3px;top:3px;width:16px;height:16px;font-size:16px"></div></div>
+<div class="mark" data-out="clay/marks/dot-coral.png" style="width:22px;height:22px"><div class="cball coral" style="left:3px;top:3px;width:16px;height:16px;font-size:16px"></div></div>
+<div class="mark" data-out="clay/marks/dot-blue.png" style="width:22px;height:22px"><div class="cball blue" style="left:3px;top:3px;width:16px;height:16px;font-size:16px"></div></div>
+<!-- clay number badges for numbered lists -->
+<div class="mark" data-out="clay/marks/num-1.png" style="width:44px;height:48px">
+  <div class="cshadow" style="left:8px;top:36px;width:28px;height:8px"></div>
+  <div class="cball lilac" style="left:4px;top:2px;width:36px;height:36px;font-size:36px"></div>
+  <div style="position:absolute;left:4px;top:2px;width:36px;height:36px;display:grid;place-items:center;font:600 19px/1 'Hahmlet',Georgia,serif;color:#3B2A62;text-shadow:0 1px 0 rgba(255,255,255,.55)">1</div>
+</div>
+<div class="mark" data-out="clay/marks/num-2.png" style="width:44px;height:48px">
+  <div class="cshadow" style="left:8px;top:36px;width:28px;height:8px"></div>
+  <div class="cball lilac" style="left:4px;top:2px;width:36px;height:36px;font-size:36px"></div>
+  <div style="position:absolute;left:4px;top:2px;width:36px;height:36px;display:grid;place-items:center;font:600 19px/1 'Hahmlet',Georgia,serif;color:#3B2A62;text-shadow:0 1px 0 rgba(255,255,255,.55)">2</div>
+</div>
+<div class="mark" data-out="clay/marks/num-3.png" style="width:44px;height:48px">
+  <div class="cshadow" style="left:8px;top:36px;width:28px;height:8px"></div>
+  <div class="cball lilac" style="left:4px;top:2px;width:36px;height:36px;font-size:36px"></div>
+  <div style="position:absolute;left:4px;top:2px;width:36px;height:36px;display:grid;place-items:center;font:600 19px/1 'Hahmlet',Georgia,serif;color:#3B2A62;text-shadow:0 1px 0 rgba(255,255,255,.55)">3</div>
+</div>
+<div class="mark" data-out="clay/marks/num-4.png" style="width:44px;height:48px">
+  <div class="cshadow" style="left:8px;top:36px;width:28px;height:8px"></div>
+  <div class="cball lilac" style="left:4px;top:2px;width:36px;height:36px;font-size:36px"></div>
+  <div style="position:absolute;left:4px;top:2px;width:36px;height:36px;display:grid;place-items:center;font:600 19px/1 'Hahmlet',Georgia,serif;color:#3B2A62;text-shadow:0 1px 0 rgba(255,255,255,.55)">4</div>
+</div>
+<!-- the humAIne mark pressed into a clay medallion (footer, Ask bubble) -->
+<div class="mark" data-out="clay/marks/medallion.png" style="width:84px;height:84px">
+  <div class="cshadow" style="left:12px;top:62px;width:60px;height:16px"></div>
+  <div class="cball ink" style="left:8px;top:4px;width:68px;height:68px;font-size:68px"></div>
+  <img src="../../img/brand/mark-96.png" style="position:absolute;left:23px;top:18px;width:38px;height:37px">
+</div>
+<!-- clay groove: a soft pressed line used as a section divider -->
+<div class="mark" data-out="clay/marks/groove.png" data-exact style="width:520px;height:8px">
+  <div style="position:absolute;left:0;top:2px;width:520px;height:4px;border-radius:4px;background:#0A0913;box-shadow:inset 0 1px 2px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.06)"></div>
+</div>
+<script src="kit.js"></script>
+<script>K.init(3); K.done();</script>
+</body></html>

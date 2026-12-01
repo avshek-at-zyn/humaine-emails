@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the clay person with the star badge, first on a small pink pedestal. Transparent, sits on the canvas. -->
+<div class="mark" data-out="clay/marks/01-vignette.png" style="width:280px;height:230px">
+  <div style="left:36px;top:146px;width:208px;height:74px;border-radius:50%;background:radial-gradient(closest-side,rgba(214,120,190,.30),rgba(214,120,190,0))"></div>
+  <div class="cshadow" style="left:62px;top:192px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/app/administrator-icon.svg" style="position:absolute;left:65px;top:43px;width:150px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <div class="cshadow" style="left:16px;top:194px;width:40px;height:9px"></div>
+  <div class="cball butter" style="left:22px;top:166px;width:28px;height:28px;font-size:28px"></div>
+  <div class="cball blue" style="left:230px;top:44px;width:18px;height:18px;font-size:18px"></div>
+  <div class="cball lilac" style="left:40px;top:70px;width:11px;height:11px;font-size:11px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(101);
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 176, rx: 72, ry: 15, h: 22,
+    top: ['#FFF4FB', '#F7D5EC', '#E7A9D2'], side: ['#F3C4E3', '#D48ABC', '#94487C'] });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

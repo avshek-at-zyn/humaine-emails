@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero: the clay phone on a clay pedestal, matte clay planets around it, studio light from above -->
+<div class="stage studio" data-out="clay/hero/02-security-alert.jpg" style="height:340px">
+  <!-- soft floor glow -->
+  <div style="left:120px;top:250px;width:360px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,96,200,.30),rgba(120,96,200,0))"></div>
+  <!-- back planet with ring (ring back half / ball / ring front half) -->
+  <svg id="ringBack" width="600" height="340" style="left:0;top:0"></svg>
+  <div class="cball blue" style="left:438px;top:70px;width:62px;height:62px;font-size:62px"></div>
+  <svg id="ringFront" width="600" height="340" style="left:0;top:0"></svg>
+  <!-- pedestal + icon -->
+  <div class="cshadow" style="left:168px;top:286px;width:264px;height:40px"></div>
+  <svg id="ped" width="600" height="340" style="left:0;top:0"></svg>
+  <img class="icon" data-src="../../img/src/icons/device-alert.svg" style="left:204px;top:99px;width:192px;filter:drop-shadow(0 10px 10px rgba(20,8,40,.35))">
+  <!-- small clay balls resting / floating -->
+  <div class="cshadow" style="left:92px;top:298px;width:52px;height:12px"></div>
+  <div class="cball pink" style="left:100px;top:262px;width:38px;height:38px;font-size:38px"></div>
+  <div class="cball lilac" style="left:128px;top:96px;width:22px;height:22px;font-size:22px"></div>
+  <div class="cball coral" style="left:470px;top:262px;width:18px;height:18px;font-size:18px"></div>
+  <div class="cshadow" style="left:462px;top:280px;width:34px;height:8px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(2202);
+  K.torus(document.getElementById('ringBack'),  { cx: 469, cy: 101, rx: 56, ry: 13, w: 7, rot: -16, part: 'back' });
+  K.torus(document.getElementById('ringFront'), { cx: 469, cy: 101, rx: 56, ry: 13, w: 7, rot: -16, part: 'front' });
+  K.pedestal(document.getElementById('ped'), { cx: 300, cy: 262, rx: 118, ry: 24, h: 34 });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

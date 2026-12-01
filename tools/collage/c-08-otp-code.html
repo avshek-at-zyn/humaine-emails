@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the clay code bubble on a small pink pedestal, a blue ball on the floor, a lilac one floating.
+     Transparent, sits on the canvas. -->
+<div class="mark" data-out="clay/marks/08-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,110,180,.28),rgba(200,110,180,0))"></div>
+  <div class="cshadow" style="left:62px;top:192px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/code-bubble.svg" style="position:absolute;left:66px;top:40px;width:148px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <div class="cshadow" style="left:224px;top:196px;width:36px;height:9px"></div>
+  <div class="cball blue" style="left:230px;top:174px;width:22px;height:22px;font-size:22px"></div>
+  <div class="cball lilac" style="left:32px;top:62px;width:14px;height:14px;font-size:14px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(808);
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 176, rx: 72, ry: 15, h: 22,
+    top: ['#FFF4FB', '#F7D0EA', '#E8A5D2'], side: ['#F3C3E3', '#CF7FB6', '#8E4477'] });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

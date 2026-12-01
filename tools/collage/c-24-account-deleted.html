@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact, serious): the account-deleted disc on a small lilac pedestal, one ink ball, one small lilac ball. Calm. -->
+<div class="mark" data-out="clay/marks/24-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(130,104,210,.28),rgba(130,104,210,0))"></div>
+  <div class="cshadow" style="left:66px;top:192px;width:148px;height:24px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/account-deleted-clean.svg" style="position:absolute;left:66px;top:56px;width:148px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <div class="cshadow" style="left:22px;top:198px;width:34px;height:8px"></div>
+  <div class="cball ink" style="left:28px;top:176px;width:22px;height:22px;font-size:22px"></div>
+  <div class="cball lilac" style="left:230px;top:70px;width:12px;height:12px;font-size:12px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(2424);
+  // clayIcons() strips 2D decoration only when another comment follows it; strip anything left at the end of the file first
+  document.querySelectorAll('img[data-src]').forEach(i => { const x = new XMLHttpRequest(); x.open('GET', i.dataset.src, false); x.send();
+    i.dataset.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(x.responseText.replace(/<!--[^>]*(fleck|confetti|glint|streak|sparkle)[^>]*-->[\s\S]*?(?=<!--|<\/svg>)/gi, '')); });
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 178, rx: 70, ry: 14, h: 20 });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

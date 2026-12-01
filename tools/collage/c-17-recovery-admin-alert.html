@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero: the clay member with a coral alert badge on a lilac pedestal, a ringed pink planet, matte clay balls, studio light -->
+<div class="stage studio" data-out="clay/hero/17-recovery-admin-alert.jpg" style="height:330px">
+  <div style="left:116px;top:236px;width:368px;height:92px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,96,200,.30),rgba(120,96,200,0))"></div>
+  <!-- ringed planet, upper right -->
+  <svg id="rb" width="600" height="330" style="left:0;top:0"></svg>
+  <div class="cball pink" style="left:444px;top:62px;width:50px;height:50px;font-size:50px"></div>
+  <svg id="rf" width="600" height="330" style="left:0;top:0"></svg>
+  <!-- pedestal + member -->
+  <div class="cshadow" style="left:172px;top:280px;width:256px;height:40px"></div>
+  <svg id="ped" width="600" height="330" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/admin-alert.svg" style="position:absolute;left:196px;top:75px;width:204px;filter:drop-shadow(0 10px 10px rgba(20,8,40,.35))">
+  <!-- balls -->
+  <div class="cshadow" style="left:96px;top:284px;width:52px;height:12px"></div>
+  <div class="cball coral" style="left:104px;top:250px;width:36px;height:36px;font-size:36px"></div>
+  <div class="cball lilac" style="left:132px;top:104px;width:20px;height:20px;font-size:20px"></div>
+  <div class="cshadow" style="left:470px;top:286px;width:30px;height:7px"></div>
+  <div class="cball blue" style="left:476px;top:268px;width:18px;height:18px;font-size:18px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(1717);
+  K.torus(document.getElementById('rb'), { cx: 469, cy: 87, rx: 48, ry: 11, w: 7, rot: -14, part: 'back', c: ['#FFFFFF', '#F3D2EA', '#B97AA6'] });
+  K.torus(document.getElementById('rf'), { cx: 469, cy: 87, rx: 48, ry: 11, w: 7, rot: -14, part: 'front', c: ['#FFFFFF', '#F3D2EA', '#B97AA6'] });
+  K.pedestal(document.getElementById('ped'), { cx: 300, cy: 260, rx: 118, ry: 24, h: 32 });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

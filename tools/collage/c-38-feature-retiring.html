@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero: the clay archive box on a pink clay pedestal, a butter clay sun setting behind it, studio light -->
+<div class="stage studio" data-out="clay/hero/38-feature-retiring.jpg" style="height:330px">
+  <div style="left:120px;top:236px;width:360px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,96,200,.28),rgba(120,96,200,0))"></div>
+  <!-- the setting sun: a big butter ball resting on the floor, tucked behind the pedestal's edge -->
+  <div class="cshadow" style="left:92px;top:262px;width:124px;height:22px"></div>
+  <div class="cball butter" style="left:104px;top:174px;width:94px;height:94px;font-size:94px"></div>
+  <!-- pedestal + icon -->
+  <div class="cshadow" style="left:178px;top:280px;width:244px;height:38px"></div>
+  <svg id="ped" width="600" height="330" style="left:0;top:0"></svg>
+  <img id="box" data-src="../../img/src/icons/archive-clock.svg" style="position:absolute;left:186px;top:80px;width:216px;filter:drop-shadow(0 10px 10px rgba(20,8,40,.35))">
+  <!-- small clay balls -->
+  <div class="cshadow" style="left:446px;top:288px;width:44px;height:10px"></div>
+  <div class="cball coral" style="left:452px;top:260px;width:30px;height:30px;font-size:30px"></div>
+  <div class="cball lilac" style="left:458px;top:100px;width:22px;height:22px;font-size:22px"></div>
+  <div class="cball blue" style="left:150px;top:86px;width:14px;height:14px;font-size:14px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(3838);
+  // archive-clock.svg's confetti group runs straight into <defs>: mark where it ends so K.clayIcons() strips only the confetti.
+  const prep = (img, fix) => new Promise(res => { const x = new XMLHttpRequest(); x.open('GET', img.dataset.src); x.onload = () => { img.dataset.src = URL.createObjectURL(new Blob([fix(x.responseText)], { type: 'image/svg+xml' })); res(); }; x.send(); });
+  const keepDefs = t => t.replace(/\n(\s*)<defs>/, '\n$1<!-- defs -->\n$1<defs>');
+  K.pedestal(document.getElementById('ped'), { cx: 300, cy: 256, rx: 114, ry: 23, h: 30, top: ['#FFF3FB', '#F8CDE9', '#E7A0CF'], side: ['#F4BEE0', '#D27FB4', '#93457A'] });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  prep(document.getElementById('box'), keepDefs).then(K.clayIcons).then(K.done);
+</script>
+</body></html>

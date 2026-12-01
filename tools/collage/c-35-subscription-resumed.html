@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero: the clay calendar with its green check on a mint pedestal, a ringed blue planet, a pink ball on the floor, studio light -->
+<div class="stage studio" data-out="clay/hero/35-subscription-resumed.jpg" style="height:320px">
+  <div style="left:110px;top:226px;width:380px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,200,160,.22),rgba(110,200,160,0))"></div>
+  <!-- back planet with ring -->
+  <svg id="rb" width="600" height="320" style="left:0;top:0"></svg>
+  <div class="cball blue" style="left:104px;top:66px;width:58px;height:58px;font-size:58px"></div>
+  <svg id="rf" width="600" height="320" style="left:0;top:0"></svg>
+  <!-- pedestal + icon -->
+  <div class="cshadow" style="left:172px;top:266px;width:256px;height:38px"></div>
+  <svg id="ped" width="600" height="320" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/calendar-resume.svg" style="position:absolute;left:204px;top:76px;width:192px;filter:drop-shadow(0 10px 10px rgba(20,8,40,.35))">
+  <!-- small clay balls -->
+  <div class="cshadow" style="left:446px;top:276px;width:56px;height:12px"></div>
+  <div class="cball pink" style="left:454px;top:238px;width:40px;height:40px;font-size:40px"></div>
+  <div class="cball lilac" style="left:462px;top:92px;width:18px;height:18px;font-size:18px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(35 * 101);
+  K.torus(document.getElementById('rb'), { cx: 133, cy: 95, rx: 52, ry: 12, w: 7, rot: 12, part: 'back', c: ['#FFFBF0', '#FFE7BF', '#B98536'] });
+  K.torus(document.getElementById('rf'), { cx: 133, cy: 95, rx: 52, ry: 12, w: 7, rot: 12, part: 'front', c: ['#FFFBF0', '#FFE7BF', '#B98536'] });
+  K.pedestal(document.getElementById('ped'), { cx: 300, cy: 244, rx: 116, ry: 23, h: 32, top: ['#F2FFF8', '#C9F1DC', '#8ED9B6'], side: ['#B7EBD1', '#62BE96', '#2E7D5D'] });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

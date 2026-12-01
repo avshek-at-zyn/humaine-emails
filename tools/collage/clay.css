@@ -1,0 +1,26 @@
+/* Clay kit: soft, matte, puffy 3D pieces for the Clay design (rendered to images by tools/collage.mjs). */
+.studio { background:
+  radial-gradient(ellipse 62% 70% at 50% 30%, #2D2450 0%, #1C1734 46%, #0E0C18 84%); }
+/* matte clay spheres: lit from the top-left, soft core shadow, a little bounce light at the bottom */
+.cball { position: absolute; border-radius: 50%; }
+.cball.lilac { background: radial-gradient(circle at 34% 28%, #FBF3FF 0%, #E6D2F6 20%, #C7A1E6 58%, #8C5DB6 100%); }
+.cball.pink  { background: radial-gradient(circle at 34% 28%, #FFF0FA 0%, #F8C4E6 20%, #EC8FCB 58%, #A9508C 100%); }
+.cball.blue  { background: radial-gradient(circle at 34% 28%, #F2F4FF 0%, #C9D1FF 20%, #97A5F6 58%, #5462B8 100%); }
+.cball.mint  { background: radial-gradient(circle at 34% 28%, #F0FFF8 0%, #BFF1D9 20%, #84DDB5 58%, #3E9C78 100%); }
+.cball.coral { background: radial-gradient(circle at 34% 28%, #FFF3F0 0%, #FFC9C2 20%, #F7978C 58%, #B55248 100%); }
+.cball.butter{ background: radial-gradient(circle at 34% 28%, #FFFBF0 0%, #FFE7BF 20%, #F7C982 58%, #B98536 100%); }
+.cball.ink   { background: radial-gradient(circle at 34% 28%, #6B6290 0%, #3E365E 30%, #241E3B 70%, #15112A 100%); }
+.cball::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: inset -0.10em -0.14em 0.28em rgba(40,10,70,.28), inset 0.05em 0.06em 0.14em rgba(255,255,255,.35); }
+/* contact shadow under anything resting on the floor */
+.cshadow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.62), rgba(0,0,0,.28) 55%, rgba(0,0,0,0)); }
+/* puffy slab (cards): lilac or dark clay, sliced into top / middle / bottom images */
+.slab { position: absolute; left: 0; width: 520px; height: 240px; border-radius: 30px; }
+.slab.lilac { background: #E9DDF6;
+  box-shadow: inset 0 7px 9px rgba(255,255,255,.75), inset 0 -11px 16px rgba(118,78,170,.34),
+              inset 9px 0 14px rgba(255,255,255,.42), inset -11px 0 16px rgba(118,78,170,.20),
+              0 20px 26px -12px rgba(0,0,0,.70); }
+.slab.dark { background: #1F1A33;
+  box-shadow: inset 0 6px 8px rgba(255,255,255,.10), inset 0 -11px 16px rgba(0,0,0,.45),
+              inset 9px 0 14px rgba(255,255,255,.05), inset -11px 0 16px rgba(0,0,0,.30),
+              0 20px 26px -12px rgba(0,0,0,.75); }

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the shared clay document with its person badge on a small blue pedestal. The icon's 2D flecks
+     have no comment to strip them by, so the icon is clipped to the document and its badge (the wrapper carries the shadow). -->
+<div class="mark" data-out="clay/marks/03-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,136,230,.32),rgba(120,136,230,0))"></div>
+  <div class="cshadow" style="left:62px;top:192px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <div style="left:70px;top:51px;width:150px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+    <img data-src="../../img/src/icons/doc-shared.svg" style="display:block;width:150px;clip-path:polygon(17.2% 7.7%,84.5% 7.7%,84.5% 32.3%,75.9% 32.3%,75.9% 95.7%,17.2% 95.7%)">
+  </div>
+  <div class="cball pink" style="left:30px;top:58px;width:20px;height:20px;font-size:20px"></div>
+  <div class="cshadow" style="left:222px;top:196px;width:38px;height:9px"></div>
+  <div class="cball mint" style="left:228px;top:170px;width:26px;height:26px;font-size:26px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(303);
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 176, rx: 72, ry: 15, h: 22,
+    top: ['#F3F4FF', '#D3D9FF', '#A9B4F7'], side: ['#BCC5FF', '#8592E8', '#4F5BB0'] });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

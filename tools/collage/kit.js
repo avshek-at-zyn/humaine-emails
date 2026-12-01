@@ -232,6 +232,44 @@
     </svg>`);
   };
 
+  // Clay pedestal: a puffy disc (ellipse top + rounded side), SVG, lit from the top-left.
+  K.pedestal = (svg, o) => {
+    const { cx, cy, rx, ry, h, top = ['#FAF3FF', '#E6D3F6', '#C6A3E6'], side = ['#D9C2F1', '#A982D6', '#6B4398'], id = 'pd' + (gid++) } = o;
+    const d = svg.querySelector('defs') || el('defs', {}, svg);
+    d.insertAdjacentHTML('beforeend', `
+      <radialGradient id="${id}t" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="${top[0]}"/><stop offset=".45" stop-color="${top[1]}"/><stop offset="1" stop-color="${top[2]}"/></radialGradient>
+      <linearGradient id="${id}s" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${side[1]}"/><stop offset=".18" stop-color="${side[0]}"/><stop offset=".55" stop-color="${side[1]}"/><stop offset="1" stop-color="${side[2]}"/></linearGradient>
+      <linearGradient id="${id}v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1A0B2E" stop-opacity=".45"/></linearGradient>`);
+    const sidePath = `M${cx - rx},${cy} L${cx - rx},${cy + h} A${rx},${ry} 0 0 0 ${cx + rx},${cy + h} L${cx + rx},${cy} A${rx},${ry} 0 0 1 ${cx - rx},${cy} Z`;
+    el('path', { d: sidePath, fill: `url(#${id}s)` }, svg);
+    el('path', { d: sidePath, fill: `url(#${id}v)` }, svg);
+    el('ellipse', { cx, cy, rx, ry, fill: `url(#${id}t)` }, svg);
+    el('ellipse', { cx, cy: cy + 1, rx: rx - 1.5, ry: ry - 1, fill: 'none', stroke: '#FFFFFF', 'stroke-opacity': .55, 'stroke-width': 1.6 }, svg);
+  };
+  // Clay ring (a fat torus seen at an angle). part: 'back' (top half, behind a ball) or 'front' (bottom half).
+  K.torus = (svg, o) => {
+    const { cx, cy, rx, ry, w = 10, rot = -14, c = ['#F6E8FF', '#C9A6EA', '#7C52A8'], part = 'all', id = 'tr' + (gid++) } = o;
+    const d = svg.querySelector('defs') || el('defs', {}, svg);
+    d.insertAdjacentHTML('beforeend', `<linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>
+      <clipPath id="${id}c"><rect x="${cx - rx - w * 2}" y="${part === 'front' ? cy : cy - ry - w * 2}" width="${2 * rx + w * 4}" height="${part === 'all' ? 2 * ry + w * 4 : ry + w * 2}"/></clipPath>`);
+    const g = el('g', { transform: `rotate(${rot} ${cx} ${cy})`, 'clip-path': part === 'all' ? '' : `url(#${id}c)` }, svg);
+    el('ellipse', { cx, cy: cy + w * .35, rx, ry, fill: 'none', stroke: '#1A0B2E', 'stroke-opacity': .35, 'stroke-width': w }, g);
+    el('ellipse', { cx, cy, rx, ry, fill: 'none', stroke: `url(#${id})`, 'stroke-width': w }, g);
+    el('ellipse', { cx, cy: cy - w * .22, rx, ry, fill: 'none', stroke: '#FFFFFF', 'stroke-opacity': .35, 'stroke-width': w * .22 }, g);
+  };
+
+  // Load every <img data-src="…svg"> with its 2D decoration (flecks, confetti, glints, motion streaks) removed,
+  // so clay icons read as pure clay on a pedestal. Resolves when all are loaded.
+  K.clayIcons = () => Promise.all([...document.querySelectorAll('img[data-src]')].map(img => new Promise(res => {
+    const x = new XMLHttpRequest(); x.open('GET', img.dataset.src);
+    x.onload = () => {
+      const t = x.responseText.replace(/<!--[^>]*(fleck|confetti|glint|streak|sparkle)[^>]*-->[\s\S]*?(?=<!--|<defs|<\/svg>)/gi, '');
+      img.onload = res; img.onerror = res; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t);
+    };
+    x.onerror = () => { img.src = img.dataset.src; img.onload = res; };
+    x.send();
+  })));
+
   K.svg = (parent, w, h, style = 'left:0;top:0') => { const s = el('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, style }); el('defs', {}, s); parent.appendChild(s); return s; };
   K.done = () => document.fonts.ready.then(() => requestAnimationFrame(() => { window.KIT_READY = true; }));
   window.K = K;

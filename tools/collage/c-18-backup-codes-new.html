@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the clay code card with a refresh badge on a small blue pedestal, two clay balls. Transparent. -->
+<div class="mark" data-out="clay/marks/18-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,124,230,.35),rgba(110,124,230,0))"></div>
+  <div class="cshadow" style="left:62px;top:192px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/codes-new.svg" style="position:absolute;left:72px;top:43px;width:150px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <div class="cshadow" style="left:16px;top:198px;width:38px;height:9px"></div>
+  <div class="cball pink" style="left:22px;top:172px;width:28px;height:28px;font-size:28px"></div>
+  <div class="cball mint" style="left:236px;top:68px;width:16px;height:16px;font-size:16px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(1818);
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 176, rx: 72, ry: 15, h: 22, top: ['#F3F4FF', '#D3D9FF', '#A9B4F7'], side: ['#BCC5FF', '#8592E8', '#4F5BB0'] });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

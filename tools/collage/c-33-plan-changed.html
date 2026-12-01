@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero: the clay card with its swap badge on a lilac pedestal, a little blue pedestal beside it holding a clay ball,
+     a ringed blue planet, studio light -->
+<div class="stage studio" data-out="clay/hero/33-plan-changed.jpg" style="height:330px">
+  <div style="left:100px;top:236px;width:400px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,96,200,.28),rgba(120,96,200,0))"></div>
+  <!-- ringed planet, top right -->
+  <svg id="rb" width="600" height="330" style="left:0;top:0"></svg>
+  <div class="cball blue" style="left:440px;top:62px;width:56px;height:56px;font-size:56px"></div>
+  <svg id="rf" width="600" height="330" style="left:0;top:0"></svg>
+  <!-- the little pedestal, left, with a pink ball on it -->
+  <div class="cshadow" style="left:74px;top:280px;width:112px;height:22px"></div>
+  <svg id="ped2" width="600" height="330" style="left:0;top:0"></svg>
+  <div class="cshadow" style="left:110px;top:256px;width:40px;height:9px"></div>
+  <div class="cball pink" style="left:113px;top:226px;width:34px;height:34px;font-size:34px"></div>
+  <!-- pedestal + card -->
+  <div class="cshadow" style="left:176px;top:276px;width:256px;height:38px"></div>
+  <svg id="ped" width="600" height="330" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/card-swap.svg" style="position:absolute;left:204px;top:72px;width:216px;filter:drop-shadow(0 10px 10px rgba(20,8,40,.35))">
+  <!-- small clay balls -->
+  <div class="cshadow" style="left:470px;top:292px;width:32px;height:8px"></div>
+  <div class="cball butter" style="left:476px;top:272px;width:20px;height:20px;font-size:20px"></div>
+  <div class="cball lilac" style="left:168px;top:84px;width:18px;height:18px;font-size:18px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(33 * 101);
+  K.torus(document.getElementById('rb'), { cx: 468, cy: 90, rx: 52, ry: 12, w: 7, rot: -12, part: 'back', c: ['#FFFFFF', '#F3D2EA', '#B97AA6'] });
+  K.torus(document.getElementById('rf'), { cx: 468, cy: 90, rx: 52, ry: 12, w: 7, rot: -12, part: 'front', c: ['#FFFFFF', '#F3D2EA', '#B97AA6'] });
+  K.pedestal(document.getElementById('ped2'), { cx: 130, cy: 262, rx: 46, ry: 10, h: 18,
+    top: ['#F3F4FF', '#D3D9FF', '#A9B4F7'], side: ['#BCC5FF', '#8592E8', '#4F5BB0'] });
+  K.pedestal(document.getElementById('ped'), { cx: 304, cy: 254, rx: 116, ry: 23, h: 30 });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

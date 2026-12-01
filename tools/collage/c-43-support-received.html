@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the app's clay thank-you bubble with its green check, standing on its tail on a small lilac pedestal, a blue and a butter ball. Transparent. -->
+<div class="mark" data-out="clay/marks/43-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(130,104,210,.32),rgba(130,104,210,0))"></div>
+  <div class="cshadow" style="left:62px;top:192px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <div class="cshadow" style="left:90px;top:168px;width:52px;height:10px;opacity:.6"></div>
+  <img data-src="../../img/src/app/thankyou-bubble.svg" style="position:absolute;left:58px;top:37px;width:156px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.30))">
+  <div class="cshadow" style="left:226px;top:198px;width:36px;height:9px"></div>
+  <div class="cball butter" style="left:232px;top:174px;width:24px;height:24px;font-size:24px"></div>
+  <div class="cball blue" style="left:24px;top:52px;width:18px;height:18px;font-size:18px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(43 * 101);
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 176, rx: 72, ry: 15, h: 22 });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay hero: the clay keypad with its green check on a pink pedestal, a ringed mint planet upper right,
+     a lilac ball on the floor -->
+<div class="stage studio" data-out="clay/hero/14-pin-changed.jpg" style="height:320px">
+  <div style="left:120px;top:232px;width:360px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(190,110,170,.26),rgba(190,110,170,0))"></div>
+  <!-- ringed planet, upper right -->
+  <svg id="ringBack" width="600" height="320" style="left:0;top:0"></svg>
+  <div class="cball mint" style="left:436px;top:70px;width:52px;height:52px;font-size:52px"></div>
+  <svg id="ringFront" width="600" height="320" style="left:0;top:0"></svg>
+  <!-- pedestal + icon -->
+  <div class="cshadow" style="left:172px;top:268px;width:256px;height:38px"></div>
+  <svg id="ped" width="600" height="320" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/keypad-check.svg" style="position:absolute;left:206px;top:82px;width:188px;filter:drop-shadow(0 10px 10px rgba(20,8,40,.35))">
+  <!-- small clay balls -->
+  <div class="cshadow" style="left:96px;top:280px;width:56px;height:12px"></div>
+  <div class="cball lilac" style="left:104px;top:240px;width:42px;height:42px;font-size:42px"></div>
+  <div class="cball butter" style="left:136px;top:84px;width:18px;height:18px;font-size:18px"></div>
+</div>
+<!-- a set PIN digit: a small violet clay sphere for the filled cells of the PIN field (shown at 12px) -->
+<div class="mark" data-out="clay/marks/14-pin-dot.png" style="width:16px;height:16px">
+  <div class="cball" style="left:1px;top:1px;width:14px;height:14px;font-size:14px;background:radial-gradient(circle at 34% 28%, #E4DAFF 0%, #B7A2F2 22%, #7F62DB 60%, #4A2FA0 100%)"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(1414);
+  K.torus(document.getElementById('ringBack'),  { cx: 462, cy: 96, rx: 50, ry: 12, w: 7, rot: -14, part: 'back', c: ['#FFFFFF', '#D9F6E8', '#6FB898'] });
+  K.torus(document.getElementById('ringFront'), { cx: 462, cy: 96, rx: 50, ry: 12, w: 7, rot: -14, part: 'front', c: ['#FFFFFF', '#D9F6E8', '#6FB898'] });
+  K.pedestal(document.getElementById('ped'), { cx: 300, cy: 248, rx: 116, ry: 23, h: 32,
+    top: ['#FFF4FB', '#F7D0EA', '#E8A5D2'], side: ['#F3C3E3', '#CF7FB6', '#8E4477'] });
+  K.finish(document.querySelector('.stage'), { grain: 0.10, top: 0.05, bottom: 0.10, sides: 0.10, canvas: '#0E0C18' });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

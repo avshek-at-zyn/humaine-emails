@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact, calm): the clay card with its coral alert badge on a small lilac pedestal, one ink ball. Transparent. -->
+<div class="mark" data-out="clay/marks/30-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(130,104,210,.30),rgba(130,104,210,0))"></div>
+  <div class="cshadow" style="left:62px;top:192px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/card-alert.svg" style="position:absolute;left:63px;top:35px;width:168px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <div class="cshadow" style="left:18px;top:196px;width:36px;height:8px"></div>
+  <div class="cball ink" style="left:24px;top:170px;width:26px;height:26px;font-size:26px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(30 * 101);
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 176, rx: 72, ry: 15, h: 22 });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the export document on a small blue pedestal, a ringed pink ball, a butter ball on the floor. Transparent. -->
+<div class="mark" data-out="clay/marks/26-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,124,220,.32),rgba(110,124,220,0))"></div>
+  <div class="cshadow" style="left:62px;top:194px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img data-src="../../img/src/icons/export-ready.svg" style="position:absolute;left:62px;top:55px;width:150px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <svg id="rb" width="280" height="230" style="left:0;top:0"></svg>
+  <div class="cball pink" style="left:226px;top:52px;width:20px;height:20px;font-size:20px"></div>
+  <svg id="rf" width="280" height="230" style="left:0;top:0"></svg>
+  <div class="cshadow" style="left:20px;top:198px;width:34px;height:8px"></div>
+  <div class="cball butter" style="left:26px;top:178px;width:22px;height:22px;font-size:22px"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(2626);
+  // clayIcons() strips 2D decoration only when another comment follows it; strip anything left at the end of the file first.
+  // The document's hard floor shadow sits well below it (reads as a hole on the pedestal): tuck it under the sheets as a contact shadow.
+  document.querySelectorAll('img[data-src]').forEach(i => { const x = new XMLHttpRequest(); x.open('GET', i.dataset.src, false); x.send();
+    i.dataset.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(x.responseText.replace(/<!--[^>]*(fleck|confetti|glint|streak|sparkle)[^>]*-->[\s\S]*?(?=<!--|<\/svg>)/gi, '')
+      .replace('<ellipse cx="100" cy="178" rx="46" ry="8" fill="#000000" opacity="0.25"/>', '<ellipse cx="108" cy="161" rx="52" ry="6" fill="#000000" opacity="0.22"/>')); });
+  K.torus(document.getElementById('rb'), { cx: 236, cy: 62, rx: 19, ry: 5, w: 3.4, rot: -16, part: 'back', c: ['#FFFFFF', '#F3D2EA', '#B97AA6'] });
+  K.torus(document.getElementById('rf'), { cx: 236, cy: 62, rx: 19, ry: 5, w: 3.4, rot: -16, part: 'front', c: ['#FFFFFF', '#F3D2EA', '#B97AA6'] });
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 178, rx: 72, ry: 15, h: 22, top: ['#F3F4FF', '#D3D9FF', '#A9B4F7'], side: ['#BCC5FF', '#8592E8', '#4F5BB0'] });
+  K.clayIcons().then(K.done);
+</script>
+</body></html>

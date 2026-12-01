@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="clay.css"></head>
+<body>
+<!-- Clay vignette (compact): the clay gear on a small blue pedestal, two clay balls. Transparent, sits on the canvas. -->
+<div class="mark" data-out="clay/marks/39-vignette.png" style="width:280px;height:230px">
+  <div style="left:40px;top:150px;width:200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(130,104,210,.35),rgba(130,104,210,0))"></div>
+  <div class="cshadow" style="left:62px;top:192px;width:156px;height:26px"></div>
+  <svg id="ped" width="280" height="230" style="left:0;top:0"></svg>
+  <img id="gear" data-src="../../img/src/icons/gear-clock.svg" style="position:absolute;left:68px;top:44px;width:148px;filter:drop-shadow(0 8px 8px rgba(20,8,40,.35))">
+  <div class="cshadow" style="left:228px;top:198px;width:34px;height:8px"></div>
+  <div class="cball pink" style="left:234px;top:176px;width:22px;height:22px;font-size:22px"></div>
+  <div class="cball mint" style="left:30px;top:62px;width:16px;height:16px;font-size:16px"></div>
+</div>
+<!-- clay number balls for the timeline on the lilac slab: pink = starts, blue = ends, mint = back to normal (the shared lilac ones vanish on lilac) -->
+<div class="mark" data-out="clay/marks/39-num-1.png" style="width:44px;height:48px">
+  <div class="cshadow" style="left:8px;top:36px;width:28px;height:8px"></div>
+  <div class="cball pink" style="left:4px;top:2px;width:36px;height:36px;font-size:36px"></div>
+  <div style="position:absolute;left:4px;top:2px;width:36px;height:36px;display:grid;place-items:center;font:600 19px/1 'Hahmlet',Georgia,serif;color:#3B2A62;text-shadow:0 1px 0 rgba(255,255,255,.55)">1</div>
+</div>
+<div class="mark" data-out="clay/marks/39-num-2.png" style="width:44px;height:48px">
+  <div class="cshadow" style="left:8px;top:36px;width:28px;height:8px"></div>
+  <div class="cball blue" style="left:4px;top:2px;width:36px;height:36px;font-size:36px"></div>
+  <div style="position:absolute;left:4px;top:2px;width:36px;height:36px;display:grid;place-items:center;font:600 19px/1 'Hahmlet',Georgia,serif;color:#3B2A62;text-shadow:0 1px 0 rgba(255,255,255,.55)">2</div>
+</div>
+<div class="mark" data-out="clay/marks/39-num-3.png" style="width:44px;height:48px">
+  <div class="cshadow" style="left:8px;top:36px;width:28px;height:8px"></div>
+  <div class="cball mint" style="left:4px;top:2px;width:36px;height:36px;font-size:36px"></div>
+  <div style="position:absolute;left:4px;top:2px;width:36px;height:36px;display:grid;place-items:center;font:600 19px/1 'Hahmlet',Georgia,serif;color:#3B2A62;text-shadow:0 1px 0 rgba(255,255,255,.55)">3</div>
+</div>
+<script src="kit.js"></script>
+<script>
+  K.init(3939);
+  // gear-clock.svg's confetti group runs straight into <defs>: mark where it ends so K.clayIcons() strips only the confetti.
+  const prep = (img, fix) => new Promise(res => { const x = new XMLHttpRequest(); x.open('GET', img.dataset.src); x.onload = () => { img.dataset.src = URL.createObjectURL(new Blob([fix(x.responseText)], { type: 'image/svg+xml' })); res(); }; x.send(); });
+  const keepDefs = t => t.replace(/\n(\s*)<defs>/, '\n$1<!-- defs -->\n$1<defs>');
+  K.pedestal(document.getElementById('ped'), { cx: 140, cy: 176, rx: 72, ry: 15, h: 22, top: ['#F3F4FF', '#D3D9FF', '#A9B4F7'], side: ['#BCC5FF', '#8592E8', '#4F5BB0'] });
+  prep(document.getElementById('gear'), keepDefs).then(K.clayIcons).then(K.done);
+</script>
+</body></html>
