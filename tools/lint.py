@@ -3,6 +3,7 @@
     python3 tools/lint.py                 # every template
     python3 tools/lint.py 04 15 27        # just these (by number or file stem)
     python3 tools/lint.py --clay [nums]   # the clay/ set (same rules, plus same merge tags as the Creative twin)
+    python3 tools/lint.py --bold [nums]   # the bold/ set (left-aligned: no centring rule; same merge tags as the twin)
 
 Flags AI-generated tells and build mistakes. Errors break the build rules; warnings are things a
 human should look at. Exit code 1 if any errors.
@@ -34,7 +35,7 @@ def visible_text(src):
     return re.sub(r'\s+', ' ', html.unescape(body)).strip()
 
 
-def lint(path, modern=False, twin_check=False):
+def lint(path, modern=False, twin_check=False, left=False):
     src = path.read_text()
     errors, warns = [], []
     text = visible_text(src)
@@ -57,7 +58,7 @@ def lint(path, modern=False, twin_check=False):
         if re.search(pattern, body_html):
             errors.append(f'{why} in email HTML (unsupported in many clients; bake it into an image)')
     h1tag = re.search(r'(?is)<h1\b[^>]*>', src)
-    if not modern and h1tag and 'text-align:center' not in h1tag.group(0).replace(' ', ''):
+    if not modern and not left and h1tag and 'text-align:center' not in h1tag.group(0).replace(' ', ''):
         warns.append('headline is not centred (the system is centred)')
     if re.search(r'£\s?\d|\$\s?\d', text):
         warns.append('hardcoded money amount (use a merge tag)')
@@ -113,13 +114,15 @@ def lint(path, modern=False, twin_check=False):
 def main():
     modern = '--modern' in sys.argv
     clay = '--clay' in sys.argv
+    bold = '--bold' in sys.argv
     picks = [a for a in sys.argv[1:] if not a.startswith('--')]
-    files = sorted((REPO / 'modern' if modern else REPO / 'clay' if clay else REPO).glob('[0-9][0-9]-*.html'))
+    folder = 'modern' if modern else 'clay' if clay else 'bold' if bold else ''
+    files = sorted((REPO / folder if folder else REPO).glob('[0-9][0-9]-*.html'))
     if picks:
         files = [f for f in files if any(f.stem == p or f.stem.startswith(p + '-') or f.stem.startswith(p) for p in picks)]
     headlines, total_err, total_warn = {}, 0, 0
     for f in files:
-        headline, errors, warns = lint(f, modern, clay)
+        headline, errors, warns = lint(f, modern, clay or bold, bold)
         headlines.setdefault(headline.lower(), []).append(f.stem)
         status = 'ERROR' if errors else ('warn' if warns else 'ok')
         print(f'{status:5}  {f.stem}  — {headline}')

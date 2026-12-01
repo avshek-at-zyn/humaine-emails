@@ -96,6 +96,7 @@
   <div class="stylepick" role="group" aria-label="Design version">
     <button type="button" id="st-creative" title="Hand-made: handwriting, marker marks, torn paper and stamps">Creative <small>hand-made</small></button>
     <button type="button" id="st-clay" title="3D clay: puffy clay cards and buttons, studio-lit clay scenes">Clay <small>3D</small></button>
+    <button type="button" id="st-bold" title="Fintech in the Zyn v2 brand: big type, colour blocks, clean detail panels">Bold <small>fintech</small></button>
   </div>
   <div class="label"><b id="count">43</b> email templates &middot; every flow in the app</div>
 </div>
@@ -218,11 +219,13 @@
   try { if (localStorage.getItem('humaine-preview-data') === 'tags') mode = 'tags'; } catch (e) {}
   const fill = s => mode === 'sample' ? String(s || '').replace(TAG, (m, k) => k in samples ? samples[k] : m) : String(s || '');
 
-  // Two designs of every email: Creative (repo root, hand-made) and Clay (clay/, 3D clay). Old ?style=modern links open Clay.
+  // Three designs of every email: Creative (repo root, hand-made), Clay (clay/, 3D clay) and Bold (bold/, fintech in the Zyn v2 brand).
+  // Old ?style=modern links open Clay.
+  const STYLES = ['creative', 'clay', 'bold'];
   let style = new URLSearchParams(location.search).get('style');
-  if (style !== 'clay' && style !== 'modern' && style !== 'creative') { try { style = localStorage.getItem('humaine-preview-style'); } catch (e) {} }
-  style = style === 'clay' || style === 'modern' ? 'clay' : 'creative';
-  const fileOf = stem => (style === 'clay' ? 'clay/' : '') + stem + '.html';
+  if (!STYLES.includes(style) && style !== 'modern') { try { style = localStorage.getItem('humaine-preview-style'); } catch (e) {} }
+  style = style === 'modern' ? 'clay' : STYLES.includes(style) ? style : 'creative';
+  const fileOf = stem => ({ clay: 'clay/', bold: 'bold/' }[style] || '') + stem + '.html';
 
   const pages = new Map();
   const load = file => {
@@ -286,12 +289,21 @@
     Promise.all([load(file), samplesReady]).then(([html]) => {
         if (file !== fileOf(el.dataset.stem)) return;
         const thumb = el.querySelector('.thumb');
-        thumb.style.backgroundImage = ''; thumb.style.backgroundSize = '';
+        thumb.style.background = '';
         if (!html) return;
         const doc = new DOMParser().parseFromString(html, 'text/html');
         el.dataset.subject = (doc.querySelector('title')?.textContent || '').trim();
         el.dataset.pre = (doc.body.querySelector('div')?.textContent || '').replace(/[‌ \s]+/g, ' ').trim();
         // Thumbnail: the email's own artwork (a hero scene, or the sticker / bento icon when there isn't one).
+        // Bold has no artwork: its thumbnail is the hero block's tint with the hero icon on it.
+        const hero = doc.querySelector('.hero');
+        if (hero) {
+          const grad = (hero.getAttribute('style') || '').match(/linear-gradient\([^;]*\)/);
+          const icon = hero.querySelector('img[src*="/img/bold/icons/"]');
+          thumb.style.background = (icon ? `url('${icon.getAttribute('src').replace(PROD, HERE)}') center/18px no-repeat, ` : '') + (grad ? grad[0] : hero.getAttribute('bgcolor') || '');
+          paint(el);
+          return;
+        }
         const art = [...doc.images].map(n => n.getAttribute('src') || '').find(u => /\/img\/(clay\/)?hero\/|\/img\/marks\/[^/]*sticker|\/img\/clay\/marks\/\d\d-vignette/.test(u));
         if (art) {
           thumb.style.backgroundImage = `url('${art.replace(PROD, HERE)}')`;
@@ -413,17 +425,15 @@
   const setStyle = (next, first) => {
     style = next;
     try { localStorage.setItem('humaine-preview-style', style); } catch (e) {}
-    document.getElementById('st-creative').classList.toggle('on', style === 'creative');
-    document.getElementById('st-clay').classList.toggle('on', style === 'clay');
+    STYLES.forEach(k => document.getElementById('st-' + k).classList.toggle('on', style === k));
     const url = new URL(location.href);
-    if (style === 'clay') url.searchParams.set('style', 'clay'); else url.searchParams.delete('style');
+    if (style !== 'creative') url.searchParams.set('style', style); else url.searchParams.delete('style');
     history.replaceState(null, '', url.pathname + url.search + location.hash);
     if (first) return;
     items.forEach(meta);
     if (current) select(current);
   };
-  document.getElementById('st-creative').addEventListener('click', () => style !== 'creative' && setStyle('creative'));
-  document.getElementById('st-clay').addEventListener('click', () => style !== 'clay' && setStyle('clay'));
+  STYLES.forEach(k => document.getElementById('st-' + k).addEventListener('click', () => style !== k && setStyle(k)));
   setStyle(style, true);
 
   const hash = location.hash.slice(1);

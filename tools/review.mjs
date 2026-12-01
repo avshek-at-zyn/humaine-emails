@@ -3,7 +3,7 @@
 // Flags horizontal overflow (also at 360px, no screenshot), missing images, unfilled tags, an Ask prompt that wraps and a one-word last headline line.
 //
 //   node review.mjs [outDir] [stem-prefixes...]     e.g. node review.mjs /tmp/qa 27 28 29
-//   node review.mjs --clay [outDir] [stems...]      the clay/ set (--modern for modern/)
+//   node review.mjs --clay [outDir] [stems...]      the clay/ set (--bold for bold/)
 //   -> <outDir>/<stem>.desktop.png, <stem>.mobile.png, sheet-<n>.png (4 mobile renders per sheet, top 1800px)
 
 import puppeteer from 'puppeteer-core';
@@ -16,7 +16,7 @@ const PROD = 'https://humaine-email.vercel.app/';
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.html': 'text/html' };
 
-const SET = process.argv.includes('--clay') ? 'clay' : process.argv.includes('--modern') ? 'modern' : '';  // which design to review
+const SET = ['clay', 'bold', 'modern'].find(k => process.argv.includes('--' + k)) || '';  // which design to review
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const SRC = SET ? path.join(ROOT, SET) : ROOT;
 const outDir = path.resolve(args[0] || path.join(ROOT, 'tools/.shots/review'));

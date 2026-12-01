@@ -1,24 +1,25 @@
 # humAIne Email Templates
 
-**43 production-ready HTML emails** for **humAIne** (a Zyn Global product), each in **two designs**: **Creative** and **Clay** — every email the product's flows need. **Creative** (repo root) feels native to the humAIne app (same canvas, type, clay illustrations and planetary backdrop) with a hand-made layer on top: handwritten notes, marker marks, ink stamps and torn paper. **Clay** (`clay/`) is a modern 3D take: the app's clay icons standing on clay pedestals under studio light, puffy clay cards, pills and buttons, and raised 3D figures. Plus a browser-based preview viewer that switches between them and copies any email's HTML.
+**43 production-ready HTML emails** for **humAIne** (a Zyn Global product), each in **three designs**: **Creative**, **Clay** and **Bold** — every email the product's flows need. **Creative** (repo root) feels native to the humAIne app (same canvas, type, clay illustrations and planetary backdrop) with a hand-made layer on top: handwritten notes, marker marks, ink stamps and torn paper. **Clay** (`clay/`) is a modern 3D take: the app's clay icons standing on clay pedestals under studio light, puffy clay cards, pills and buttons, and raised 3D figures. **Bold** (`bold/`) is a flat fintech take in the Zyn v2 brand ([v2earlyaccess.vercel.app](https://v2earlyaccess.vercel.app)), the way Wise, Revolut and Robinhood write email: one deep gradient colour block with a heavy Manrope headline or a giant figure, clean hairline detail panels, a gradient pill button. Plus a browser-based preview viewer that switches between them and copies any email's HTML.
 
 **Live preview:** [humaine-email.vercel.app](https://humaine-email.vercel.app) · **Design and flow reference:** the humAIne app, [humaine-personal-mobile.vercel.app](https://humaine-personal-mobile.vercel.app)
 
 ---
 
-## Two designs, one data contract
+## Three designs, one data contract
 
-| | **Creative** — repo root | **Clay** — `clay/` |
-|---|---|---|
-| Feel | Hand-made: precise data with a human hand drawn over it | 3D clay: soft, puffy, studio-lit, modern |
-| Canvas | `#090B14` | `#0E0C18` |
-| Type | Hahmlet headlines, DM Sans body | Hahmlet headlines, figures, card titles and the Ask prompt; DM Sans body |
-| Headlines | Centred, one hand-drawn mark (underline or ring) | Centred, the key phrase pressed into a lilac clay chip |
-| Signature block | Torn and taped paper (receipts, tickets, notepad and calendar pages) with ink stamps | A puffy lilac clay slab: raised 3D figure, rows, a coloured clay pill (Paid, Declined, Refunded…) |
-| Artwork | Collage heroes, die-cut stickers, handwriting (`img/hero/`, `img/marks/`) | The clay icon on a clay pedestal among matte clay planets: a studio hero or a compact vignette (`img/clay/`) |
-| Parts | Mono log rows, chat-bubble Ask, hand-drawn rule | Dark clay chips, tiles, numbered clay balls, a puffy gradient button, a clay speech bubble with the humAIne medallion |
+| | **Creative** — repo root | **Clay** — `clay/` | **Bold** — `bold/` |
+|---|---|---|---|
+| Feel | Hand-made: precise data with a human hand drawn over it | 3D clay: soft, puffy, studio-lit, modern | Fintech (Wise, Revolut, Robinhood) in the Zyn v2 brand: flat, confident, big type |
+| Canvas | `#090B14` | `#0E0C18` | `#07060E` |
+| Type | Hahmlet headlines, DM Sans body | Hahmlet headlines, figures, card titles and the Ask prompt; DM Sans body | Manrope 800 headlines and figures, Helvetica Neue body, uppercase letter-spaced kickers |
+| Layout | Centred | Centred | Left-aligned, full-width buttons on phones |
+| Headlines | One hand-drawn mark (underline or ring) | The key phrase pressed into a lilac clay chip | Inside a deep gradient colour block (blue, indigo, violet, orchid, teal, ember, navy) |
+| Signature block | Torn and taped paper (receipts, tickets, notepad and calendar pages) with ink stamps | A puffy lilac clay slab: raised 3D figure, rows, a coloured clay pill (Paid, Declined, Refunded…) | A giant figure in the colour block, hairline detail panels, a progress tracker, before → after rows or an editorial index |
+| Artwork | Collage heroes, die-cut stickers, handwriting (`img/hero/`, `img/marks/`) | The clay icon on a clay pedestal among matte clay planets: a studio hero or a compact vignette (`img/clay/`) | No pictures: line icons, the site's dashed orbit and sparkles, status dots (`img/bold/`) |
+| Parts | Mono log rows, chat-bubble Ask, hand-drawn rule | Dark clay chips, tiles, numbered clay balls, a puffy gradient button, a clay speech bubble with the humAIne medallion | Status pills, split panels, the site's #768AFF→#FA81D6 pill button, the "try thinking with" Ask prompt with a pink cursor |
 
-Both versions of an email share the same file name, subject line, preheader, facts and **exactly the same merge tags**, so your backend sends either without changes. `python3 tools/lint.py --clay` fails if a Clay email's tags drift from its Creative twin. Pick one design per send, or A/B them.
+Every version of an email shares the same file name, subject line, preheader, facts and **exactly the same merge tags**, so your backend sends any of them without changes. `python3 tools/lint.py --clay` and `--bold` fail if an email's tags drift from its Creative twin. Pick one design per send, or A/B them.
 
 ## How the catalogue was built
 
@@ -215,18 +216,18 @@ node collage.mjs                    # render every hero, sticker, note, stamp an
 node collage.mjs 28 37              # just these emails' artwork
 node shot.mjs 04-password-reset.html   # desktop + mobile screenshots (uses local Chrome)
 node review.mjs /tmp/qa 27 28       # same, filled with samples.json, plus contact sheets
-node review.mjs --clay /tmp/qa      # the Clay set
+node review.mjs --clay /tmp/qa      # the Clay set (--bold for the Bold set)
 python3 lint.py                     # copy + build checks on every template (or: python3 lint.py 04 15)
-python3 lint.py --clay              # Clay set, incl. same-merge-tags-as-Creative check
+python3 lint.py --clay              # Clay set, incl. same-merge-tags-as-Creative check (--bold for Bold)
 python3 readme_tags.py              # rebuild the merge-tag tables below from the templates
 ```
 
-- **`collage.mjs`** — the artwork renderer. Each email has a page in `tools/collage/<nn>-*.html` (Creative) and `tools/collage/c-<nn>-*.html` (Clay) built with the kit (`kit.css` for planets, glows, notes, tape, stickers, stamps and paper; `kit.js` for seeded hand-drawn orbits, arrows, swashes, doodles, torn edges, perforations and grain). Every element marked `data-out="hero/…jpg"` or `data-out="marks/…png"` is captured at 2× into `img/`. `00-shared.html` and `c-00-shared.html` hold the shared marks. For Clay, `clay.css` has the studio backdrop, matte clay balls and slabs, and `kit.js` adds `K.pedestal()`, `K.torus()` (clay rings) and `K.clayIcons()` (loads icons without their 2D flecks). Edit a page, re-run with its number, done.
+- **`collage.mjs`** — the artwork renderer. Each email has a page in `tools/collage/<nn>-*.html` (Creative) and `tools/collage/c-<nn>-*.html` (Clay) built with the kit (`kit.css` for planets, glows, notes, tape, stickers, stamps and paper; `kit.js` for seeded hand-drawn orbits, arrows, swashes, doodles, torn edges, perforations and grain). Every element marked `data-out="hero/…jpg"` or `data-out="marks/…png"` is captured at 2× into `img/`. `00-shared.html` and `c-00-shared.html` hold the shared marks. For Clay, `clay.css` has the studio backdrop, matte clay balls and slabs, and `kit.js` adds `K.pedestal()`, `K.torus()` (clay rings) and `K.clayIcons()` (loads icons without their 2D flecks). Edit a page, re-run with its number, done. Bold has no per-email artwork: `b-00-shared.html` renders its line icons (`img/bold/icons/`), status dots, kicker square, orbit overlay and Ask avatar (`img/bold/marks/`).
 - **`shot.mjs`** — headless screenshots at 640px and 390px. Requests for production image URLs are served from the repo, so you can check an email before deploying. Prints `MISSING ASSETS` if any image 404s.
 - **`review.mjs`** — QA renders with realistic values from `samples.json` (raw tags hide wrapping problems): desktop + mobile full pages, plus an overflow pass at 360px. It flags overflow, missing images, unfilled tags, an Ask prompt that wraps and a one-word last headline line, and builds contact sheets of four mobile renders each.
 - **`lint.py`** — the Zyn copy and build linter: banned chatbot phrases, American spellings, em dashes, exclamation marks, staccato or question headlines, trailing full stops, Ask prompts that would wrap, plus `<script>`, light-mode CSS, CSS position/transform/flex or negative margins in email HTML, an off-centre headline, brand casing, braces, alt text and hardcoded prices. Exit code 1 on errors.
 - **`readme_tags.py`** — regenerates the merge-tag tables in this README straight from the templates, so the docs can't drift.
-- **`briefs/`** — the product facts, footer variants, copy rules (`zyn-vibe.md`), the hand-made Creative system (`handmade.md`) and the Clay system (`clay.md`) the templates were built from.
+- **`briefs/`** — the product facts, footer variants, copy rules (`zyn-vibe.md`), the hand-made Creative system (`handmade.md`), the Clay system (`clay.md`) and the Bold system (`bold.md`) the templates were built from.
 
 ---
 
@@ -336,7 +337,7 @@ Table-based, fully inline styles, solid-colour fallbacks throughout.
 
 ## Preview viewer
 
-`index.html` is an inbox-style browser in the app's look. A **Creative / Clay** switch in the top bar flips every email between the two designs; the choice is remembered, and `?style=clay` links straight into Clay (`index.html?style=clay#28`). Beyond that it has all 43 emails grouped by category (Onboarding, Sign-in & recovery, Security updates, Account & data, Billing, App updates, News & offers, Support) with hero thumbnails, a search box, subjects and preheaders read live from each template, a **Desktop / Mobile** width toggle, arrow-key navigation and deep links (`index.html#27`).
+`index.html` is an inbox-style browser in the app's look. A **Creative / Clay / Bold** switch in the top bar flips every email between the three designs; the choice is remembered, and `?style=clay` or `?style=bold` links straight into a design (`index.html?style=bold#28`). Beyond that it has all 43 emails grouped by category (Onboarding, Sign-in & recovery, Security updates, Account & data, Billing, App updates, News & offers, Support) with hero thumbnails, a search box, subjects and preheaders read live from each template, a **Desktop / Mobile** width toggle, arrow-key navigation and deep links (`index.html#27`).
 
 - **Copy HTML** copies the open email's template (current design, `{{merge tags}}` intact) to paste into your email platform. **Code** shows the source with merge tags highlighted.
 - **Sample data / Merge tags.** By default every `{{tag}}` is filled from `samples.json` (a fictional customer, real-looking dates, £ amounts and a masked card), so you see each email the way a customer would. Switch to *Merge tags* to see the raw template. The templates themselves are never modified.
