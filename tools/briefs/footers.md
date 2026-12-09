@@ -34,7 +34,7 @@ LEGAL: `Sent to {{recipient_email}} because REASON. It&rsquo;s a one-off service
 
 ## 3. billing — anything the user is charged for (always reaches them)
 LINKS: Help centre `{{help_url}}` · Billing `{{billing_url}}` · Privacy `{{privacy_url}}`
-LEGAL: `Sent to your billing email, {{billing_email}}. Emails about charges always reach you while you have a humAIne plan.<br>humAIne Personal is operated by Zyn Global.<br>&copy; {{current_year}} {{company_name}} &middot; {{company_address}}`
+LEGAL: `Sent to your billing email, {{billing_email}}. Emails about charges always reach you while you have a humAIne plan.<br>humAIne CoThink is operated by Zyn Global.<br>&copy; {{current_year}} {{company_name}} &middot; {{company_address}}`
 
 ## 4. updates — App updates (always on by product policy)
 LINKS: Help centre `{{help_url}}` · Notification settings `{{notification_settings_url}}` · Privacy `{{privacy_url}}`

@@ -14,7 +14,7 @@ If something you need isn't here, use a merge tag instead of guessing a value.
   checks, VPN recommendations, zero-trust, data-breach exposure scans, ransomware posture board updates, phishing simulation results.
 - Organisations exist (an organisation can set shorter retention; members can have an administrator). No workspaces, dashboards,
   teams or data sources — never mention those.
-- Brand name is written **humAIne** (lowercase h). Tagline: "Disruptively Human . Trust Co-created." humAIne Personal is operated by Zyn Global.
+- Brand name is written **humAIne** (lowercase h). Tagline: "Disruptively Human . Trust Co-created." humAIne CoThink is operated by Zyn Global.
 - Security emails are sent as: **humAIne Security <no-reply@zynglobal.ai>** (from the app's own demo inbox).
 
 ## Accounts & sign-in
@@ -83,7 +83,7 @@ you are charged for always reach you, by push and by email."
 | news | News & PR | "Briefings on what has happened in security this week, and anything written about the organisations you follow." | email OFF by default (opt-in) |
 | promotions | Promotions | "Offers, plan news, and the occasional thing we think you would want. Off unless you ask for it." | email OFF by default (opt-in) |
 
-## Billing — humAIne Personal
+## Billing — humAIne CoThink
 - Plans: **Monthly** (£99/month, "Monthly subscription · cancel anytime") and **Annual** (£1,099/year, "Annual subscription · renews {date}").
   Use merge tags for amounts/dates — never hardcode prices.
 - In-app promotion seen: "Annual costs two months less — Switch before your renewal on {date}."
@@ -91,7 +91,7 @@ you are charged for always reach you, by push and by email."
 - Payment: Visa / Mastercard; "Card details go straight to our payment provider — humAIne never stores them." Updating payment details
   ("Update payment details") also holds the **name and address that go on the invoice** — leave the card blank to change only those.
 - **Billing email**: "Invoices and receipts go here." After paying: "Confirmation sent to {billing email}".
-- Invoices: numbers like HUM-2026-0114; line e.g. "humAIne Personal · Annual"; status Paid / Refunded; downloadable PDF; "Invoices
+- Invoices: numbers like HUM-2026-0114; line e.g. "humAIne CoThink · Annual"; status Paid / Refunded; downloadable PDF; "Invoices
   stay available after you cancel." Refunds appear as negative "Total refunded".
 - **Cancel**: "Type your name to confirm"; shows "Paid for this term", "Access until {date}", "Refunded today £0.00". After cancelling:
   "Cancelled — you keep full access until {date}." "Nothing more is charged", "Your chats, files and invoices stay", "You can subscribe

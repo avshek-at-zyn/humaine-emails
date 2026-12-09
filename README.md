@@ -2,11 +2,55 @@
 
 **43 production-ready HTML emails** for **humAIne** (a Zyn Global product), each in **three designs**: **Creative**, **Clay** and **Bold** — every email the product's flows need. **Creative** (repo root) feels native to the humAIne app (same canvas, type, clay illustrations and planetary backdrop) with a hand-made layer on top: handwritten notes, marker marks, ink stamps and torn paper. **Clay** (`clay/`) is a modern 3D take: the app's clay icons standing on clay pedestals under studio light, puffy clay cards, pills and buttons, and raised 3D figures. **Bold** (`bold/`) is a flat fintech take in the Zyn v2 brand ([v2earlyaccess.vercel.app](https://v2earlyaccess.vercel.app)), the way Wise, Revolut and Robinhood write email: one deep gradient colour block with a heavy Manrope headline or a giant figure, clean hairline detail panels, a gradient pill button. Plus a browser-based preview viewer that switches between them and copies any email's HTML.
 
+## Primary emails — humAIne CoThink (`zyn/`)
+
+The emails the product ships first are the **16 items on the Confluence page "Automated Email Communications"**: 12 emails, 2 WhatsApp messages and the 2 footers. They sit at the top of the viewer's sidebar, in Confluence order and with Confluence names, in one design: **Zyn**. Everything else in this repo sits behind the viewer's **See all templates** button: the other templates the app's flows might need.
+
+| # | Confluence item | File | Subject |
+|---|---|---|---|
+| 01 | Welcome Email | `zyn/p01-welcome.html` | Welcome to humAIne CoThink |
+| 02 | Subscription Confirmation | `zyn/p02-subscription-confirmed.html` | Your humAIne CoThink subscription is confirmed |
+| 03 | Password Reset | `zyn/p03-password-reset.html` | Reset your humAIne CoThink password |
+| 04 | Password Changed Confirmation | `zyn/p04-password-changed.html` | Your humAIne CoThink password has been changed |
+| 05 | Recovery Method Code (Email) | `zyn/p05-recovery-email-code.html` | Verify your recovery email address |
+| 06 | Recovery Method Code (Phone) | `zyn/p06-recovery-phone-code.html` | WhatsApp message |
+| 07 | Recovery Method Confirmation (Email) | `zyn/p07-recovery-email-confirmed.html` | Your recovery email address is confirmed |
+| 08 | Recovery Method Confirmation (Phone) | `zyn/p08-recovery-phone-confirmed.html` | WhatsApp message |
+| 09 | Account Details Changed | `zyn/p09-account-details-changed.html` | Your humAIne CoThink profile has been updated |
+| 10 | New Device Login | `zyn/p10-new-device-sign-in.html` | New sign-in to your humAIne CoThink account |
+| 11 | Subscription Renewed | `zyn/p11-subscription-renewed.html` | Your humAIne CoThink subscription has renewed |
+| 12 | Subscription Cancelled | `zyn/p12-subscription-cancelled.html` | Your humAIne CoThink subscription has been cancelled |
+| 13 | Account Deletion | `zyn/p13-account-deletion-scheduled.html` | Your humAIne CoThink account is scheduled for deletion |
+| 14 | Account Deletion Confirmation | `zyn/p14-account-deleted.html` | Your humAIne CoThink account has been deleted |
+| 15 | Email Footer | `zyn/p15-footer.html` | Footer for every account, security and billing email |
+| 16 | Email Footer (marketing) | `zyn/p16-footer-marketing.html` | Footer for anything someone opts in to |
+
+**Copy** is the Confluence copy: subject lines, preview text, body, the "Think. Decide. Lead." sign-off and "With gratitude, The Zyn Global team". The emails don't add sentences of their own. Edits: "work through decision" became "decisions". The Password Reset body was not in the page export used, so it follows the same voice and the app's own reset wording; check it against Confluence.
+
+**The Zyn design** comes from the app's own things, with no sparkles:
+- the head mark's fine contour lines, as a ribbon of lines running cyan → periwinkle → lilac under each email's clay icon
+- the app's lilac clay icons, without their ambient flecks
+- Hahmlet headlines and DM Sans body
+- glass cards and the #768AFF → #FA81D6 button
+- the three planets as the full stops of "Think. Decide. Lead."
+
+Each email's opening line from Confluence is its headline, under "Hi {{first_name}},". Each email has one focal block taken from its own data:
+- a plan card with the amount paid
+- the code plate
+- the in-app sign-in notification, then every sign-in detail
+- the seven-day deletion window
+- the date access ends
+- a CoThink chat bubble in the welcome email
+
+The WhatsApp items are previews of the message plus its raw text; **Copy text** copies that text with its merge tags. The footer items' **Copy footer** gives the footer rows (`FOOTER START` to `FOOTER END`).
+
+Build: `cd tools && node zyn-build.mjs` writes `zyn/` from shared blocks, so the footer, sign-off and masthead are identical everywhere. Artwork: `node collage.mjs z-00`. Checks: `node review.mjs --zyn`, `python3 lint.py --zyn`.
+
 **Live preview:** [humaine-email.vercel.app](https://humaine-email.vercel.app) · **Design and flow reference:** the humAIne app, [humaine-personal-mobile.vercel.app](https://humaine-personal-mobile.vercel.app)
 
 ---
 
-## Three designs, one data contract
+## The other templates: three designs, one data contract
 
 | | **Creative** — repo root | **Clay** — `clay/` | **Bold** — `bold/` |
 |---|---|---|---|
@@ -79,7 +123,7 @@ The app's rule — *"A sign-in you did not make, a change to your account and an
 | `24-account-deleted.html` | The account was deleted (immediate, irreversible) | account |
 | `25-account-suspended.html` | The account was suspended under the Acceptable Use Policy | security |
 
-### Billing — humAIne Personal
+### Billing — humAIne CoThink
 | File | Sent when | Footer |
 |------|-----------|--------|
 | `27-subscription-confirmed.html` | First payment — the plan is active | billing |
@@ -337,9 +381,9 @@ Table-based, fully inline styles, solid-colour fallbacks throughout.
 
 ## Preview viewer
 
-`index.html` is an inbox-style browser in the app's look. A **Creative / Clay / Bold** switch in the top bar flips every email between the three designs; the choice is remembered, and `?style=clay` or `?style=bold` links straight into a design (`index.html?style=bold#28`). Beyond that it has all 43 emails grouped by category (Onboarding, Sign-in & recovery, Security updates, Account & data, Billing, App updates, News & offers, Support) with hero thumbnails, a search box, subjects and preheaders read live from each template, a **Desktop / Mobile** width toggle, arrow-key navigation and deep links (`index.html#27`).
+`index.html` is an inbox-style browser in the app's look. The sidebar opens on the **primary emails**: the 14 humAIne CoThink emails and WhatsApp messages from Confluence, then the 2 footers, all in the Zyn design (deep link: `index.html#p10-new-device-sign-in`). Under them, **See all templates** opens the other 33 templates the app's flows might need. For those, a **Creative / Clay / Bold** switch in the top bar flips between the three designs; the choice is remembered, and `?style=clay` or `?style=bold` links straight into a design (`index.html?style=bold#28`). Ten older templates are left out of the list because a primary email now covers the same event (`02`, `04`, `07`, `11`, `21`, `22`, `23`, `24`, `27`, `34`); their files are still here. The other templates are grouped by category (Onboarding, Sign-in & recovery, Security updates, Account & data, Billing, App updates, News & offers, Support) with hero thumbnails, a search box, subjects and preheaders read live from each template, a **Desktop / Mobile** width toggle, arrow-key navigation and deep links (`index.html#27`).
 
-- **Copy HTML** copies the open email's template (current design, `{{merge tags}}` intact) to paste into your email platform. **Code** shows the source with merge tags highlighted.
+- **Copy HTML** copies the open email's template (current design, `{{merge tags}}` intact) to paste into your email platform. On a WhatsApp item it reads **Copy text** and copies the message text; on a footer, **Copy footer** copies just the footer rows. **Code** shows the source with merge tags highlighted.
 - **Sample data / Merge tags.** By default every `{{tag}}` is filled from `samples.json` (a fictional customer, real-looking dates, £ amounts and a masked card), so you see each email the way a customer would. Switch to *Merge tags* to see the raw template. The templates themselves are never modified.
 - **Links** in the preview don't navigate; clicking one shows which merge tag it uses (*Links to `{{reset_password_url}}`*).
 - Served from anywhere other than production (localhost, a preview deploy), image URLs are pointed at that origin, so you see local changes before they ship.

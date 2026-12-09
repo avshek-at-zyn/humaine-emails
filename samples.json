@@ -104,7 +104,7 @@
   "days_saved": "30",
   "minutes_remaining": "4",
 
-  "deletion_date": "6 Oct 2026",
+  "deletion_date": "13 Oct 2026",
   "deletion_time": "10:05",
   "suspension_date": "6 Oct 2026",
   "suspension_reason": "Requests that looked like testing systems you don't have permission to test",
@@ -114,7 +114,7 @@
   "file_size": "24 MB",
   "download_expiry": "13 Oct 2026, 18:20",
 
-  "plan_name": "humAIne Personal",
+  "plan_name": "humAIne CoThink",
   "plan_interval": "Annual",
   "plan_period": "year",
   "old_plan": "Monthly",
@@ -193,5 +193,20 @@
   "story_3_tag": "Phishing",
   "story_3_title": "New invoice-fraud kit targets finance teams",
   "story_3_summary": "It imitates supplier emails closely enough to slip past basic filters.",
-  "story_3_source": "BBC News"
+  "story_3_source": "BBC News",
+
+  "contact_url": "mailto:hello@zynglobal.ai",
+  "account_settings_url": "https://humaine.zynglobal.ai/settings/account",
+  "restore_account_url": "https://humaine.zynglobal.ai/restore/Qa73Lx",
+  "linkedin_url": "https://www.linkedin.com/",
+  "instagram_url": "https://www.instagram.com/",
+  "youtube_url": "https://www.youtube.com/",
+  "x_url": "https://x.com/",
+  "code_validity": "10 minutes",
+  "start_date": "14 Jul 2026",
+  "renewed_date": "14 Jul 2027",
+  "next_renewal_date": "14 Jul 2028",
+  "updated_fields": "Name and registered address",
+  "device_os": "iOS 19",
+  "sign_in_app": "Mobile app"
 }

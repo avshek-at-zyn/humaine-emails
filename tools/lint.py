@@ -4,6 +4,8 @@
     python3 tools/lint.py 04 15 27        # just these (by number or file stem)
     python3 tools/lint.py --clay [nums]   # the clay/ set (same rules, plus same merge tags as the Creative twin)
     python3 tools/lint.py --bold [nums]   # the bold/ set (left-aligned: no centring rule; same merge tags as the twin)
+    python3 tools/lint.py --zyn [nums]    # the zyn/ primary set: build rules only (its copy is fixed by the Confluence page),
+                                          # WhatsApp previews checked for tags and brand casing only
 
 Flags AI-generated tells and build mistakes. Errors break the build rules; warnings are things a
 human should look at. Exit code 1 if any errors.
@@ -35,10 +37,19 @@ def visible_text(src):
     return re.sub(r'\s+', ' ', html.unescape(body)).strip()
 
 
-def lint(path, modern=False, twin_check=False, left=False):
+def lint(path, modern=False, twin_check=False, left=False, fixed_copy=False):
     src = path.read_text()
     errors, warns = [], []
     text = visible_text(src)
+    if fixed_copy and 'name="channel" content="whatsapp"' in src:  # a WhatsApp preview page, not an email
+        if src.count('{{') != src.count('}}'):
+            errors.append('unbalanced merge-tag braces')
+        if re.search(r'Hum[Aa][Ii]ne|HUMAINE|\bHumaine\b', text.replace('humAIne', '')):
+            errors.append('brand casing: write humAIne')
+        if '<template id="message">' not in src:
+            errors.append('no <template id="message"> (the text the viewer copies)')
+        title = re.search(r'(?is)<title>(.*?)</title>', src)
+        return (title.group(1) if title else ''), errors, warns
     lower = re.sub(r'\{\{[^}]*\}\}', ' ', text).lower()  # merge-tag names are not copy
 
     if '<script' in src.lower():
@@ -63,7 +74,7 @@ def lint(path, modern=False, twin_check=False, left=False):
     if re.search(r'£\s?\d|\$\s?\d', text):
         warns.append('hardcoded money amount (use a merge tag)')
 
-    for phrase in BANNED:
+    for phrase in ([] if fixed_copy else BANNED):
         if phrase in lower:
             warns.append(f'banned phrase: "{phrase}"')
     for pattern, uk in AMERICAN.items():
@@ -85,13 +96,13 @@ def lint(path, modern=False, twin_check=False, left=False):
             warns.append(f'staccato "X. Y." headline: "{headline}"')
         if headline.endswith('?'):
             warns.append(f'question headline: "{headline}"')
-        if headline.endswith('.') and not modern:
+        if headline.endswith('.') and not modern and not fixed_copy:
             warns.append(f'headline ends with a full stop (app headings never do): "{headline}"')
     title = re.search(r'(?is)<title>(.*?)</title>', src)
     subject = html.unescape(title.group(1)).strip() if title else ''
     if not subject:
         errors.append('no <title> subject line')
-    elif subject.endswith('.') and not modern:
+    elif subject.endswith('.') and not modern and not fixed_copy:
         warns.append(f'subject ends with a full stop: "{subject}"')
 
     m = re.search(r'Ask humAIne</p>\s*<a[^>]*>(.*?)</a>', src, re.S)
@@ -115,14 +126,15 @@ def main():
     modern = '--modern' in sys.argv
     clay = '--clay' in sys.argv
     bold = '--bold' in sys.argv
+    zyn = '--zyn' in sys.argv
     picks = [a for a in sys.argv[1:] if not a.startswith('--')]
-    folder = 'modern' if modern else 'clay' if clay else 'bold' if bold else ''
-    files = sorted((REPO / folder if folder else REPO).glob('[0-9][0-9]-*.html'))
+    folder = 'modern' if modern else 'clay' if clay else 'bold' if bold else 'zyn' if zyn else ''
+    files = sorted((REPO / folder if folder else REPO).glob('p[0-9][0-9]-*.html' if zyn else '[0-9][0-9]-*.html'))
     if picks:
         files = [f for f in files if any(f.stem == p or f.stem.startswith(p + '-') or f.stem.startswith(p) for p in picks)]
     headlines, total_err, total_warn = {}, 0, 0
     for f in files:
-        headline, errors, warns = lint(f, modern, clay or bold, bold)
+        headline, errors, warns = lint(f, modern, clay or bold, bold or zyn, zyn)
         headlines.setdefault(headline.lower(), []).append(f.stem)
         status = 'ERROR' if errors else ('warn' if warns else 'ok')
         print(f'{status:5}  {f.stem}  — {headline}')

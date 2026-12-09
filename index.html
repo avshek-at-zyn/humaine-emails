@@ -52,6 +52,24 @@
   .tag.alert   { color: #FCA5A5; background: #26171F; border-color: #5D2F35; }
   .tag.success { color: #4ADE80; background: #08241F; border-color: #0B5236; }
   .tag.release { color: #F9A8D4; background: #26192B; border-color: #5A3358; }
+  .tag.wa      { color: #7EE2B8; background: #0D2420; border-color: #1B4A3C; }
+  .tag.part    { color: #A3A5B5; background: #15171F; border-color: #2A2D3A; }
+  .section.primary { color: #C9C3F2; }
+  .section.primary span { color: #565869; }
+  .lead { padding: 4px 20px 6px; font-size: 11.5px; line-height: 1.5; color: #565869; }
+  .lead b { color: #8A8CA0; font-weight: 600; }
+  .more { margin: 14px 16px 4px; width: calc(100% - 32px); display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+    font: 600 13px/1.3 'DM Sans', sans-serif; color: #FFFFFF; background: #11131B; border: 1px solid #23252E; border-radius: 14px; padding: 12px 14px; cursor: pointer; transition: border-color .15s, background .15s; }
+  .more:hover { border-color: #A78BFA; background: #15171F; }
+  .more small { display: block; font-size: 11.5px; font-weight: 500; color: #7D7F8F; margin-top: 2px; }
+  .more i { font-style: normal; color: #C4B5FD; font-size: 16px; line-height: 1; transition: transform .2s; }
+  .more.open i { transform: rotate(180deg); }
+  .others-head { margin-top: 10px; border-top: 1px solid #1C1E27; }
+  .zynbadge { display: none; align-items: center; gap: 8px; font: 600 12.5px/1 'DM Sans', sans-serif; color: #FFFFFF; background: #11131B; border: 1px solid #23252E; border-radius: 999px; padding: 9px 16px; }
+  .zynbadge small { font-size: 11px; font-weight: 500; color: #C4B5FD; }
+  .zynbadge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #DCFBFF 0%, #4FD6EA 45%, #2B8FA8 100%); }
+  body.on-primary .stylepick { display: none; }
+  body.on-primary .zynbadge { display: flex; }
   .empty { padding: 24px 20px; font-size: 13px; color: #565869; }
 
   .viewer { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #090B14; position: relative; }
@@ -84,7 +102,8 @@
 
   @media (max-width: 860px) {
     .sidebar { width: 96px; }
-    .meta, .section, .search, .topbar .label, .viewer-head .meta-line, .group, .stylepick small { display: none; }
+    .meta, .section, .search, .topbar .label, .viewer-head .meta-line, .group, .stylepick small, .lead, .more small, .zynbadge small { display: none; }
+    .more { margin: 10px 8px; width: calc(100% - 16px); padding: 10px 8px; justify-content: center; }
     .item { justify-content: center; padding: 10px 0; }
   }
 </style>
@@ -98,7 +117,8 @@
     <button type="button" id="st-clay" title="3D clay: puffy clay cards and buttons, studio-lit clay scenes">Clay <small>3D</small></button>
     <button type="button" id="st-bold" title="Fintech in the Zyn v2 brand: big type, colour blocks, clean detail panels">Bold <small>fintech</small></button>
   </div>
-  <div class="label"><b id="count">43</b> email templates &middot; every flow in the app</div>
+  <div class="zynbadge" title="The primary emails have one design, in the humAIne CoThink look">Zyn design <small>humAIne CoThink</small></div>
+  <div class="label"><b id="count">16</b> primary &middot; <b id="count-more">33</b> more templates</div>
 </div>
 
 <div class="layout">
@@ -133,7 +153,35 @@
 </div>
 
 <script>
-  // Every email, grouped the way the app groups notifications. Subject and preheader are read live from each file.
+  // The primary emails: the humAIne CoThink set from the Confluence page "Automated Email Communications", in its order,
+  // with its names. One design (Zyn, zyn/). Two are WhatsApp messages; the two footers are the blocks every email ends with.
+  // Subject and preheader are read live from each file.
+  const CT = 'humAIne CoThink';
+  const PRIMARY = [
+    ['p01-welcome', CT, 'success', 'Welcome Email', 'email'],
+    ['p02-subscription-confirmed', CT, 'success', 'Subscription Confirmation', 'email'],
+    ['p03-password-reset', CT, 'info', 'Password Reset', 'email'],
+    ['p04-password-changed', CT, 'success', 'Password Changed Confirmation', 'email'],
+    ['p05-recovery-email-code', CT, 'info', 'Recovery Method Code (Email)', 'email'],
+    ['p06-recovery-phone-code', 'WhatsApp', 'wa', 'Recovery Method Code (Phone)', 'whatsapp'],
+    ['p07-recovery-email-confirmed', CT, 'success', 'Recovery Method Confirmation (Email)', 'email'],
+    ['p08-recovery-phone-confirmed', 'WhatsApp', 'wa', 'Recovery Method Confirmation (Phone)', 'whatsapp'],
+    ['p09-account-details-changed', CT, 'info', 'Account Details Changed', 'email'],
+    ['p10-new-device-sign-in', CT, 'alert', 'New Device Login', 'email'],
+    ['p11-subscription-renewed', CT, 'success', 'Subscription Renewed', 'email'],
+    ['p12-subscription-cancelled', CT, 'info', 'Subscription Cancelled', 'email'],
+    ['p13-account-deletion-scheduled', CT, 'alert', 'Account Deletion', 'email'],
+    ['p14-account-deleted', CT, 'info', 'Account Deletion Confirmation', 'email'],
+  ];
+  const FOOTERS = [
+    ['p15-footer', 'Component', 'part', 'Email Footer', 'footer'],
+    ['p16-footer-marketing', 'Component', 'part', 'Email Footer (marketing)', 'footer'],
+  ];
+  // Templates the primary set replaces (same event, now with the Confluence copy). They stay in the repo, out of the list.
+  const REPLACED = ['07-welcome', '27-subscription-confirmed', '04-password-reset', '11-password-changed', '21-alternate-email-verify',
+    '22-alternate-email-updated', '23-address-updated', '02-security-alert', '34-subscription-cancelled', '24-account-deleted'];
+
+  // Every other template the app's flows might need, grouped the way the app groups notifications, in three designs.
   const SEC = 'humAIne Security', HUM = 'humAIne', BILL = 'humAIne Billing', NEWS = 'humAIne News', SUP = 'humAIne Support';
   const GROUPS = [
     ['Onboarding', [
@@ -204,6 +252,7 @@
   const fileEl = document.getElementById('viewer-file');
   const stage = document.getElementById('stage');
   const toastEl = document.getElementById('toast');
+  const copyBtn = document.getElementById('btn-copy');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const TAG = /\{\{\s*(\w+)\s*\}\}/g;
 
@@ -219,13 +268,16 @@
   try { if (localStorage.getItem('humaine-preview-data') === 'tags') mode = 'tags'; } catch (e) {}
   const fill = s => mode === 'sample' ? String(s || '').replace(TAG, (m, k) => k in samples ? samples[k] : m) : String(s || '');
 
-  // Three designs of every email: Creative (repo root, hand-made), Clay (clay/, 3D clay) and Bold (bold/, fintech in the Zyn v2 brand).
+  // The primary emails have one design (Zyn, zyn/). The other templates come in three: Creative (repo root, hand-made),
+  // Clay (clay/, 3D clay) and Bold (bold/, fintech in the Zyn v2 brand).
   // Old ?style=modern links open Clay.
   const STYLES = ['creative', 'clay', 'bold'];
   let style = new URLSearchParams(location.search).get('style');
   if (!STYLES.includes(style) && style !== 'modern') { try { style = localStorage.getItem('humaine-preview-style'); } catch (e) {} }
   style = style === 'modern' ? 'clay' : STYLES.includes(style) ? style : 'creative';
-  const fileOf = stem => ({ clay: 'clay/', bold: 'bold/' }[style] || '') + stem + '.html';
+  const isPrimary = stem => stem.startsWith('p');
+  const fileOf = stem => isPrimary(stem) ? 'zyn/' + stem + '.html' : ({ clay: 'clay/', bold: 'bold/' }[style] || '') + stem + '.html';
+  const kindOf = el => el.dataset.kind || 'email';
 
   const pages = new Map();
   const load = file => {
@@ -256,32 +308,79 @@
   }
 
   const items = [];
-  for (const [name, emails] of GROUPS) {
+  function addSection(name, count, cls) {
     const head = document.createElement('div');
-    head.className = 'section';
-    head.innerHTML = `${esc(name)}<span>${emails.length}</span>`;
+    head.className = 'section' + (cls ? ' ' + cls : '');
+    head.innerHTML = `${esc(name)}<span>${count}</span>`;
     list.appendChild(head);
-    for (const [stem, sender, tag, label] of emails) {
-      const el = document.createElement('div');
-      el.className = 'item';
-      el.dataset.stem = stem;
-      el.dataset.label = label;
-      el.dataset.group = name;
-      el.innerHTML =
-        `<div class="thumb"></div>
-         <div class="meta">
-           <div class="row1"><span class="sender">${esc(sender)}</span><span class="num">${stem.slice(0, 2)}</span></div>
-           <div class="subject">${esc(label)}</div>
-           <div class="snippet">&nbsp;</div>
-           <span class="tag ${tag}">${esc(label)}</span>
-         </div>`;
-      el.addEventListener('click', () => select(el));
-      list.appendChild(el);
-      items.push(el);
-      meta(el);
-    }
+    return head;
   }
-  document.getElementById('count').textContent = items.length;
+  function addItem([stem, sender, tag, label, kind], group, other) {
+    const el = document.createElement('div');
+    el.className = 'item' + (other ? ' other' : '');
+    el.dataset.stem = stem;
+    el.dataset.label = label;
+    el.dataset.group = group;
+    el.dataset.kind = kind || 'email';
+    const num = isPrimary(stem) ? stem.slice(1, 3) : stem.slice(0, 2);
+    const chip = { whatsapp: 'WhatsApp', footer: 'Footer' }[kind] || label;
+    el.innerHTML =
+      `<div class="thumb"></div>
+       <div class="meta">
+         <div class="row1"><span class="sender">${esc(sender)}</span><span class="num">${num}</span></div>
+         <div class="subject">${esc(label)}</div>
+         <div class="snippet">&nbsp;</div>
+         <span class="tag ${tag}">${esc(chip)}</span>
+       </div>`;
+    el.addEventListener('click', () => select(el));
+    list.appendChild(el);
+    items.push(el);
+    meta(el);
+    return el;
+  }
+
+  // 1. The primary emails, then the two footers
+  addSection('Primary emails', PRIMARY.length, 'primary');
+  const lead = document.createElement('div');
+  lead.className = 'lead';
+  lead.innerHTML = 'The <b>humAIne CoThink</b> set, with the copy from Confluence';
+  list.appendChild(lead);
+  PRIMARY.forEach(e => addItem(e, 'Primary emails'));
+  addSection('Footers', FOOTERS.length, 'primary');
+  FOOTERS.forEach(e => addItem(e, 'Footers'));
+
+  // 2. One button for everything else
+  const otherGroups = GROUPS.map(([name, emails]) => [name, emails.filter(e => !REPLACED.includes(e[0]))]).filter(([, e]) => e.length);
+  const otherCount = otherGroups.reduce((n, [, e]) => n + e.length, 0);
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'more';
+  list.appendChild(more);
+  const otherEls = [];
+  for (const [name, emails] of otherGroups) {
+    const head = addSection(name, emails.length);
+    head.classList.add('other');
+    otherEls.push(head);
+    emails.forEach(e => otherEls.push(addItem(e, name, true)));
+  }
+  if (otherEls[0]) otherEls[0].classList.add('others-head');
+  let othersOpen = false;
+  const paintMore = () => {
+    more.classList.toggle('open', othersOpen);
+    more.innerHTML = `<span>${othersOpen ? 'Hide the other templates' : 'See all templates'}<small>${otherCount} more for the app\u2019s other flows &middot; Creative, Clay, Bold</small></span><i>&#8964;</i>`;
+  };
+  const showOthers = open => {
+    othersOpen = open;
+    paintMore();
+    runSearch();
+  };
+  more.addEventListener('click', () => {
+    showOthers(!othersOpen);
+    if (othersOpen) otherEls[0]?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+  paintMore();
+  document.getElementById('count').textContent = PRIMARY.length + FOOTERS.length;
+  document.getElementById('count-more').textContent = otherCount;
 
   // Read subject, preheader and artwork from the email in the current design.
   function meta(el) {
@@ -294,6 +393,19 @@
         const doc = new DOMParser().parseFromString(html, 'text/html');
         el.dataset.subject = (doc.querySelector('title')?.textContent || '').trim();
         el.dataset.pre = (doc.body.querySelector('div')?.textContent || '').replace(/[‌ \s]+/g, ' ').trim();
+        if (kindOf(el) === 'whatsapp') {
+          const msg = (doc.getElementById('message')?.content?.textContent || doc.getElementById('message')?.textContent || '').trim();
+          el.dataset.subject = msg.split('\n')[0];
+          el.dataset.pre = msg.split('\n').slice(1).join(' ').replace(/\s+/g, ' ').trim();
+          thumb.style.background = `#0B141A url('${HERE}img/zyn/clay/phone.png') center/30px no-repeat`;
+          paint(el);
+          return;
+        }
+        if (kindOf(el) === 'footer') {
+          thumb.style.background = `#0C0E17 url('${HERE}img/brand/mark-96.png') center/22px no-repeat`;
+          paint(el);
+          return;
+        }
         // Thumbnail: the email's own artwork (a hero scene, or the sticker / bento icon when there isn't one).
         // Bold has no artwork: its thumbnail is the hero block's tint with the hero icon on it.
         const hero = doc.querySelector('.hero');
@@ -304,7 +416,7 @@
           paint(el);
           return;
         }
-        const art = [...doc.images].map(n => n.getAttribute('src') || '').find(u => /\/img\/(clay\/)?hero\/|\/img\/marks\/[^/]*sticker|\/img\/clay\/marks\/\d\d-vignette/.test(u));
+        const art = [...doc.images].map(n => n.getAttribute('src') || '').find(u => /\/img\/(clay\/|zyn\/)?hero\/|\/img\/marks\/[^/]*sticker|\/img\/clay\/marks\/\d\d-vignette/.test(u));
         if (art) {
           thumb.style.backgroundImage = `url('${art.replace(PROD, HERE)}')`;
           if (/sticker|vignette/.test(art)) thumb.style.backgroundSize = 'contain';
@@ -332,14 +444,18 @@
     fileEl.href = fileOf(el.dataset.stem);
     paint(el);
     if (!el.dataset.subject) titleEl.textContent = el.dataset.label;
-    history.replaceState(null, '', location.pathname + location.search + '#' + el.dataset.stem.slice(0, 2));
+    history.replaceState(null, '', location.pathname + location.search + '#' + (isPrimary(el.dataset.stem) ? el.dataset.stem : el.dataset.stem.slice(0, 2)));
+    document.body.classList.toggle('on-primary', isPrimary(el.dataset.stem));
+    copyBtn.textContent = { whatsapp: 'Copy text', footer: 'Copy footer' }[kindOf(el)] || 'Copy HTML';
+    copyBtn.title = { whatsapp: 'Copy the WhatsApp message text, with its {{merge tags}}', footer: 'Copy the footer rows (FOOTER START to FOOTER END) to paste into an email' }[kindOf(el)]
+      || 'Copy this email\u2019s HTML (with its {{merge tags}}) to paste into your email platform';
     const file = fileOf(el.dataset.stem);
     const [html] = await Promise.all([load(file), samplesReady]);
     if (current !== el || file !== fileOf(el.dataset.stem)) return;
     if (!html) { frame.onload = null; frame.srcdoc = '<body style="margin:0;background:#06080F;color:#87858E;font:14px Helvetica,Arial,sans-serif;display:grid;place-items:center;height:100vh">This design isn\u2019t ready for this email yet.</body>'; showCode(''); return; }
     frame.onload = () => { if (y) frame.contentWindow.scrollTo(0, y); };
     frame.srcdoc = render(html);
-    showCode(html);
+    showCode(payload(el, html));
   }
 
   // Code view: the template exactly as it ships (merge tags intact), lightly highlighted.
@@ -354,21 +470,36 @@
     codeEl.scrollTop = 0;
   }
 
+  // What Copy (and Code view) gives you: the whole email; the message text for WhatsApp; the footer rows for a footer.
+  function payload(el, html) {
+    if (!html) return '';
+    if (kindOf(el) === 'whatsapp') {
+      const m = html.match(/<template id="message">([\s\S]*?)<\/template>/);
+      const t = document.createElement('textarea'); t.innerHTML = m ? m[1] : ''; return t.value.trim() + '\n';
+    }
+    if (kindOf(el) === 'footer') {
+      const m = html.match(/[ \t]*<!-- FOOTER START[\s\S]*?<!-- FOOTER END -->/);
+      return m ? m[0].replace(/^[ \t]+/, '  ') + '\n' : html;
+    }
+    return html;
+  }
+
   // Copy HTML: the raw template for the current design, ready to paste into an email platform.
   async function copyHTML() {
     if (!current) return;
     const file = fileOf(current.dataset.stem);
-    const html = await load(file);
+    const html = payload(current, await load(file));
     if (!html) { toast('Nothing to copy for this design yet'); return; }
     let ok = false;
     try { await navigator.clipboard.writeText(html); ok = true; } catch (e) {
       const t = document.createElement('textarea'); t.value = html; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px';
       document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
     }
-    const kb = (new Blob([html]).size / 1024).toFixed(0);
-    toast(ok ? `Copied <code>${esc(file)}</code> &middot; ${kb} KB &middot; merge tags intact` : 'Couldn\u2019t copy. Use Code view and select all.');
+    const bytes = new Blob([html]).size, kb = bytes < 1024 ? bytes + ' bytes' : (bytes / 1024).toFixed(0) + ' KB';
+    const what = { whatsapp: 'the WhatsApp text from', footer: 'the footer rows from' }[kindOf(current)] || '';
+    toast(ok ? `Copied ${what ? what + ' ' : ''}<code>${esc(file)}</code> &middot; ${kb} &middot; merge tags intact` : 'Couldn\u2019t copy. Use Code view and select all.');
   }
-  document.getElementById('btn-copy').addEventListener('click', copyHTML);
+  copyBtn.addEventListener('click', copyHTML);
 
   window.addEventListener('message', e => {
     if (e.source !== frame.contentWindow || !e.data || typeof e.data.href !== 'string') return;
@@ -384,15 +515,17 @@
     items.forEach(el => {
       const d = el.dataset;
       const hay = [d.label, d.group, d.stem, d.subject, d.pre, fill(d.subject), fill(d.pre)].join(' ').toLowerCase();
-      const hit = !term || hay.includes(term);
+      const hit = (!term || hay.includes(term)) && (!el.classList.contains('other') || othersOpen || !!term);
       el.style.display = hit ? '' : 'none';
       if (hit) shown++;
     });
     list.querySelectorAll('.section').forEach(sec => {
       let n = sec.nextElementSibling, any = false;
-      while (n && !n.classList.contains('section')) { if (n.style.display !== 'none') any = true; n = n.nextElementSibling; }
+      while (n && !n.classList.contains('section') && !n.classList.contains('more')) { if (n.classList.contains('item') && n.style.display !== 'none') any = true; n = n.nextElementSibling; }
       sec.style.display = any ? '' : 'none';
     });
+    more.style.display = term ? 'none' : '';
+    lead.style.display = term ? 'none' : '';
     let empty = list.querySelector('.empty');
     if (!shown && !empty) { empty = document.createElement('div'); empty.className = 'empty'; empty.textContent = 'No emails match that.'; list.appendChild(empty); }
     if (shown && empty) empty.remove();
@@ -430,17 +563,20 @@
     if (style !== 'creative') url.searchParams.set('style', style); else url.searchParams.delete('style');
     history.replaceState(null, '', url.pathname + url.search + location.hash);
     if (first) return;
-    items.forEach(meta);
-    if (current) select(current);
+    items.filter(i => !isPrimary(i.dataset.stem)).forEach(meta);
+    if (current && !isPrimary(current.dataset.stem)) select(current);
   };
   STYLES.forEach(k => document.getElementById('st-' + k).addEventListener('click', () => style !== k && setStyle(k)));
   setStyle(style, true);
 
-  const hash = location.hash.slice(1);
-  select(items.find(i => hash && i.dataset.stem.startsWith(hash)) || items[0]);
+  const byHash = h => items.find(i => h && i.dataset.stem.startsWith(h));
+  const first = byHash(location.hash.slice(1)) || items[0];
+  if (first.classList.contains('other')) showOthers(true); else runSearch();
+  select(first);
+  if (first !== items[0]) first.scrollIntoView({ block: 'nearest' });
   window.addEventListener('hashchange', () => {
-    const h = location.hash.slice(1), el = items.find(i => h && i.dataset.stem.startsWith(h));
-    if (el && el !== current) { select(el); el.scrollIntoView({ block: 'nearest' }); }
+    const el = byHash(location.hash.slice(1));
+    if (el && el !== current) { if (el.classList.contains('other') && !othersOpen) showOthers(true); select(el); el.scrollIntoView({ block: 'nearest' }); }
   });
 
   document.addEventListener('keydown', e => {
