@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<!-- Aura + Daylight designs: photo heroes for the humAIne CoThink primary emails.
+     Each hero is a real photograph (Pexels, see img/src/photos/CREDITS.md) with CoThink in it: a frosted notification
+     floating in the scene ("humAIne CoThink · now", the app's own clay icon, the moment the email is about), or, in the
+     welcome email, CoThink's chat composer ("Write to me. Talk to me."). The aura ring is CoThink's presence: it glows round the head-mark
+     avatar, and the card casts a soft aura of planet colours (cyan, periwinkle, pink) into the photo. No rings on objects.
+     Aura (aura/hero/): graded into one night palette, full bleed, the bottom melts into the black email canvas.
+     Daylight (daylight/hero/): the same composition, natural light, rounded corners, white glass.
+     Render: cd tools && node collage.mjs a-00          (?only=p03 in a browser to look at one) -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Hahmlet:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:transparent;padding:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;font-family:'DM Sans',sans-serif}
+  .hero{position:relative;width:600px;height:600px;overflow:hidden;background:#07070A;isolation:isolate}
+  .hero.day{background:#F4F2EE;border-radius:34px}
+  .ph{position:absolute;max-width:none}
+  .layer{position:absolute;inset:0;pointer-events:none}
+  .ring{position:absolute;border-radius:50%;mix-blend-mode:screen;pointer-events:none}
+
+  .card{position:absolute;z-index:5;border-radius:30px;padding:17px 19px 19px;
+    background:rgba(22,22,38,.40);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);
+    border:1px solid rgba(255,255,255,.17);box-shadow:0 30px 60px -18px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.14)}
+  .day .card{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.75);box-shadow:0 30px 60px -20px rgba(30,24,70,.45), inset 0 1px 0 #fff}
+  .app{display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:18px;font-weight:600;color:#D9D8EA;letter-spacing:.1px}
+  .app .av{position:relative;width:30px;height:30px;flex:none}
+  .app .av .face{position:absolute;inset:3px;border-radius:50%;background:#15183A;display:flex;align-items:center;justify-content:center}
+  .day .app .av .face{background:#1A1D44}
+  .app .av .face img{width:15px;height:14px;display:block}
+  .av .halo, .av .halo2{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,#5EE7F5,#6F8BFF 25%,#A08CF6 45%,#F27FD3 65%,#FFC7EA 74%,#8FA0FF 88%,#5EE7F5);
+    -webkit-mask:radial-gradient(circle closest-side,transparent 78%,#000 81%,#000 97%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 78%,#000 81%,#000 97%,transparent 100%)}
+  .av .halo2{inset:-5px;filter:blur(5px);opacity:.9;-webkit-mask:radial-gradient(circle closest-side,transparent 62%,#000 72%,#000 90%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 62%,#000 72%,#000 90%,transparent 100%)}
+  .app b{font-family:'Hahmlet',serif;font-weight:500;font-size:15px;color:#F1EFFB}
+  .app b span{color:#8FA0FF}
+  .app b em{font-style:normal;font-weight:400;color:#B9BBDD}
+  .app i{margin-left:auto;font-style:normal;font-weight:500;color:#9A9BB0}
+  .day .app, .day .app i{color:#5B5C70}
+  .day .app b{color:#17172A}
+  .day .app b span{color:#5A6BE0}
+  .day .app b em{color:#5E6080}
+  .row{display:flex;align-items:center;gap:15px;margin-top:13px}
+  .ic{width:58px;height:58px;flex:none;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);display:flex;align-items:center;justify-content:center}
+  .day .ic{background:rgba(255,255,255,.7);border-color:rgba(20,20,60,.06)}
+  .ic svg{width:50px;height:50px;display:block}
+  .t{margin:0;font-size:19px;line-height:24px;font-weight:600;color:#FFFFFF;letter-spacing:-.1px}
+  .s{margin:3px 0 0;font-size:15px;line-height:20px;color:#C9CADB}
+  .day .t{color:#121220}
+  .day .s{color:#4D4E63}
+  .pill{margin-left:auto;align-self:center;flex:none;font-size:13.5px;line-height:18px;font-weight:700;padding:7px 13px;border-radius:999px;color:#0B0B12;background:#FFFFFF}
+  .pill.ok{background:#7EE2B8;color:#062018}
+  .code{display:flex;gap:6px;margin-top:6px}
+  .code u{text-decoration:none;width:27px;height:34px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:17px}
+  .day .code u{background:rgba(20,20,60,.06);border-color:rgba(20,20,60,.10);color:#121220}
+
+  .chat .who{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#B8BCF0}
+  .day .chat .who{color:#5A5FB0}
+  .chat .av{position:relative;width:40px;height:40px;flex:none}
+  .chat .av .face{position:absolute;inset:4px;border-radius:50%;background:#15183A;display:flex;align-items:center;justify-content:center}
+  .chat .av .face img{width:19px;height:18px;display:block}
+  .chat .say{margin:12px 0 0;font-family:'Hahmlet',serif;font-size:22px;line-height:1.42;color:#F4F2FC;font-weight:400;letter-spacing:-.1px}
+  .day .chat .say{color:#14142A}
+  .typing{display:flex;gap:5px;margin-top:12px}
+  .typing u{width:7px;height:7px;border-radius:50%;background:#8FA0FF;opacity:.9}
+  .typing u:nth-child(2){background:#C08CF2;opacity:.75}
+  .typing u:nth-child(3){background:#F27FD3;opacity:.6}
+
+  .mark{width:28px;height:28px;position:relative}
+  .chip{width:48px;height:46px;position:relative}
+  .chip i{position:absolute;inset:0;border-radius:50%;background:#14152B}
+  .chip img{position:absolute;left:9px;top:8px;width:31px;height:30px}
+  .field{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 12px 14px 18px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+  .day .field{background:rgba(255,255,255,.75);border-color:rgba(20,20,60,.08)}
+  .field span{flex:1;font-size:16px;line-height:22px;color:#D9D9E8}
+  .day .field span{color:#3E3F55}
+  .field .mic{width:20px;height:20px;flex:none}
+  .field .send{width:40px;height:40px;flex:none;border-radius:50%;background:linear-gradient(135deg,#768AFF,#FA81D6);display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<div id="out"></div>
+<script>
+const PH = '../../img/src/photos/';
+const SRC = '../../img/src/';
+const MARK = '../../img/brand/mark-96.png';
+const CANVAS = '#07070A';
+const AURA = from => `conic-gradient(from ${from}deg, #5EE7F5, #6F8BFF 22%, #A08CF6 42%, #F27FD3 62%, #FFC7EA 70%, #8FA0FF 86%, #5EE7F5)`;
+
+// f: focal point in the photo (0-1), t: where it lands in the 600x600 hero, s: zoom over "cover".
+// ring: cx, cy, r (px), sq (squash for a tilted ring), rot, from (colour start), lit (angle of the bright side, 0 = top).
+// card: x, y, w + what CoThink shows. grade: br (brightness), sat, tint (night palette strength).
+const HEROES = [
+  { stem: 'p01-welcome', photo: 'p01-summit', f: [.51, .45], t: [300, 200], s: 1.05,
+    ring: { cx: 300, cy: 236, r: 112, from: 210, lit: 300 }, br: 1, sat: .95, tint: .18,
+    card: { x: 45, y: 366, w: 510, composer: 'Write to me. Talk to me.', placeholder: 'Bring a question, a challenge or even an unfinished thought&hellip;' } },
+  { stem: 'p02-subscription-confirmed', photo: 'p02-laptop', f: [.52, .45], t: [300, 210], s: 1,
+    ring: { cx: 300, cy: 250, r: 178, from: 160, lit: 320 }, br: 1.15, sat: .9, tint: .2,
+    card: { x: 79, y: 408, w: 442, icon: 'icons/card-check.svg', title: 'Subscription active', sub: 'You&rsquo;re ready to start CoThinking', pill: ['Active', 'ok'] } },
+  { stem: 'p03-password-reset', photo: 'p03-key', f: [.47, .33], t: [292, 178], s: 1,
+    ring: { cx: 290, cy: 176, r: 100, from: 230, lit: 310 }, br: 1.12, sat: .85, tint: .26,
+    card: { x: 93, y: 372, w: 430, icon: 'icons/lock-clock.svg', title: 'Reset your password', sub: 'Your reset link expires in 30 minutes' } },
+  { stem: 'p04-password-changed', photo: 'p04-padlock', f: [.33, .5], t: [250, 196], s: 1,
+    ring: { cx: 250, cy: 232, r: 118, from: 170, lit: 40 }, br: 1.5, sat: .8, tint: .3,
+    card: { x: 125, y: 398, w: 430, icon: 'app/password-reset-success.svg', title: 'Password updated', sub: 'Your account is secure', pill: ['Done', 'ok'] } },
+  { stem: 'p05-recovery-email-code', photo: 'p05-envelope', f: [.45, .44], t: [300, 214], s: 1.2,
+    ring: { cx: 300, cy: 214, r: 104, from: 200, lit: 320 }, br: 1.2, sat: .85, tint: .3,
+    card: { x: 95, y: 386, w: 410, icon: 'icons/mail-code.svg', title: 'Verification code', sub: '', code: 6 } },
+  { stem: 'p07-recovery-email-confirmed', photo: 'p07-lighthouse', f: [.5, .55], t: [300, 222], s: 1,
+    ring: { cx: 300, cy: 222, r: 86, from: 190, lit: 330 }, br: 1.05, sat: .95, tint: .18,
+    card: { x: 81, y: 392, w: 438, icon: 'app/invitation-mail-sent.svg', title: 'Recovery email verified', sub: 'Saved to your Security settings', pill: ['&#10003;', 'ok'] } },
+  { stem: 'p09-account-details-changed', photo: 'p09-pen', f: [.38, .88], t: [210, 520], s: 1,
+    ring: { cx: 402, cy: 214, r: 128, from: 220, lit: 320 }, br: 1, sat: .9, tint: .26,
+    card: { x: 22, y: 312, w: 422, icon: 'icons/profile-edit.svg', title: 'Profile updated', sub: 'Your changes have been saved' } },
+  { stem: 'p10-new-device-sign-in', photo: 'p10-phone', f: [.27, .37], t: [200, 210], s: 1,
+    ring: { cx: 206, cy: 214, r: 166, from: 190, lit: 30 }, br: 1.25, sat: .8, tint: .28,
+    card: { x: 138, y: 388, w: 422, icon: 'icons/device-alert.svg', title: 'New sign-in', sub: 'From a device we don&rsquo;t recognise' } },
+  { stem: 'p11-subscription-renewed', photo: 'p11-sunrise', f: [.5, .53], t: [300, 262], s: 1,
+    ring: { cx: 300, cy: 262, r: 82, from: 220, lit: 320 }, br: .98, sat: .95, tint: .16,
+    card: { x: 79, y: 400, w: 442, icon: 'icons/calendar-resume.svg', title: 'Subscription renewed', sub: 'Payment received. Thank you', pill: ['Paid', 'ok'] } },
+  { stem: 'p12-subscription-cancelled', photo: 'p12-door', f: [.37, .42], t: [246, 196], s: 1,
+    ring: { cx: 312, cy: 250, r: 150, from: 170, lit: 300 }, br: 1.1, sat: .85, tint: .22,
+    card: { x: 79, y: 404, w: 442, icon: 'icons/calendar-cancel.svg', title: 'Subscription cancelled', sub: 'Your access continues until the end of your plan' } },
+  { stem: 'p13-account-deletion-scheduled', photo: 'p13-hourglass', f: [.5, .28], t: [300, 168], s: 1,
+    ring: { cx: 300, cy: 172, r: 214, sq: .24, rot: -6, from: 150, lit: 70 }, br: 1.05, sat: .85, tint: .26,
+    card: { x: 79, y: 396, w: 442, icon: 'icons/account-clock.svg', title: 'Deletion scheduled', sub: 'You have 7 days to restore your account', pill: ['Restore', ''] } },
+  { stem: 'p14-account-deleted', photo: 'p14-sea', f: [.5, .5], t: [300, 276], s: 1,
+    ring: { cx: 300, cy: 276, r: 108, from: 230, lit: 330, sink: true }, br: .92, sat: .85, tint: .26,
+    card: { x: 79, y: 396, w: 442, icon: 'icons/account-deleted-clean.svg', title: 'Account deleted', sub: 'Thank you for thinking with us' } },
+];
+
+const out = document.getElementById('out');
+const only = new URLSearchParams(location.search).get('only');
+
+// ---- the photo, placed so its focal point lands on the target, always covering the frame ----
+function place(img, h, W = 600, H = 600) {
+  const k = Math.max(W / img.naturalWidth, H / img.naturalHeight) * (h.s || 1);
+  const w = img.naturalWidth * k, hh = img.naturalHeight * k;
+  const left = Math.min(0, Math.max(W - w, h.t[0] - h.f[0] * w));
+  const top = Math.min(0, Math.max(H - hh, h.t[1] - h.f[1] * hh));
+  Object.assign(img.style, { width: w + 'px', height: hh + 'px', left: left + 'px', top: top + 'px' });
+}
+
+// ---- the aura ring: soft bloom, glow, body and a white-hot core, brighter on its lit side ----
+function band(host, ring, w, blur, op, opts = {}) {
+  const { cx, cy, r, sq = 1, rot = 0, from = 200, lit = 315 } = ring;
+  const R = r + w + blur * 2;
+  const d = document.createElement('div');
+  d.className = 'ring';
+  Object.assign(d.style, {
+    left: (cx - R) + 'px', top: (cy - R) + 'px', width: 2 * R + 'px', height: 2 * R + 'px', opacity: op,
+    background: opts.color || AURA(from), transform: `rotate(${rot}deg) scaleY(${sq})`, filter: blur ? `blur(${blur}px)` : 'none',
+  });
+  const i = (r - w / 2) / R * 100, o = (r + w / 2) / R * 100;
+  const shape = `radial-gradient(circle closest-side, transparent ${i}%, #000 ${i + .35}%, #000 ${o - .35}%, transparent ${o}%)`;
+  const dim = opts.dim ?? .38;   // the far side of the ring is this bright
+  const light = `conic-gradient(from ${lit - 180}deg, rgba(0,0,0,${dim}) 0deg, #000 ${opts.spread ?? 180}deg, rgba(0,0,0,${dim}) 360deg)`;
+  const hot = opts.hot ? `conic-gradient(from ${lit - 180}deg, transparent 0deg, transparent 110deg, #000 180deg, transparent 250deg, transparent 360deg)` : light;
+  d.style.webkitMaskImage = d.style.maskImage = `${shape}, ${hot}`;
+  d.style.webkitMaskComposite = 'source-in';
+  d.style.maskComposite = 'intersect';
+  host.appendChild(d);
+}
+
+function aura(host, ring, { day = false } = {}) {
+  const g = document.createElement('div');
+  g.className = 'layer';
+  host.appendChild(g);
+  const { cx, cy, r, sq = 1, rot = 0, lit = 315 } = ring;
+  // the ring lights the scene around it
+  const cast = document.createElement('div');
+  Object.assign(cast.style, { position: 'absolute', left: (cx - r * 2.1) + 'px', top: (cy - r * 2.1 * sq) + 'px', width: r * 4.2 + 'px', height: r * 4.2 * sq + 'px',
+    borderRadius: '50%', transform: `rotate(${rot}deg)`, mixBlendMode: 'screen',
+    background: `radial-gradient(closest-side, rgba(120,132,255,${day ? .10 : .20}), rgba(200,120,230,${day ? .05 : .08}) 55%, transparent)` });
+  g.appendChild(cast);
+  band(g, ring, 46, 26, day ? .35 : .5, { dim: .3 });         // bloom
+  band(g, ring, 13, 7, day ? .75 : .9, { dim: .32 });         // glow
+  band(g, ring, 5, 1.6, 1, { dim: .4 });                      // body
+  band(g, ring, 2, 0, .9, { dim: .45 });                      // core
+  band(g, ring, 1.6, .3, day ? .8 : .95, { color: '#FFFFFF', hot: true });   // white-hot where the light catches it
+  // the catch-light: a soft star on the lit side
+  const a = lit * Math.PI / 180, rr = rot * Math.PI / 180;
+  let fx = Math.sin(a) * r, fy = -Math.cos(a) * r * sq;
+  [fx, fy] = [fx * Math.cos(rr) - fy * Math.sin(rr), fx * Math.sin(rr) + fy * Math.cos(rr)];
+  const f = document.createElement('div');
+  Object.assign(f.style, { position: 'absolute', left: (cx + fx - 70) + 'px', top: (cy + fy - 70) + 'px', width: '140px', height: '140px', borderRadius: '50%', mixBlendMode: 'screen',
+    background: 'radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(226,232,255,.6) 7%, rgba(160,170,255,.2) 26%, transparent 62%)' });
+  g.appendChild(f);
+  if (ring.sink) {   // setting into the sea: the lower half fades under the horizon
+    const m = `linear-gradient(180deg, #000 0%, #000 ${cy / 6}%, rgba(0,0,0,.22) ${(cy + 26) / 6}%, rgba(0,0,0,.1) 100%)`;
+    g.style.webkitMaskImage = g.style.maskImage = m;
+  }
+}
+
+// ---- CoThink's light: a soft aura in the planet colours, rising from behind the card into the photo ----
+function glow(host, c, { day = false } = {}) {
+  const g = document.createElement('div');
+  g.className = 'layer';
+  const cx = c.x + c.w / 2, cy = c.y + 40;
+  g.style.mixBlendMode = 'screen';
+  g.style.background = [
+    `radial-gradient(ellipse ${c.w * .62}px 150px at ${cx - c.w * .22}px ${cy}px, rgba(94,231,245,${day ? .22 : .30}), transparent 70%)`,
+    `radial-gradient(ellipse ${c.w * .62}px 160px at ${cx + c.w * .2}px ${cy - 6}px, rgba(242,127,211,${day ? .2 : .28}), transparent 70%)`,
+    `radial-gradient(ellipse ${c.w * .8}px 220px at ${cx}px ${cy - 30}px, rgba(111,139,255,${day ? .22 : .34}), transparent 72%)`,
+  ].join(',');
+  host.appendChild(g);
+}
+
+// ---- the app's clay icons, inline, minus their ambient flecks ----
+let uid = 0;
+async function iconMarkup(path) {
+  const txt = await fetch(SRC + path).then(r => r.text());
+  const n = ++uid;
+  const ids = [...txt.matchAll(/id="([^"]+)"/g)].map(m => m[1]);
+  let o = txt;
+  for (const id of ids) o = o.split(`"${id}"`).join(`"i${n}_${id}"`).split(`#${id})`).join(`#i${n}_${id})`).split(`"#${id}"`).join(`"#i${n}_${id}"`);
+  return o;
+}
+function stripFlecks(svg) {
+  const leaves = [...svg.querySelectorAll('path, circle, ellipse, rect, line, polygon, polyline')].filter(n => !n.closest('defs, mask, clipPath, filter, pattern'));
+  const boxes = leaves.map(n => n.getBoundingClientRect());
+  const area = b => b.width * b.height;
+  const ref = svg.getBoundingClientRect();
+  const unit = (ref.width / (svg.viewBox.baseVal?.width || ref.width)) ** 2;
+  const big = boxes.filter(b => area(b) > 1500 * unit);
+  leaves.forEach((n, i) => {
+    const b = boxes[i];
+    if (area(b) > 700 * unit) return;
+    const x = b.x + b.width / 2, y = b.y + b.height / 2;
+    if (!big.some(k => x >= k.x && x <= k.x + k.width && y >= k.y && y <= k.y + k.height)) n.remove();
+  });
+}
+
+const AV = `<span class="av"><span class="halo2"></span><span class="halo"></span><span class="face"><img src="${MARK}" alt=""></span></span>`;
+const APP = `<div class="app">${AV}<b>hum<span>AI</span>ne <em>CoThink</em></b><i>now</i></div>`;
+async function card(host, c) {
+  const el = document.createElement('div');
+  el.className = 'card' + (c.chat ? ' chat' : '');
+  Object.assign(el.style, { left: c.x + 'px', top: c.y + 'px', width: c.w + 'px' });
+  if (c.composer) {
+    el.innerHTML = `<div class="who">${AV}CoThink</div><p class="say">${c.composer}</p><div class="field"><span>${c.placeholder}</span>
+      <svg class="mic" viewBox="0 0 24 24" fill="none" stroke="${host.classList.contains('day') ? '#5A5FB0' : '#B8BCF0'}" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+      <span class="send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>`;
+    el.classList.add('chat');
+  } else if (c.chat) {
+    el.innerHTML = `<div class="who">${AV}CoThink</div><p class="say">${c.chat}</p><div class="typing"><u></u><u></u><u></u></div>`;
+  } else {
+    el.innerHTML = `${APP}<div class="row"><div class="ic">${await iconMarkup(c.icon)}</div><div><p class="t">${c.title}</p>${c.sub ? `<p class="s">${c.sub}</p>` : ''}${c.code ? `<div class="code">${'<u>&bull;</u>'.repeat(c.code)}</div>` : ''}</div>${c.pill ? `<span class="pill ${c.pill[1]}">${c.pill[0]}</span>` : ''}</div>`;
+  }
+  host.appendChild(el);
+  const svg = el.querySelector('.ic svg');
+  if (svg) stripFlecks(svg);
+}
+
+async function build() {
+  await document.fonts.ready;
+  for (const h of HEROES) {
+    if (only && !h.stem.startsWith(only)) continue;
+    for (const day of [false, true]) {
+      const el = document.createElement('div');
+      el.className = 'hero' + (day ? ' day' : '');
+      el.dataset.out = `${day ? 'daylight' : 'aura'}/hero/${h.stem}.jpg`;
+      const img = new Image();
+      img.className = 'ph';
+      img.src = PH + h.photo + '.jpg';
+      await img.decode();
+      place(img, h);
+      img.style.filter = day
+        ? `brightness(${Math.min(1.45, h.br + .12)}) contrast(1.02) saturate(${h.sat + .08})`
+        : `brightness(${h.br}) contrast(1.06) saturate(${h.sat})`;
+      el.appendChild(img);
+      if (!day) {
+        const tint = document.createElement('div');   // one night palette across every photo
+        tint.className = 'layer';
+        tint.style.cssText += `background:linear-gradient(180deg,#2A1D66 0%,#13205A 55%,#0B1236 100%);mix-blend-mode:color;opacity:${h.tint};`;
+        const lift = document.createElement('div');   // shadows lean indigo, never dead black
+        lift.className = 'layer';
+        lift.style.cssText += 'background:#16133C;mix-blend-mode:lighten;opacity:.26;';
+        el.append(tint, lift);
+      } else {
+        const air = document.createElement('div');
+        air.className = 'layer';
+        air.style.cssText += 'background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(236,230,255,.10));mix-blend-mode:screen;';
+        el.append(air);
+      }
+      out.appendChild(el);
+      glow(el, h.card, { day });
+      const vig = document.createElement('div');
+      vig.className = 'layer';
+      vig.style.background = day
+        ? 'radial-gradient(ellipse 80% 75% at 50% 45%, transparent 60%, rgba(20,16,50,.18) 100%)'
+        : `radial-gradient(ellipse 80% 75% at 50% 42%, transparent 55%, rgba(7,7,10,.5) 100%)`;
+      el.appendChild(vig);
+      if (!day) {
+        const fade = document.createElement('div');   // melt into the page at the top and the bottom
+        fade.className = 'layer';
+        fade.style.background = `linear-gradient(180deg, rgba(7,7,10,.85) 0%, rgba(7,7,10,0) 9%, rgba(7,7,10,0) 70%, rgba(7,7,10,.7) 90%, ${CANVAS} 100%)`;
+        el.appendChild(fade);
+      }
+      await card(el, h.card);
+    }
+  }
+  // the eyebrow mark: a small aura ring (dark and light)
+  for (const [dir, bg] of [['aura', CANVAS], ['daylight', '#F4F2EE']]) {
+    if (only) break;
+    const m = document.createElement('div');
+    m.className = 'mark';
+    m.dataset.out = `${dir}/marks/ring.png`;
+    const c = document.createElement('div');
+    Object.assign(c.style, { position: 'absolute', inset: '5px', borderRadius: '50%', background: AURA(200) });
+    const mk = 'radial-gradient(circle closest-side, transparent 70%, #000 72%, #000 97%, transparent 100%)';
+    c.style.webkitMaskImage = c.style.maskImage = mk;
+    const g = c.cloneNode(); g.style.filter = 'blur(2.5px)'; g.style.opacity = '.75';
+    m.append(g, c);
+    out.appendChild(m);
+  }
+  if (!only) {
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.dataset.out = 'daylight/marks/mark.png';
+    chip.innerHTML = `<i></i><img src="${MARK}" alt="">`;
+    out.appendChild(chip);
+  }
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  window.KIT_READY = true;
+}
+build();
+</script>
+</body></html>

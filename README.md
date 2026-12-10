@@ -4,7 +4,7 @@
 
 ## Primary emails — humAIne CoThink (`zyn/`)
 
-The emails the product ships first are the **16 items on the Confluence page "Automated Email Communications"**: 12 emails, 2 WhatsApp messages and the 2 footers. They sit at the top of the viewer's sidebar, in Confluence order and with Confluence names, in one design: **Zyn**. Everything else in this repo sits behind the viewer's **See all templates** button: the other templates the app's flows might need.
+The emails the product ships first are the **16 items on the Confluence page "Automated Email Communications"**: 12 emails, 2 WhatsApp messages and the 2 footers. They sit at the top of the viewer's sidebar, in Confluence order and with Confluence names, in **three designs** that share every word and merge tag: **Aura**, **Daylight** and **Zyn** (switch in the viewer's top bar). Everything else in this repo sits behind the viewer's **See all templates** button: the other templates the app's flows might need.
 
 | # | Confluence item | File | Subject |
 |---|---|---|---|
@@ -27,7 +27,15 @@ The emails the product ships first are the **16 items on the Confluence page "Au
 
 **Copy** is the Confluence copy: subject lines, preview text, body, the "Think. Decide. Lead." sign-off and "With gratitude, The Zyn Global team". The emails don't add sentences of their own. Edits: "work through decision" became "decisions". The Password Reset body was not in the page export used, so it follows the same voice and the app's own reset wording; check it against Confluence.
 
-**The Zyn design** comes from the app's own things, with no sparkles:
+**Aura** (`aura/`) is the fintech-campaign look (Robinhood, Revolut):
+- a big real photograph at the top of every email (Pexels, free for commercial use; sources in `img/src/photos/CREDITS.md`), graded into one night palette, full bleed, melting into a black page
+- each photo has humAIne CoThink in it: a frosted CoThink notification floating in the scene, in the app's own look ("humAIne CoThink · now", the app's clay icon, the moment the email is about: *New sign-in*, *Deletion scheduled · Restore*, *Subscription renewed · Paid*). The welcome email shows CoThink's chat composer ("Write to me. Talk to me.")
+- the aura ring is CoThink's presence: it glows round the head-mark avatar on every card, and the card casts a soft aura of the planet colours into the photo. No rings drawn round objects
+- a huge left-aligned Hahmlet headline (40px), a small aura-ring eyebrow, a solid white pill button
+
+**Daylight** (`daylight/`) is the same photographs and CoThink cards in natural light, as rounded cards on warm paper (`#F4F2EE`), black ink, white glass, a black pill button. The head mark sits on a dark chip, because its fine lines vanish on paper.
+
+**Zyn** (`zyn/`) comes from the app's own things, with no sparkles:
 - the head mark's fine contour lines, as a ribbon of lines running cyan → periwinkle → lilac under each email's clay icon
 - the app's lilac clay icons, without their ambient flecks
 - Hahmlet headlines and DM Sans body
@@ -44,7 +52,7 @@ Each email's opening line from Confluence is its headline, under "Hi {{first_nam
 
 The WhatsApp items are previews of the message plus its raw text; **Copy text** copies that text with its merge tags. The footer items' **Copy footer** gives the footer rows (`FOOTER START` to `FOOTER END`).
 
-Build: `cd tools && node zyn-build.mjs` writes `zyn/` from shared blocks, so the footer, sign-off and masthead are identical everywhere. Artwork: `node collage.mjs z-00`. Checks: `node review.mjs --zyn`, `python3 lint.py --zyn`.
+Build: `cd tools && node zyn-build.mjs --all` writes `zyn/`, `aura/` and `daylight/` from shared blocks, so the copy, footer, sign-off and masthead are identical everywhere (Aura and Daylight swap the hero, the button and the colours). Artwork: `node collage.mjs z-00` (Zyn) and `node collage.mjs a-00` (Aura and Daylight photo heroes: crop, grade, CoThink card, glow; open `tools/collage/a-00-aura.html?only=p03` in a browser to tune one). Checks: `node review.mjs --aura` (`--daylight`, `--zyn`), `python3 lint.py --aura` (`--daylight`, `--zyn`).
 
 **Live preview:** [humaine-email.vercel.app](https://humaine-email.vercel.app) · **Design and flow reference:** the humAIne app, [humaine-personal-mobile.vercel.app](https://humaine-personal-mobile.vercel.app)
 
@@ -381,7 +389,7 @@ Table-based, fully inline styles, solid-colour fallbacks throughout.
 
 ## Preview viewer
 
-`index.html` is an inbox-style browser in the app's look. The sidebar opens on the **primary emails**: the 14 humAIne CoThink emails and WhatsApp messages from Confluence, then the 2 footers, all in the Zyn design (deep link: `index.html#p10-new-device-sign-in`). Under them, **See all templates** opens the other 33 templates the app's flows might need. For those, a **Creative / Clay / Bold** switch in the top bar flips between the three designs; the choice is remembered, and `?style=clay` or `?style=bold` links straight into a design (`index.html?style=bold#28`). Ten older templates are left out of the list because a primary email now covers the same event (`02`, `04`, `07`, `11`, `21`, `22`, `23`, `24`, `27`, `34`); their files are still here. The other templates are grouped by category (Onboarding, Sign-in & recovery, Security updates, Account & data, Billing, App updates, News & offers, Support) with hero thumbnails, a search box, subjects and preheaders read live from each template, a **Desktop / Mobile** width toggle, arrow-key navigation and deep links (`index.html#27`).
+`index.html` is an inbox-style browser in the app's look. The sidebar opens on the **primary emails**: the 14 humAIne CoThink emails and WhatsApp messages from Confluence, then the 2 footers. While one is open, the top bar switches them between **Aura / Daylight / Zyn** (remembered; `?design=daylight` or `?design=zyn` links straight in, e.g. `index.html?design=zyn#p10-new-device-sign-in`). Under them, **See all templates** opens the other 33 templates the app's flows might need. For those, a **Creative / Clay / Bold** switch in the top bar flips between the three designs; the choice is remembered, and `?style=clay` or `?style=bold` links straight into a design (`index.html?style=bold#28`). Ten older templates are left out of the list because a primary email now covers the same event (`02`, `04`, `07`, `11`, `21`, `22`, `23`, `24`, `27`, `34`); their files are still here. The other templates are grouped by category (Onboarding, Sign-in & recovery, Security updates, Account & data, Billing, App updates, News & offers, Support) with hero thumbnails, a search box, subjects and preheaders read live from each template, a **Desktop / Mobile** width toggle, arrow-key navigation and deep links (`index.html#27`).
 
 - **Copy HTML** copies the open email's template (current design, `{{merge tags}}` intact) to paste into your email platform. On a WhatsApp item it reads **Copy text** and copies the message text; on a footer, **Copy footer** copies just the footer rows. **Code** shows the source with merge tags highlighted.
 - **Sample data / Merge tags.** By default every `{{tag}}` is filled from `samples.json` (a fictional customer, real-looking dates, £ amounts and a masked card), so you see each email the way a customer would. Switch to *Merge tags* to see the raw template. The templates themselves are never modified.

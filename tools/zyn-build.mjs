@@ -1,16 +1,30 @@
-// Builds the Zyn design (zyn/): the humAIne CoThink primary emails, with the copy from the Confluence page
-// "Automated Email Communications". Shared blocks (masthead, hero, sign-off, footers) live here once, so every email
-// stays identical where it should. Output is plain, self-contained email HTML: copy it straight into a sending platform.
+// Builds the humAIne CoThink primary emails, with the copy from the Confluence page "Automated Email Communications",
+// in three designs that share every word and merge tag:
+//   Zyn      (zyn/)       the app's own art: the head mark's line ribbon and the clay icons, centred, glass cards
+//   Aura     (aura/)      big night photographs with CoThink in them (a frosted CoThink notification, its aura), huge
+//                         left-aligned headlines, a white pill button: fintech-campaign style (Robinhood, Revolut)
+//   Daylight (daylight/)  the same photographs in natural light as rounded cards on warm paper, black ink, black pill
+// Shared blocks (masthead, hero, sign-off, footers) live here once, so every email stays identical where it should.
+// Output is plain, self-contained email HTML: copy it straight into a sending platform.
 //
-//   node zyn-build.mjs          # writes zyn/*.html
+//   node zyn-build.mjs              # writes zyn/*.html
+//   node zyn-build.mjs --aura       # writes aura/*.html      (--daylight: daylight/*.html)
+//   node zyn-build.mjs --all        # all three
 //
-// Artwork: node collage.mjs z-00 (heroes, planets, glyphs). Review: node review.mjs --zyn. Lint: python3 lint.py --zyn
+// Artwork: node collage.mjs z-00 (Zyn) and a-00 (Aura + Daylight photo heroes). Review: node review.mjs --zyn (--aura,
+// --daylight). Lint: python3 lint.py --zyn (--aura, --daylight)
 
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 
+if (process.argv.includes('--all')) {
+  for (const t of ['', '--aura', '--daylight']) execFileSync(process.execPath, [import.meta.filename, ...(t ? [t] : [])], { stdio: 'inherit' });
+  process.exit(0);
+}
+const THEME = process.argv.includes('--aura') ? 'aura' : process.argv.includes('--daylight') ? 'daylight' : 'zyn';
 const ROOT = path.resolve(import.meta.dirname, '..');
-const OUT = path.join(ROOT, 'zyn');
+const OUT = path.join(ROOT, THEME);
 const IMG = 'https://humaine-email.vercel.app/img/';
 
 // ---------- tokens (from the humAIne app) ----------
@@ -66,12 +80,15 @@ function head(subject, pre) {
     .code{font-size:34px!important;letter-spacing:8px!important;}
     .btnw{width:100%!important;}
     .btn{display:block!important;text-align:center!important;}
-    .hide-s{display:none!important;}
+    .hide-s{display:none!important;}${THEME !== 'zyn' ? `
+    .hb{font-size:31px!important;line-height:1.14!important;letter-spacing:-0.6px!important;}
+    .lede{font-size:16px!important;}` : ''}
   }
   @media screen and (max-width:380px){
     .px{padding-left:20px!important;padding-right:20px!important;}
     .h1{font-size:23px!important;}
-    .code{font-size:30px!important;letter-spacing:6px!important;}
+    .code{font-size:30px!important;letter-spacing:6px!important;}${THEME !== 'zyn' ? `
+    .hb{font-size:28px!important;}` : ''}
   }
 </style>
 </head>
@@ -684,14 +701,101 @@ function footerPage(kind) {
 ` + footer(kind) + tail;
 }
 
+// ---------- Aura and Daylight: the photo designs ----------
+// What each photo shows, for its alt text. Every hero also carries a frosted humAIne CoThink notification (see
+// tools/collage/a-00-aura.html), so the alt text says what CoThink is telling you.
+const PHOTO = {
+  'p01-welcome': 'A person on a mountain summit at dawn, with CoThink&rsquo;s chat: Write to me. Talk to me.',
+  'p02-subscription-confirmed': 'A laptop glowing in the dark, with a humAIne CoThink notification: Subscription active',
+  'p03-password-reset': 'An antique key, with a humAIne CoThink notification: Reset your password',
+  'p04-password-changed': 'A padlock on a chain, with a humAIne CoThink notification: Password updated',
+  'p05-recovery-email-code': 'A sealed envelope, with a humAIne CoThink notification: Verification code',
+  'p07-recovery-email-confirmed': 'A lighthouse at night, with a humAIne CoThink notification: Recovery email verified',
+  'p09-account-details-changed': 'A fountain pen on paper, with a humAIne CoThink notification: Profile updated',
+  'p10-new-device-sign-in': 'A phone in a hand in the dark, with a humAIne CoThink notification: New sign-in',
+  'p11-subscription-renewed': 'Sunrise over calm water, with a humAIne CoThink notification: Subscription renewed',
+  'p12-subscription-cancelled': 'Light through a door left open, with a humAIne CoThink notification: Subscription cancelled',
+  'p13-account-deletion-scheduled': 'An hourglass, with a humAIne CoThink notification: Deletion scheduled',
+  'p14-account-deleted': 'A calm, misty sea, with a humAIne CoThink notification: Account deleted',
+};
+
+// Theme-only colours are written in lower case, so the recolour map (upper-case Zyn hexes) leaves them alone.
+const DAY = THEME === 'daylight';
+function photoHero({ stem, chip, h1, lede = '', extra = '' }) {
+  const img = DAY
+    ? `<tr><td class="hx" style="padding:22px 24px 0;font-size:0;line-height:0;"><img src="${IMG}daylight/hero/${stem}.jpg" width="552" alt="${PHOTO[stem]}" style="display:block;width:100%;max-width:552px;height:auto;border:0;border-radius:30px;"></td></tr>`
+    : `<tr><td style="padding:14px 0 0;font-size:0;line-height:0;"><img src="${IMG}aura/hero/${stem}.jpg" width="600" alt="${PHOTO[stem]}" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>`;
+  return `
+  <!-- hero : a photograph with CoThink in it, then the opening line as a big headline -->
+  ${img}
+  <tr><td class="px" style="padding:${DAY ? 34 : 6}px 44px 0;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td valign="middle" style="padding:0 9px 0 0;"><img src="${IMG}${THEME}/marks/ring.png" width="14" height="14" alt="" style="display:block;width:14px;height:14px;border:0;"></td>
+      <td valign="middle" style="font-family:${SANS};font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${DAY ? '#5a4fd6' : '#c9c3f2'};white-space:nowrap;">${chip}</td>
+    </tr></table>
+    <p style="margin:22px 0 0;font-family:${SANS};font-size:16px;line-height:22px;color:${DAY ? '#66677c' : '#9a9bae'};">Hi {{first_name}},</p>
+    <h1 class="hb" style="margin:8px 0 0;font-family:${SERIF};font-size:40px;line-height:1.12;font-weight:400;letter-spacing:-1px;color:${DAY ? '#121220' : '#ffffff'};text-align:left;text-wrap:balance;">${h1}</h1>${lede ? `
+    <p class="lede" style="margin:16px 0 0;font-family:${SANS};font-size:17px;line-height:1.6;color:${DAY ? '#4a4b5c' : '#a9aab8'};">${lede}</p>` : ''}${extra}
+  </td></tr>
+`;
+}
+
+// A solid pill, like the big fintech apps: white on Aura's black, black on Daylight's paper.
+function pillButton(label, href, width) {
+  const bg = DAY ? '#121220' : '#ffffff', fg = DAY ? '#ffffff' : '#07070a';
+  return `
+  <!-- button : a solid pill -->
+  <tr><td class="px" align="left" style="padding:30px 44px 0;">
+    <table role="presentation" class="btnw" cellpadding="0" cellspacing="0" border="0"><tr><td>
+      <!--[if mso]>
+      <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${href}" style="height:54px;v-text-anchor:middle;width:${width + 12}px;" arcsize="50%" stroke="f" fillcolor="${bg}">
+        <w:anchorlock/><center style="color:${fg};font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">${label}</center>
+      </v:roundrect>
+      <![endif]-->
+      <!--[if !mso]><!-->
+      <a class="btn" href="${href}" style="display:inline-block;background-color:${bg};border-radius:999px;padding:0 34px;color:${fg};font-family:${SANS};font-size:16px;font-weight:700;line-height:54px;text-decoration:none;white-space:nowrap;">${label}</a>
+      <!--<![endif]-->
+    </td></tr></table>
+  </td></tr>
+`;
+}
+
+// Zyn colour -> theme colour. Aura only deepens the panels to a neutral black; Daylight turns the whole page to paper.
+const RECOLOR = {
+  zyn: {},
+  aura: {
+    '#090B14': '#07070A', '#0E1020': '#0C0C12', '#1C1F30': '#1A1A24', '#10121D': '#0E0E15', '#1E2132': '#1C1C27', '#1D2030': '#1B1B25',
+    '#151830': '#101018', '#2C3050': '#26263A', '#161931': '#13131C', '#171A2E': '#12121B', '#272B45': '#24243A', '#2A2E4A': '#26263A',
+    '#141726': '#121219', '#23263A': '#22222E', '#0C0E17': '#0B0B10',
+  },
+  daylight: {
+    '#090B14': '#F4F2EE', '#0E1020': '#FFFFFF', '#1C1F30': '#E6E2EC', '#10121D': '#FFFFFF', '#1E2132': '#E6E2EC', '#1D2030': '#ECE9F0',
+    '#F4F2FB': '#121220', '#B4B5C4': '#4A4B5C', '#8A8CA0': '#6B6C7E', '#62657A': '#8A8B9B', '#C9C3F2': '#5A4FD6', '#C4BEF6': '#4B3FD1', '#8FA0FF': '#5A6BE0',
+    '#EFEDF8': '#16162A', '#E6E4F0': '#16162A', '#D6D4E6': '#2A2B3E', '#A9ABC2': '#55566A', '#9FA2C8': '#6A6C90', '#9A9CB5': '#66677C', '#8E92C8': '#5A5FB0',
+    '#161931': '#EEEBFA', '#171A2E': '#F3F1FA', '#272B45': '#E3DFF0', '#2A2E4A': '#DCD7EE', '#2A2E48': '#E0DCEA', '#5D6290': '#A9A6C8',
+    '#151830': '#F3F1FA', '#2C3050': '#E3DFF0', '#161929': '#FFFFFF', '#272B40': '#E6E2EC', '#9F8CF6': '#6A55E0', '#E08FD0': '#C9509F', '#E8B4DD': '#B0408A',
+    '#7EE2B8': '#127A52', '#0D2420': '#E3F6EC', '#1B4A3C': '#BFE8D3', '#FFFFFF': '#121220', '#EDEAFB': '#16162A', '#D9D5F2': '#16162A', '#F1EFF9': '#121220',
+    '#E9E6F7': '#1A1A2E', '#3A3C48': '#C9C6D2', '#141726': '#121220', '#23263A': '#121220', '#F9A8D4': '#B0408A', '#0C0E17': '#F7F5FA',
+    '#0B141A': '#EFEAE2', '#1F2C34': '#F0F2F5', '#202C33': '#FFFFFF', '#182229': '#FFFFFF', '#8696A0': '#667781', '#E9EDEF': '#111B21',
+  },
+}[THEME];
+const finish = html => {
+  let o = html.replace(/#[0-9A-F]{6}\b/g, m => RECOLOR[m] || m);
+  if (DAY) o = o.split(`${IMG}brand/mark-96.png`).join(`${IMG}daylight/marks/mark.png`)   // the head mark on its dark chip: fine lines vanish on paper
+    .replace(/content="dark"/g, 'content="light"').replace('color-scheme:dark;supported-color-schemes:dark;', 'color-scheme:light;supported-color-schemes:light;')
+    .replace('rgba(118,138,255,.08)', 'rgba(118,138,255,.10)');
+  return o;
+};
+
+if (THEME !== 'zyn') { hero = photoHero; button = pillButton; }
+
 // ---------- write ----------
 fs.mkdirSync(OUT, { recursive: true });
+const write = (stem, html) => { fs.writeFileSync(path.join(OUT, stem + '.html'), finish(html)); console.log(`${THEME}/${stem}.html`); };
 for (const [stem, def] of EMAILS) {
   const { subject, pre, body } = def();
-  fs.writeFileSync(path.join(OUT, stem + '.html'), head(subject, pre) + body + tail);
-  console.log('zyn/' + stem + '.html');
+  write(stem, head(subject, pre) + body + tail);
 }
-for (const [stem, def] of WA) { fs.writeFileSync(path.join(OUT, stem + '.html'), waPage(stem, def)); console.log('zyn/' + stem + '.html'); }
-fs.writeFileSync(path.join(OUT, 'p15-footer.html'), footerPage('transactional'));
-fs.writeFileSync(path.join(OUT, 'p16-footer-marketing.html'), footerPage('marketing'));
-console.log('zyn/p15-footer.html\nzyn/p16-footer-marketing.html');
+for (const [stem, def] of WA) write(stem, waPage(stem, def));
+write('p15-footer', footerPage('transactional'));
+write('p16-footer-marketing', footerPage('marketing'));

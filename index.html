@@ -65,11 +65,9 @@
   .more i { font-style: normal; color: #C4B5FD; font-size: 16px; line-height: 1; transition: transform .2s; }
   .more.open i { transform: rotate(180deg); }
   .others-head { margin-top: 10px; border-top: 1px solid #1C1E27; }
-  .zynbadge { display: none; align-items: center; gap: 8px; font: 600 12.5px/1 'DM Sans', sans-serif; color: #FFFFFF; background: #11131B; border: 1px solid #23252E; border-radius: 999px; padding: 9px 16px; }
-  .zynbadge small { font-size: 11px; font-weight: 500; color: #C4B5FD; }
-  .zynbadge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #DCFBFF 0%, #4FD6EA 45%, #2B8FA8 100%); }
+  .stylepick.pstyle { display: none; }
   body.on-primary .stylepick { display: none; }
-  body.on-primary .zynbadge { display: flex; }
+  body.on-primary .stylepick.pstyle { display: flex; }
   .empty { padding: 24px 20px; font-size: 13px; color: #565869; }
 
   .viewer { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #090B14; position: relative; }
@@ -102,7 +100,7 @@
 
   @media (max-width: 860px) {
     .sidebar { width: 96px; }
-    .meta, .section, .search, .topbar .label, .viewer-head .meta-line, .group, .stylepick small, .lead, .more small, .zynbadge small { display: none; }
+    .meta, .section, .search, .topbar .label, .viewer-head .meta-line, .group, .stylepick small, .lead, .more small { display: none; }
     .more { margin: 10px 8px; width: calc(100% - 16px); padding: 10px 8px; justify-content: center; }
     .item { justify-content: center; padding: 10px 0; }
   }
@@ -117,7 +115,11 @@
     <button type="button" id="st-clay" title="3D clay: puffy clay cards and buttons, studio-lit clay scenes">Clay <small>3D</small></button>
     <button type="button" id="st-bold" title="Fintech in the Zyn v2 brand: big type, colour blocks, clean detail panels">Bold <small>fintech</small></button>
   </div>
-  <div class="zynbadge" title="The primary emails have one design, in the humAIne CoThink look">Zyn design <small>humAIne CoThink</small></div>
+  <div class="stylepick pstyle" role="group" aria-label="Design of the primary emails">
+    <button type="button" id="pst-aura" title="Big night photographs with CoThink in them, huge headlines, a white pill button">Aura <small>photo</small></button>
+    <button type="button" id="pst-daylight" title="The same photographs in natural light, rounded on warm paper, black ink">Daylight <small>photo</small></button>
+    <button type="button" id="pst-zyn" title="The app's own art: the head mark's line ribbon and clay icons, glass cards">Zyn <small>app art</small></button>
+  </div>
   <div class="label"><b id="count">16</b> primary &middot; <b id="count-more">33</b> more templates</div>
 </div>
 
@@ -268,15 +270,21 @@
   try { if (localStorage.getItem('humaine-preview-data') === 'tags') mode = 'tags'; } catch (e) {}
   const fill = s => mode === 'sample' ? String(s || '').replace(TAG, (m, k) => k in samples ? samples[k] : m) : String(s || '');
 
-  // The primary emails have one design (Zyn, zyn/). The other templates come in three: Creative (repo root, hand-made),
-  // Clay (clay/, 3D clay) and Bold (bold/, fintech in the Zyn v2 brand).
+  // The primary emails come in three designs: Aura (aura/, night photographs with CoThink in them), Daylight (daylight/,
+  // the same photographs on warm paper) and Zyn (zyn/, the app's own art). ?design=zyn links straight into one.
+  // The other templates come in three of their own: Creative (repo root, hand-made), Clay (clay/, 3D clay) and
+  // Bold (bold/, fintech in the Zyn v2 brand).
   // Old ?style=modern links open Clay.
   const STYLES = ['creative', 'clay', 'bold'];
   let style = new URLSearchParams(location.search).get('style');
   if (!STYLES.includes(style) && style !== 'modern') { try { style = localStorage.getItem('humaine-preview-style'); } catch (e) {} }
   style = style === 'modern' ? 'clay' : STYLES.includes(style) ? style : 'creative';
+  const PSTYLES = ['aura', 'daylight', 'zyn'];
+  let pstyle = new URLSearchParams(location.search).get('design');
+  if (!PSTYLES.includes(pstyle)) { try { pstyle = localStorage.getItem('humaine-preview-design'); } catch (e) {} }
+  if (!PSTYLES.includes(pstyle)) pstyle = 'aura';
   const isPrimary = stem => stem.startsWith('p');
-  const fileOf = stem => isPrimary(stem) ? 'zyn/' + stem + '.html' : ({ clay: 'clay/', bold: 'bold/' }[style] || '') + stem + '.html';
+  const fileOf = stem => isPrimary(stem) ? pstyle + '/' + stem + '.html' : ({ clay: 'clay/', bold: 'bold/' }[style] || '') + stem + '.html';
   const kindOf = el => el.dataset.kind || 'email';
 
   const pages = new Map();
@@ -416,7 +424,7 @@
           paint(el);
           return;
         }
-        const art = [...doc.images].map(n => n.getAttribute('src') || '').find(u => /\/img\/(clay\/|zyn\/)?hero\/|\/img\/marks\/[^/]*sticker|\/img\/clay\/marks\/\d\d-vignette/.test(u));
+        const art = [...doc.images].map(n => n.getAttribute('src') || '').find(u => /\/img\/(clay\/|zyn\/|aura\/|daylight\/)?hero\/|\/img\/marks\/[^/]*sticker|\/img\/clay\/marks\/\d\d-vignette/.test(u));
         if (art) {
           thumb.style.backgroundImage = `url('${art.replace(PROD, HERE)}')`;
           if (/sticker|vignette/.test(art)) thumb.style.backgroundSize = 'contain';
@@ -568,6 +576,21 @@
   };
   STYLES.forEach(k => document.getElementById('st-' + k).addEventListener('click', () => style !== k && setStyle(k)));
   setStyle(style, true);
+
+  // the primary emails' own design switch
+  const setPStyle = (next, first) => {
+    pstyle = next;
+    try { localStorage.setItem('humaine-preview-design', pstyle); } catch (e) {}
+    PSTYLES.forEach(k => document.getElementById('pst-' + k).classList.toggle('on', pstyle === k));
+    const url = new URL(location.href);
+    if (pstyle !== 'aura') url.searchParams.set('design', pstyle); else url.searchParams.delete('design');
+    history.replaceState(null, '', url.pathname + url.search + location.hash);
+    if (first) return;
+    items.filter(i => isPrimary(i.dataset.stem)).forEach(meta);
+    if (current && isPrimary(current.dataset.stem)) select(current, true);
+  };
+  PSTYLES.forEach(k => document.getElementById('pst-' + k).addEventListener('click', () => pstyle !== k && setPStyle(k)));
+  setPStyle(pstyle, true);
 
   const byHash = h => items.find(i => h && i.dataset.stem.startsWith(h));
   const first = byHash(location.hash.slice(1)) || items[0];
