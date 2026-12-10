@@ -6,7 +6,7 @@
     python3 tools/lint.py --bold [nums]   # the bold/ set (left-aligned: no centring rule; same merge tags as the twin)
     python3 tools/lint.py --zyn [nums]    # the zyn/ primary set: build rules only (its copy is fixed by the Confluence page),
                                           # WhatsApp previews checked for tags and brand casing only
-    python3 tools/lint.py --aura [nums]   # the aura/ primary set (same rules; --daylight for daylight/)
+    python3 tools/lint.py --imagery [nums] # the imagery/ primary set (same rules; --daylight for daylight/)
 
 Flags AI-generated tells and build mistakes. Errors break the build rules; warnings are things a
 human should look at. Exit code 1 if any errors.
@@ -127,7 +127,7 @@ def main():
     modern = '--modern' in sys.argv
     clay = '--clay' in sys.argv
     bold = '--bold' in sys.argv
-    primary = next((k for k in ('zyn', 'aura', 'daylight') if '--' + k in sys.argv), '')
+    primary = next((k for k in ('zyn', 'imagery', 'daylight') if '--' + k in sys.argv), '')
     zyn = bool(primary)
     picks = [a for a in sys.argv[1:] if not a.startswith('--')]
     folder = 'modern' if modern else 'clay' if clay else 'bold' if bold else primary

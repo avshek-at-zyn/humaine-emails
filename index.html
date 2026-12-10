@@ -116,8 +116,8 @@
     <button type="button" id="st-bold" title="Fintech in the Zyn v2 brand: big type, colour blocks, clean detail panels">Bold <small>fintech</small></button>
   </div>
   <div class="stylepick pstyle" role="group" aria-label="Design of the primary emails">
-    <button type="button" id="pst-aura" title="Big night photographs with CoThink in them, huge headlines, a white pill button">Aura <small>photo</small></button>
-    <button type="button" id="pst-daylight" title="The same photographs in natural light, rounded on warm paper, black ink">Daylight <small>photo</small></button>
+    <button type="button" id="pst-imagery" title="Big night photographs with CoThink in them, huge headlines, a white pill button">Imagery <small>dark</small></button>
+    <button type="button" id="pst-daylight" title="The same photographs in natural light, rounded on warm paper, black ink">Daylight <small>light</small></button>
     <button type="button" id="pst-zyn" title="The app's own art: the head mark's line ribbon and clay icons, glass cards">Zyn <small>app art</small></button>
   </div>
   <div class="label"><b id="count">16</b> primary &middot; <b id="count-more">33</b> more templates</div>
@@ -270,8 +270,8 @@
   try { if (localStorage.getItem('humaine-preview-data') === 'tags') mode = 'tags'; } catch (e) {}
   const fill = s => mode === 'sample' ? String(s || '').replace(TAG, (m, k) => k in samples ? samples[k] : m) : String(s || '');
 
-  // The primary emails come in three designs: Aura (aura/, night photographs with CoThink in them), Daylight (daylight/,
-  // the same photographs on warm paper) and Zyn (zyn/, the app's own art). ?design=zyn links straight into one.
+  // The primary emails come in three designs: Imagery (imagery/, night photographs with CoThink in them), Daylight (daylight/,
+  // the same photographs on warm paper) and Zyn (zyn/, the app's own art). ?design=zyn links straight into one (old ?design=aura links open Imagery).
   // The other templates come in three of their own: Creative (repo root, hand-made), Clay (clay/, 3D clay) and
   // Bold (bold/, fintech in the Zyn v2 brand).
   // Old ?style=modern links open Clay.
@@ -279,10 +279,11 @@
   let style = new URLSearchParams(location.search).get('style');
   if (!STYLES.includes(style) && style !== 'modern') { try { style = localStorage.getItem('humaine-preview-style'); } catch (e) {} }
   style = style === 'modern' ? 'clay' : STYLES.includes(style) ? style : 'creative';
-  const PSTYLES = ['aura', 'daylight', 'zyn'];
+  const PSTYLES = ['imagery', 'daylight', 'zyn'];
   let pstyle = new URLSearchParams(location.search).get('design');
+  if (pstyle === 'aura') pstyle = 'imagery';
   if (!PSTYLES.includes(pstyle)) { try { pstyle = localStorage.getItem('humaine-preview-design'); } catch (e) {} }
-  if (!PSTYLES.includes(pstyle)) pstyle = 'aura';
+  if (!PSTYLES.includes(pstyle)) pstyle = 'imagery';
   const isPrimary = stem => stem.startsWith('p');
   const fileOf = stem => isPrimary(stem) ? pstyle + '/' + stem + '.html' : ({ clay: 'clay/', bold: 'bold/' }[style] || '') + stem + '.html';
   const kindOf = el => el.dataset.kind || 'email';
@@ -424,7 +425,7 @@
           paint(el);
           return;
         }
-        const art = [...doc.images].map(n => n.getAttribute('src') || '').find(u => /\/img\/(clay\/|zyn\/|aura\/|daylight\/)?hero\/|\/img\/marks\/[^/]*sticker|\/img\/clay\/marks\/\d\d-vignette/.test(u));
+        const art = [...doc.images].map(n => n.getAttribute('src') || '').find(u => /\/img\/(clay\/|zyn\/|imagery\/|daylight\/)?hero\/|\/img\/marks\/[^/]*sticker|\/img\/clay\/marks\/\d\d-vignette/.test(u));
         if (art) {
           thumb.style.backgroundImage = `url('${art.replace(PROD, HERE)}')`;
           if (/sticker|vignette/.test(art)) thumb.style.backgroundSize = 'contain';
@@ -583,7 +584,7 @@
     try { localStorage.setItem('humaine-preview-design', pstyle); } catch (e) {}
     PSTYLES.forEach(k => document.getElementById('pst-' + k).classList.toggle('on', pstyle === k));
     const url = new URL(location.href);
-    if (pstyle !== 'aura') url.searchParams.set('design', pstyle); else url.searchParams.delete('design');
+    if (pstyle !== 'imagery') url.searchParams.set('design', pstyle); else url.searchParams.delete('design');
     history.replaceState(null, '', url.pathname + url.search + location.hash);
     if (first) return;
     items.filter(i => isPrimary(i.dataset.stem)).forEach(meta);

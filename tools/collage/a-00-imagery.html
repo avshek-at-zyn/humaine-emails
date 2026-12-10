@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- Aura + Daylight designs: photo heroes for the humAIne CoThink primary emails.
+<!-- Imagery + Daylight designs: photo heroes for the humAIne CoThink primary emails.
      Each hero is a real photograph (Pexels, see img/src/photos/CREDITS.md) with CoThink in it: a frosted notification
      floating in the scene ("humAIne CoThink · now", the app's own clay icon, the moment the email is about), or, in the
      welcome email, CoThink's chat composer ("Write to me. Talk to me."). The aura ring is CoThink's presence: it glows round the head-mark
      avatar, and the card casts a soft aura of planet colours (cyan, periwinkle, pink) into the photo. No rings on objects.
-     Aura (aura/hero/): graded into one night palette, full bleed, the bottom melts into the black email canvas.
+     Imagery (imagery/hero/): graded into one night palette, full bleed, the bottom melts into the black email canvas.
      Daylight (daylight/hero/): the same composition, natural light, rounded corners, white glass.
      Render: cd tools && node collage.mjs a-00          (?only=p03 in a browser to look at one) -->
 <html><head><meta charset="utf-8">
@@ -254,7 +254,7 @@ async function build() {
     for (const day of [false, true]) {
       const el = document.createElement('div');
       el.className = 'hero' + (day ? ' day' : '');
-      el.dataset.out = `${day ? 'daylight' : 'aura'}/hero/${h.stem}.jpg`;
+      el.dataset.out = `${day ? 'daylight' : 'imagery'}/hero/${h.stem}.jpg`;
       const img = new Image();
       img.className = 'ph';
       img.src = PH + h.photo + '.jpg';
@@ -296,7 +296,7 @@ async function build() {
     }
   }
   // the eyebrow mark: a small aura ring (dark and light)
-  for (const [dir, bg] of [['aura', CANVAS], ['daylight', '#F4F2EE']]) {
+  for (const [dir, bg] of [['imagery', CANVAS], ['daylight', '#F4F2EE']]) {
     if (only) break;
     const m = document.createElement('div');
     m.className = 'mark';

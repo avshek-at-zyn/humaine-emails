@@ -1,28 +1,28 @@
 // Builds the humAIne CoThink primary emails, with the copy from the Confluence page "Automated Email Communications",
 // in three designs that share every word and merge tag:
 //   Zyn      (zyn/)       the app's own art: the head mark's line ribbon and the clay icons, centred, glass cards
-//   Aura     (aura/)      big night photographs with CoThink in them (a frosted CoThink notification, its aura), huge
+//   Imagery  (imagery/)   big night photographs with CoThink in them (a frosted CoThink notification, its aura), huge
 //                         left-aligned headlines, a white pill button: fintech-campaign style (Robinhood, Revolut)
 //   Daylight (daylight/)  the same photographs in natural light as rounded cards on warm paper, black ink, black pill
 // Shared blocks (masthead, hero, sign-off, footers) live here once, so every email stays identical where it should.
 // Output is plain, self-contained email HTML: copy it straight into a sending platform.
 //
 //   node zyn-build.mjs              # writes zyn/*.html
-//   node zyn-build.mjs --aura       # writes aura/*.html      (--daylight: daylight/*.html)
+//   node zyn-build.mjs --imagery    # writes imagery/*.html   (--daylight: daylight/*.html)
 //   node zyn-build.mjs --all        # all three
 //
-// Artwork: node collage.mjs z-00 (Zyn) and a-00 (Aura + Daylight photo heroes). Review: node review.mjs --zyn (--aura,
-// --daylight). Lint: python3 lint.py --zyn (--aura, --daylight)
+// Artwork: node collage.mjs z-00 (Zyn) and a-00 (Imagery + Daylight photo heroes). Review: node review.mjs --zyn (--imagery,
+// --daylight). Lint: python3 lint.py --zyn (--imagery, --daylight)
 
 import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 
 if (process.argv.includes('--all')) {
-  for (const t of ['', '--aura', '--daylight']) execFileSync(process.execPath, [import.meta.filename, ...(t ? [t] : [])], { stdio: 'inherit' });
+  for (const t of ['', '--imagery', '--daylight']) execFileSync(process.execPath, [import.meta.filename, ...(t ? [t] : [])], { stdio: 'inherit' });
   process.exit(0);
 }
-const THEME = process.argv.includes('--aura') ? 'aura' : process.argv.includes('--daylight') ? 'daylight' : 'zyn';
+const THEME = process.argv.includes('--imagery') ? 'imagery' : process.argv.includes('--daylight') ? 'daylight' : 'zyn';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, THEME);
 const IMG = 'https://humaine-email.vercel.app/img/';
@@ -701,9 +701,9 @@ function footerPage(kind) {
 ` + footer(kind) + tail;
 }
 
-// ---------- Aura and Daylight: the photo designs ----------
+// ---------- Imagery and Daylight: the photo designs ----------
 // What each photo shows, for its alt text. Every hero also carries a frosted humAIne CoThink notification (see
-// tools/collage/a-00-aura.html), so the alt text says what CoThink is telling you.
+// tools/collage/a-00-imagery.html), so the alt text says what CoThink is telling you.
 const PHOTO = {
   'p01-welcome': 'A person on a mountain summit at dawn, with CoThink&rsquo;s chat: Write to me. Talk to me.',
   'p02-subscription-confirmed': 'A laptop glowing in the dark, with a humAIne CoThink notification: Subscription active',
@@ -724,7 +724,7 @@ const DAY = THEME === 'daylight';
 function photoHero({ stem, chip, h1, lede = '', extra = '' }) {
   const img = DAY
     ? `<tr><td class="hx" style="padding:22px 24px 0;font-size:0;line-height:0;"><img src="${IMG}daylight/hero/${stem}.jpg" width="552" alt="${PHOTO[stem]}" style="display:block;width:100%;max-width:552px;height:auto;border:0;border-radius:30px;"></td></tr>`
-    : `<tr><td style="padding:14px 0 0;font-size:0;line-height:0;"><img src="${IMG}aura/hero/${stem}.jpg" width="600" alt="${PHOTO[stem]}" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>`;
+    : `<tr><td style="padding:14px 0 0;font-size:0;line-height:0;"><img src="${IMG}imagery/hero/${stem}.jpg" width="600" alt="${PHOTO[stem]}" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>`;
   return `
   <!-- hero : a photograph with CoThink in it, then the opening line as a big headline -->
   ${img}
@@ -740,7 +740,7 @@ function photoHero({ stem, chip, h1, lede = '', extra = '' }) {
 `;
 }
 
-// A solid pill, like the big fintech apps: white on Aura's black, black on Daylight's paper.
+// A solid pill, like the big fintech apps: white on Imagery's black, black on Daylight's paper.
 function pillButton(label, href, width) {
   const bg = DAY ? '#121220' : '#ffffff', fg = DAY ? '#ffffff' : '#07070a';
   return `
@@ -760,10 +760,10 @@ function pillButton(label, href, width) {
 `;
 }
 
-// Zyn colour -> theme colour. Aura only deepens the panels to a neutral black; Daylight turns the whole page to paper.
+// Zyn colour -> theme colour. Imagery only deepens the panels to a neutral black; Daylight turns the whole page to paper.
 const RECOLOR = {
   zyn: {},
-  aura: {
+  imagery: {
     '#090B14': '#07070A', '#0E1020': '#0C0C12', '#1C1F30': '#1A1A24', '#10121D': '#0E0E15', '#1E2132': '#1C1C27', '#1D2030': '#1B1B25',
     '#151830': '#101018', '#2C3050': '#26263A', '#161931': '#13131C', '#171A2E': '#12121B', '#272B45': '#24243A', '#2A2E4A': '#26263A',
     '#141726': '#121219', '#23263A': '#22222E', '#0C0E17': '#0B0B10',
