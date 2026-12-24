@@ -72,7 +72,7 @@ def lint(path, modern=False, twin_check=False, left=False, fixed_copy=False):
     h1tag = re.search(r'(?is)<h1\b[^>]*>', src)
     if not modern and not left and h1tag and 'text-align:center' not in h1tag.group(0).replace(' ', ''):
         warns.append('headline is not centred (the system is centred)')
-    if re.search(r'£\s?\d|\$\s?\d', text):
+    if not fixed_copy and re.search(r'£\s?\d|\$\s?\d', text):
         warns.append('hardcoded money amount (use a merge tag)')
 
     for phrase in ([] if fixed_copy else BANNED):
@@ -84,7 +84,7 @@ def lint(path, modern=False, twin_check=False, left=False, fixed_copy=False):
     dashes = text.count('—')
     if dashes > 1:
         warns.append(f'{dashes} em dashes (max 1)')
-    if '!' in re.sub(r'\{\{[^}]*\}\}', '', text):
+    if not fixed_copy and '!' in re.sub(r'\{\{[^}]*\}\}', '', text):
         warns.append('exclamation mark')
 
     h1 = re.search(r'(?is)<h1[^>]*>(.*?)</h1>', src)
@@ -147,7 +147,7 @@ def main():
         total_err += len(errors)
         total_warn += len(warns)
     for h, stems in headlines.items():
-        if h and len(stems) > 1:
+        if h and len(stems) > 1 and not all('early-commitment' in s for s in stems):  # one email, two plans
             print(f'warn   duplicate headline in {", ".join(stems)}: "{h}"')
             total_warn += 1
     print(f'\n{len(files)} templates · {total_err} errors · {total_warn} warnings')

@@ -115,6 +115,8 @@
   "download_expiry": "13 Oct 2026, 18:20",
 
   "plan_name": "humAIne CoThink",
+  "deposit_faqs_url": "https://humaine.zynglobal.ai/deposit-faqs",
+  "lead_with_we_url": "https://v2earlyaccess.vercel.app/lead-with-we",
   "plan_interval": "Annual",
   "plan_period": "year",
   "old_plan": "Monthly",

@@ -600,6 +600,77 @@ email('p14-account-deleted', () => ({
     + footer(),
 }));
 
+// ---------- early commitment (Confluence: "Confirmation email from Zyn Global", monthly and annual) ----------
+// Sent when someone pays the £100 deposit before launch. The amounts are the offer's own terms, the same for everyone, so
+// they are written in, not merge tags. They match the deposit page (cothink-deposit: offer.ts, annual.ts):
+//   monthly £79 x 12 / 365 = £2.60 a day; month 1 covered, month 2 = £79 - £21 = £58 (the copy deck's £78 is a typo), then £79
+//   annual  £948 less 10% = £853.20, / 365 = £2.34 a day
+
+// the benefits card: the day rate as the figure of its own sentence, then one line per benefit with its figure
+function benefits(lead, rate, list) {
+  return card(`        <p style="margin:0;font-family:${SANS};font-size:15.5px;line-height:1.6;color:${C.body};">${lead}</p>
+        <p class="fig" style="margin:8px 0 0;font-family:${SERIF};font-size:46px;line-height:1.15;font-weight:400;letter-spacing:-1px;color:${C.ink};white-space:nowrap;">${rate} <span style="font-size:22px;letter-spacing:-0.2px;color:${C.lilac};">a day.</span></p>
+        <p style="margin:22px 0 12px;font-family:${SANS};font-size:14px;line-height:20px;color:${C.muted};">Here&rsquo;s what this means for you:</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+${list.map(([label, text, fig]) => `          <tr>
+            <td valign="top" align="left" style="padding:16px 16px 17px 0;border-top:1px solid ${C.rule};">
+              <p style="margin:0;font-family:${SANS};font-size:15px;line-height:22px;font-weight:600;color:${C.ink};">${label}</p>
+              <p style="margin:3px 0 0;font-family:${SANS};font-size:14.5px;line-height:1.55;color:${C.body};">${text}</p>
+            </td>
+            <td valign="top" align="right" style="padding:15px 0 17px;border-top:1px solid ${C.rule};font-family:${SERIF};font-size:22px;line-height:26px;font-weight:400;letter-spacing:-0.3px;color:${C.ink};white-space:nowrap;">${fig}</td>
+          </tr>`).join('\n')}
+        </table>`, { top: 18, pad: '24px 26px 8px', comment: 'signature : the preferential day rate, then what it means' });
+}
+
+function commitment(stem, { alt, lead, rate, list }) {
+  const b = t => `<strong style="color:#E6E4F0;font-weight:600;">${t}</strong>`;
+  const row = (g, html, first) => `          <tr>
+            <td width="40" valign="top" style="width:40px;padding:${first ? 0 : 20}px 16px 0 0;">${tile(g)}</td>
+            <td valign="top" style="padding:${first ? 0 : 20}px 0 0;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.body};">${html}</td>
+          </tr>`;
+  return {
+    subject: 'Welcome to humAIne',
+    pre: 'Thank you for your early commitment to humAIne CoThink',
+    body: masthead('Deposit')
+      + hero({ stem, alt, chip: 'Early adopter community', planetKey: 'pink', h1: 'Welcome to humAIne!',
+        lede: 'We are grateful to have you as part of our early adopter community as your &pound;100 early commitment is more than a deposit. It is the trust you have placed in our vision and belief that humans must lead and technology must&nbsp;augment.' })
+      + h2('Your commitment and exclusive benefits', 44)
+      + benefits(lead, rate, list)
+      + prose([`To learn more about your deposit and benefits, please visit ${a('{{deposit_faqs_url}}', 'FAQs')}.`], 22)
+      + h2('What happens next?', 40)
+      + card(`        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+${row('clock', `The Zyn Global team will be in touch to guide you through completing your registration ${b('7&nbsp;days ahead')} of our official launch on ${b('24th&nbsp;January&nbsp;2027')}.`, true)}
+${row('user', 'You will be able to register using the same sign-in method you used to make your deposit, which makes sure your deposit credit and early adopter benefits are associated with your humAIne CoThink account.')}
+        </table>`, { top: 18, pad: '24px 26px', comment: 'what happens next : the launch, then signing in' })
+      + h2('Together, let&rsquo;s Lead With We', 40)
+      + prose(['We built this digital world together, and together we have the responsibility to protect it. As an early adopter of our community, we invite you to be part of this movement and help shape a safer, more human digital world.',
+        'Because the future of cybersecurity will not be won by those who lead alone, but by those who choose to lead together.'], 12)
+      + button('Lead With We', '{{lead_with_we_url}}', 196)
+      + prose(['If you need a little help along the way, we&rsquo;re here for you.'], 32)
+      + signoff({ after: ['Thank you for choosing to think with us.'] })
+      + footer(),
+  };
+}
+
+email('p17-early-commitment-monthly', () => commitment('p17-early-commitment-monthly', {
+  alt: 'A lilac clay calendar with a clock',
+  lead: 'By choosing our monthly subscription, you have secured a preferential rate of&nbsp;just', rate: '&pound;2.60',
+  list: [
+    ['First month', 'Fully covered by your deposit.', '&pound;0'],
+    ['Second month', 'Pay just &pound;58 after your remaining &pound;21 deposit credit is&nbsp;applied.', '&pound;58'],
+    ['3&ndash;12 months', 'Enjoy your preferential subscription rate of &pound;79 per&nbsp;month.', '&pound;79'],
+  ],
+}));
+
+email('p18-early-commitment-annual', () => commitment('p18-early-commitment-annual', {
+  alt: 'A lilac clay gift box with a star',
+  lead: 'By choosing our annual subscription, you have secured a preferential rate of&nbsp;just', rate: '&pound;2.34',
+  list: [
+    ['Additional annual savings', 'Enjoy a further 10% discount on your preferential subscription.', '10%'],
+    ['Price protection', 'Your annual rate of &pound;853.20 will remain locked until 24th&nbsp;January&nbsp;2029.', '&pound;853.20'],
+  ],
+}));
+
 // ---------- WhatsApp messages (Confluence: Recovery Method Code / Confirmation (Phone)) ----------
 // Not emails: a preview of the message as it lands in WhatsApp, plus the raw template text in <template id="message">,
 // which is what the viewer's Copy button copies. *asterisks* are WhatsApp bold.
@@ -717,6 +788,8 @@ const PHOTO = {
   'p12-subscription-cancelled': 'Light through a door left open, with a humAIne CoThink notification: Subscription cancelled',
   'p13-account-deletion-scheduled': 'An hourglass, with a humAIne CoThink notification: Deletion scheduled',
   'p14-account-deleted': 'A calm, misty sea, with a humAIne CoThink notification: Account deleted',
+  'p17-early-commitment-monthly': 'Four climbers following a trail up a snow ridge at dawn, with a humAIne CoThink notification: &pound;2.60 a day, secured',
+  'p18-early-commitment-annual': 'A team of climbers going up a mountain together at first light, with a humAIne CoThink notification: &pound;2.34 a day, locked until 24th January 2029',
 };
 
 // Theme-only colours are written in lower case, so the recolour map (upper-case Zyn hexes) leaves them alone.

@@ -1,7 +1,7 @@
 # Photos (Pexels)
 
-Source photos for the Aura and Daylight designs of the primary emails. All from [Pexels](https://www.pexels.com/license/):
-free to use, including commercially, no attribution required, and they may be edited (we grade and crop them and add the aura ring).
+Source photos for the Imagery and Daylight designs of the primary emails. All from [Pexels](https://www.pexels.com/license/):
+free to use, including commercially, no attribution required, and they may be edited (we grade and crop them and add a humAIne CoThink card).
 Pexels' rules that matter here: don't sell unaltered copies; don't show identifiable people in a bad light or as endorsing the product.
 None of these photos shows an identifiable face.
 
@@ -19,3 +19,5 @@ None of these photos shows an identifiable face.
 | p12 Subscription cancelled | `p12-door.jpg` | https://www.pexels.com/photo/4132661/ |
 | p13 Deletion scheduled | `p13-hourglass.jpg` | https://www.pexels.com/photo/7224866/ |
 | p14 Account deleted | `p14-sea.jpg` | https://www.pexels.com/photo/4630013/ |
+| p17 Early commitment (monthly) | `p17-trail.jpg` | https://www.pexels.com/photo/35743219/ |
+| p18 Early commitment (annual) | `p18-rope-team.jpg` | https://www.pexels.com/photo/38468348/ |

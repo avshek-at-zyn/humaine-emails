@@ -120,7 +120,7 @@
     <button type="button" id="pst-daylight" title="The same photographs in natural light, rounded on warm paper, black ink">Daylight <small>light</small></button>
     <button type="button" id="pst-zyn" title="The app's own art: the head mark's line ribbon and clay icons, glass cards">Zyn <small>app art</small></button>
   </div>
-  <div class="label"><b id="count">16</b> primary &middot; <b id="count-more">33</b> more templates</div>
+  <div class="label"><b id="count">18</b> primary &middot; <b id="count-more">33</b> more templates</div>
 </div>
 
 <div class="layout">
@@ -174,6 +174,12 @@
     ['p12-subscription-cancelled', CT, 'info', 'Subscription Cancelled', 'email'],
     ['p13-account-deletion-scheduled', CT, 'alert', 'Account Deletion', 'email'],
     ['p14-account-deleted', CT, 'info', 'Account Deletion Confirmation', 'email'],
+  ];
+  // Early commitment: sent when someone pays the deposit before launch, one per plan. Both share a subject line,
+  // so the label says which plan it is. Same three designs as the primary emails.
+  const EARLY = [
+    ['p17-early-commitment-monthly', 'Zyn Global', 'success', 'Confirmation (monthly subscription)', 'email'],
+    ['p18-early-commitment-annual', 'Zyn Global', 'success', 'Confirmation (annual subscription)', 'email'],
   ];
   const FOOTERS = [
     ['p15-footer', 'Component', 'part', 'Email Footer', 'footer'],
@@ -348,7 +354,9 @@
     return el;
   }
 
-  // 1. The primary emails, then the two footers
+  // 1. The early commitment confirmations (before launch), the primary emails, then the two footers
+  addSection('Early commitment', EARLY.length, 'primary');
+  EARLY.forEach(e => addItem(e, 'Early commitment'));
   addSection('Primary emails', PRIMARY.length, 'primary');
   const lead = document.createElement('div');
   lead.className = 'lead';
@@ -388,7 +396,7 @@
     if (othersOpen) otherEls[0]?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
   paintMore();
-  document.getElementById('count').textContent = PRIMARY.length + FOOTERS.length;
+  document.getElementById('count').textContent = EARLY.length + PRIMARY.length + FOOTERS.length;
   document.getElementById('count-more').textContent = otherCount;
 
   // Read subject, preheader and artwork from the email in the current design.
