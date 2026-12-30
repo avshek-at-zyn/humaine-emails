@@ -147,7 +147,7 @@ def main():
         total_err += len(errors)
         total_warn += len(warns)
     for h, stems in headlines.items():
-        if h and len(stems) > 1 and not all('early-commitment' in s for s in stems):  # one email, two plans
+        if h and len(stems) > 1:
             print(f'warn   duplicate headline in {", ".join(stems)}: "{h}"')
             total_warn += 1
     print(f'\n{len(files)} templates · {total_err} errors · {total_warn} warnings')

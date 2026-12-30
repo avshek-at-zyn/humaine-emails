@@ -600,76 +600,67 @@ email('p14-account-deleted', () => ({
     + footer(),
 }));
 
-// ---------- early commitment (Confluence: "Confirmation email from Zyn Global", monthly and annual) ----------
-// Sent when someone pays the £100 deposit before launch. The amounts are the offer's own terms, the same for everyone, so
-// they are written in, not merge tags. They match the deposit page (cothink-deposit: offer.ts, annual.ts):
-//   monthly £79 x 12 / 365 = £2.60 a day; month 1 covered, month 2 = £79 - £21 = £58 (the copy deck's £78 is a typo), then £79
-//   annual  £948 less 10% = £853.20, / 365 = £2.34 a day
-
-// the benefits card: the day rate as the figure of its own sentence, then one line per benefit with its figure
-function benefits(lead, rate, list) {
-  return card(`        <p style="margin:0;font-family:${SANS};font-size:15.5px;line-height:1.6;color:${C.body};">${lead}</p>
-        <p class="fig" style="margin:8px 0 0;font-family:${SERIF};font-size:46px;line-height:1.15;font-weight:400;letter-spacing:-1px;color:${C.ink};white-space:nowrap;">${rate} <span style="font-size:22px;letter-spacing:-0.2px;color:${C.lilac};">a day.</span></p>
-        <p style="margin:22px 0 12px;font-family:${SANS};font-size:14px;line-height:20px;color:${C.muted};">Here&rsquo;s what this means for you:</p>
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-${list.map(([label, text, fig]) => `          <tr>
-            <td valign="top" align="left" style="padding:16px 16px 17px 0;border-top:1px solid ${C.rule};">
-              <p style="margin:0;font-family:${SANS};font-size:15px;line-height:22px;font-weight:600;color:${C.ink};">${label}</p>
-              <p style="margin:3px 0 0;font-family:${SANS};font-size:14.5px;line-height:1.55;color:${C.body};">${text}</p>
-            </td>
-            <td valign="top" align="right" style="padding:15px 0 17px;border-top:1px solid ${C.rule};font-family:${SERIF};font-size:22px;line-height:26px;font-weight:400;letter-spacing:-0.3px;color:${C.ink};white-space:nowrap;">${fig}</td>
-          </tr>`).join('\n')}
-        </table>`, { top: 18, pad: '24px 26px 8px', comment: 'signature : the preferential day rate, then what it means' });
-}
-
-function commitment(stem, { alt, lead, rate, list }) {
+// ---------- early commitment (Confluence "Pre-Launch: Early Commitment - Deposit Flow": "Confirmation email ... (Finalised Email)") ----------
+// Sent when someone pays the £100 deposit before launch. One email for both plans. The amounts, dates and refund terms are the
+// offer's own, the same for everyone, so they are written in, not merge tags. They match the deposit terms (cothink-deposit:
+// src/lib/legal.ts, offer.ts, annual.ts); change them together.
+email('p17-early-commitment', () => {
   const b = t => `<strong style="color:#E6E4F0;font-weight:600;">${t}</strong>`;
-  const row = (g, html, first) => `          <tr>
-            <td width="40" valign="top" style="width:40px;padding:${first ? 0 : 20}px 16px 0 0;">${tile(g)}</td>
-            <td valign="top" style="padding:${first ? 0 : 20}px 0 0;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.body};">${html}</td>
-          </tr>`;
+  const per = (fig, unit, or = '') => `<span style="white-space:nowrap;">${or}<span style="font-family:${SERIF};font-size:38px;letter-spacing:-0.8px;color:${C.ink};">${fig}</span> ${unit}</span>`;
+  // the app's own clay icons (img/src/app/clean/), straight on the card: no line icons, no tinted boxes
+  const tiles = list => `        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+${list.map(([g, html], i) => `          <tr>
+            <td width="48" valign="top" style="width:48px;padding:${i ? 22 : 0}px 18px 0 0;"><img src="${IMG}zyn/clay/${g}.png" width="48" height="48" alt="" style="display:block;width:48px;height:48px;border:0;"></td>
+            <td valign="${html.length < 90 ? 'middle' : 'top'}" style="padding:${i ? 22 : 0}px 0 0;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.body};">${html}</td>
+          </tr>`).join('\n')}
+        </table>`;
   return {
     subject: 'Welcome to humAIne',
-    pre: 'Thank you for your early commitment to humAIne CoThink',
+    pre: 'Thank you for your early commitment to humAIne CoThink Personal',
     body: masthead('Deposit')
-      + hero({ stem, alt, chip: 'Early adopter community', planetKey: 'pink', h1: 'Welcome to humAIne!',
-        lede: 'We are grateful to have you as part of our early adopter community as your &pound;100 early commitment is more than a deposit. It is the trust you have placed in our vision and belief that humans must lead and technology must&nbsp;augment.' })
-      + h2('Your commitment and exclusive benefits', 44)
-      + benefits(lead, rate, list)
-      + prose([`To learn more about your deposit and benefits, please visit ${a('{{deposit_faqs_url}}', 'FAQs')}.`], 22)
+      + hero({ stem: 'p17-early-commitment', alt: 'A lilac clay payment card with a green tick', chip: 'Early Commitment', planetKey: 'pink', h1: 'Welcome to humAIne',
+        lede: 'Thank you for believing in what we are building and choosing to be part of our journey from the&nbsp;beginning.' })
+      + prose(['Your early commitment means much more to us than a deposit. It represents the trust you have placed in our vision and our shared belief that humans must lead and technology must&nbsp;augment.',
+        'We are grateful to have you alongside us.'], THEME === 'zyn' ? 30 : 18)
+      + h2('Your humAIne CoThink Personal Early Commitment &ndash; Preferential rate is&nbsp;confirmed.', 40)
+      + card(`        ${kickerLine('Your reservation details')}
+        <div style="height:8px;line-height:8px;font-size:8px;">&nbsp;</div>
+${rows([['Product', 'humAIne CoThink Personal'], ['Reservation deposit received', '<span style="white-space:nowrap;">&pound;100.00 GBP</span>']])}
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:16px 0 20px;border-top:1px solid ${C.rule};">
+          <p style="margin:0;font-family:${SANS};font-size:13.5px;line-height:20px;color:${C.muted};">Your Early Commitment Rate</p>
+          <p style="margin:6px 0 0;font-family:${SANS};font-size:17px;line-height:46px;color:${C.lilac};">${per('&pound;79', 'per month')} ${per('&pound;853', 'per year,', 'or ')}</p>
+          <p style="margin:6px 0 0;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.body};">with an additional saving of approximately 10% when you choose an annual subscription.</p>
+          <p style="margin:12px 0 0;font-family:${SANS};font-size:13.5px;line-height:1.6;color:${C.muted};">Prices include VAT for UK customers. If you are outside the UK, checkout may display pricing in your local currency, with applicable local&nbsp;taxes.</p>
+        </td></tr></table>
+${rows([['Target launch date', '<span style="white-space:nowrap;">24 January 2027*</span>']], { first: false })}
+        <p style="margin:0 0 14px;font-family:${SANS};font-size:13.5px;line-height:1.6;color:${C.muted};">*If the launch is delayed, we will keep you informed. Your reservation and preferential rate will remain secured, your deadline to activate will move back by the same length of time, and you can request a full refund of your deposit at any time before&nbsp;activation.</p>`,
+        { top: 18, pad: '24px 26px 10px', comment: 'signature : the reservation, the two rates as the figures, the launch date and its note' })
+      + h2('Our commitment to you', 40)
+      + card(tiles([
+        ['shield', 'Your Early Commitment Member Rate is secured for two years from subscription activation, provided you maintain an active subscription.'],
+        ['hourglass', 'After this period, your subscription will move to our standard rate. We will let you know in advance, giving you the opportunity to decide whether you wish to&nbsp;continue.'],
+        ['card', 'Your &pound;100 deposit will be credited in full towards your subscription payments.'],
+        ['lock', b('Your deposit is fully refundable at any time before activation and for up to 14&nbsp;days following activation of your subscription.')],
+      ]), { top: 18, pad: '24px 26px', comment: 'our commitment : the rate, what follows it, the credit, the refund' })
+      + prose([`To learn more about your reservation, deposit and Early Commitment benefits, please visit our ${a('{{deposit_faqs_url}}', 'Frequently Asked&nbsp;Questions')}.`], 22)
       + h2('What happens next?', 40)
-      + card(`        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-${row('clock', `The Zyn Global team will be in touch to guide you through completing your registration ${b('7&nbsp;days ahead')} of our official launch on ${b('24th&nbsp;January&nbsp;2027')}.`, true)}
-${row('user', 'You will be able to register using the same sign-in method you used to make your deposit, which makes sure your deposit credit and early adopter benefits are associated with your humAIne CoThink account.')}
-        </table>`, { top: 18, pad: '24px 26px', comment: 'what happens next : the launch, then signing in' })
+      + prose(['There is nothing more you need to do for now.'], 12)
+      + card(tiles([
+        ['mail', `The Zyn Global team will be in touch to guide you through completing your registration ${b('7&nbsp;days ahead')} of our target launch on ${b('24th&nbsp;January&nbsp;2027')}.`],
+        ['person', 'You will be able to register using the same sign-in method you used when making your deposit. This will ensure your deposit credit and Early Commitment benefits are associated with your humAIne CoThink Personal account.'],
+      ]), { top: 18, pad: '24px 26px', comment: 'what happens next : registration, then signing in' })
       + h2('Together, let&rsquo;s Lead With We', 40)
-      + prose(['We built this digital world together, and together we have the responsibility to protect it. As an early adopter of our community, we invite you to be part of this movement and help shape a safer, more human digital world.',
+      + prose(['We built this digital world together, and together we have the responsibility to protect&nbsp;it.',
+        'As one of our early believers, we would love for you to be part of our Lead with We movement and help shape a safer, more human digital&nbsp;world.',
         'Because the future of cybersecurity will not be won by those who lead alone, but by those who choose to lead together.'], 12)
       + button('Lead With We', '{{lead_with_we_url}}', 196)
-      + prose(['If you need a little help along the way, we&rsquo;re here for you.'], 32)
-      + signoff({ after: ['Thank you for choosing to think with us.'] })
+      + signoff({
+        before: [`If you need a little help along the way, we&rsquo;re here for you at ${a('mailto:hello@zynglobal.ai', 'hello@zynglobal.ai')}`,
+          'Every meaningful journey begins with people who believe in what is&nbsp;possible.', 'Thank you for being one of them.', b('Your belief in us. Our commitment to you.')],
+        after: ['Thank you for choosing to think with us.'] })
       + footer(),
   };
-}
-
-email('p17-early-commitment-monthly', () => commitment('p17-early-commitment-monthly', {
-  alt: 'A lilac clay calendar with a clock',
-  lead: 'By choosing our monthly subscription, you have secured a preferential rate of&nbsp;just', rate: '&pound;2.60',
-  list: [
-    ['First month', 'Fully covered by your deposit.', '&pound;0'],
-    ['Second month', 'Pay just &pound;58 after your remaining &pound;21 deposit credit is&nbsp;applied.', '&pound;58'],
-    ['3&ndash;12 months', 'Enjoy your preferential subscription rate of &pound;79 per&nbsp;month.', '&pound;79'],
-  ],
-}));
-
-email('p18-early-commitment-annual', () => commitment('p18-early-commitment-annual', {
-  alt: 'A lilac clay gift box with a star',
-  lead: 'By choosing our annual subscription, you have secured a preferential rate of&nbsp;just', rate: '&pound;2.34',
-  list: [
-    ['Additional annual savings', 'Enjoy a further 10% discount on your preferential subscription.', '10%'],
-    ['Price protection', 'Your annual rate of &pound;853.20 will remain locked until 24th&nbsp;January&nbsp;2029.', '&pound;853.20'],
-  ],
-}));
+});
 
 // ---------- WhatsApp messages (Confluence: Recovery Method Code / Confirmation (Phone)) ----------
 // Not emails: a preview of the message as it lands in WhatsApp, plus the raw template text in <template id="message">,
@@ -788,8 +779,7 @@ const PHOTO = {
   'p12-subscription-cancelled': 'Light through a door left open, with a humAIne CoThink notification: Subscription cancelled',
   'p13-account-deletion-scheduled': 'An hourglass, with a humAIne CoThink notification: Deletion scheduled',
   'p14-account-deleted': 'A calm, misty sea, with a humAIne CoThink notification: Account deleted',
-  'p17-early-commitment-monthly': 'Four climbers following a trail up a snow ridge at dawn, with a humAIne CoThink notification: &pound;2.60 a day, secured',
-  'p18-early-commitment-annual': 'A team of climbers going up a mountain together at first light, with a humAIne CoThink notification: &pound;2.34 a day, locked until 24th January 2029',
+  'p17-early-commitment': 'Four climbers following a trail up a snow ridge at dawn, with a humAIne CoThink notification: Early Commitment, your preferential rate is secured',
 };
 
 // Theme-only colours are written in lower case, so the recolour map (upper-case Zyn hexes) leaves them alone.

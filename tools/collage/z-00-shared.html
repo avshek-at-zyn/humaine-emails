@@ -45,8 +45,7 @@ const HEROES = [
   ['p12-subscription-cancelled', 'icons/calendar-cancel.svg', 'billing', 9],
   ['p13-account-deletion-scheduled', 'icons/account-clock.svg', 'account', 10],
   ['p14-account-deleted', 'icons/account-deleted-clean.svg', 'quiet', 11],
-  ['p17-early-commitment-monthly', 'icons/calendar-clock.svg', 'billing', 12],
-  ['p18-early-commitment-annual', 'icons/gift.svg', 'welcome', 13],
+  ['p17-early-commitment', 'app/clean/card.svg', 'billing', 12],
 ];
 
 const W = 1120, H = 520, BG = '#0E1020';
@@ -194,7 +193,9 @@ for (const name of ['linkedin', 'instagram', 'youtube', 'x']) {
 }
 
 // Small clay icons (welcome cards, WhatsApp preview avatar)
-const CLAY = { chat: 'app/chat-history-B2a3HUeZ.svg', news: 'icons/news.svg', phone: 'icons/phone-updated.svg', codebubble: 'icons/code-bubble.svg' };
+const CLAY = { chat: 'app/chat-history-B2a3HUeZ.svg', news: 'icons/news.svg', phone: 'icons/phone-updated.svg', codebubble: 'icons/code-bubble.svg',
+  // the app's own, cropped to the drawing with glows, shadows and flecks taken out, for rows at 48px
+  ...Object.fromEntries(['shield', 'hourglass', 'card', 'lock', 'mail', 'person'].map(k => [k, `app/clean/${k}.svg`])) };
 
 (async () => {
   for (const h of HEROES) await hero(h);

@@ -1,6 +1,8 @@
 {
   "redirects": [
     { "source": "/aura/:path*", "destination": "/imagery/:path*", "permanent": true },
-    { "source": "/img/aura/:path*", "destination": "/img/imagery/:path*", "permanent": true }
+    { "source": "/img/aura/:path*", "destination": "/img/imagery/:path*", "permanent": true },
+    { "source": "/:design(imagery|daylight|zyn)/p17-early-commitment-monthly.html", "destination": "/:design/p17-early-commitment.html", "permanent": false },
+    { "source": "/:design(imagery|daylight|zyn)/p18-early-commitment-annual.html", "destination": "/:design/p17-early-commitment.html", "permanent": false }
   ]
 }

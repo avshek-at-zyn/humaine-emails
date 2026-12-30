@@ -19,5 +19,5 @@ None of these photos shows an identifiable face.
 | p12 Subscription cancelled | `p12-door.jpg` | https://www.pexels.com/photo/4132661/ |
 | p13 Deletion scheduled | `p13-hourglass.jpg` | https://www.pexels.com/photo/7224866/ |
 | p14 Account deleted | `p14-sea.jpg` | https://www.pexels.com/photo/4630013/ |
-| p17 Early commitment (monthly) | `p17-trail.jpg` | https://www.pexels.com/photo/35743219/ |
-| p18 Early commitment (annual) | `p18-rope-team.jpg` | https://www.pexels.com/photo/38468348/ |
+| p17 Early commitment | `p17-trail.jpg` | https://www.pexels.com/photo/35743219/ |
+| Not in use (the earlier annual version of p17) | `p18-rope-team.jpg` | https://www.pexels.com/photo/38468348/ |
